@@ -55,12 +55,23 @@ La primera etapa resuelve la base: que toda la oferta universitaria se pueda enc
 
 **Cada dato, con su fuente.** Cada ficha linkea a la fuente oficial con la fecha en que se extrajo.
 
-## Cómo lo construimos: producto con IA, medido
+## Cómo lo construimos: un producto hecho por agentes
 
-Todo el producto se construyó con Claude Code. La IA nos permitió avanzar rápido; lo que la mantuvo confiable fueron reglas claras:
+Dondeestudio lo construyeron agentes de IA con Claude Code, de punta a punta: el extractor que baja las 13.531 carreras de la fuente oficial, la base de datos, el buscador, el mapa y la vista semántica. El trabajo humano se movió a otro lugar: decidir qué construir, en qué orden y con qué reglas.
 
-- **Medir antes de prender.** Armamos un set de 100 consultas reales para evaluar la búsqueda. Cada mejora se activa solo si los números la respaldan: prenderla sin esa medición es opinión, no dato.
-- **No inventar.** Si un dato no existe, no se muestra ni se estima. Si un filtro tiene una sola opción, no aparece hasta que tenga dos.
+El riesgo del código escrito por agentes es conocido: cada pieza se ve bien por separado, pero el conjunto se desordena. Ya había una función igual dos carpetas más allá, o un supuesto que nadie escribió. La respuesta no fue revisar más, que no escala, sino convertir cada regla en algo que se controla solo.
+
+**Un plan que los agentes pueden seguir.** El producto vive en un plan escrito, dividido en etapas y pasos, con lo que tiene que pasar para dar cada uno por terminado. Las decisiones de producto se toman antes de escribir código y quedan registradas: qué se pidió, qué se decidió y por qué.
+
+**Contexto de producto para los agentes.** Los agentes leen una guía antes de diseñar: quién usa el producto, qué datos existen y cuáles no, y las reglas que ningún rediseño puede romper. Cuando una corrección de diseño se hace a mano, se convierte en una regla nueva para que el próximo agente no repita el error.
+
+**Barreras automáticas.** Cada cambio pasa por cuatro controles que lo rechazan solo, sin que nadie lo lea: tipos estrictos, un linter, un techo de complejidad y un detector de código duplicado. Cada umbral salió de medir el código real, y cada excepción dice por qué existe.
+
+**Medir antes de prender.** Armamos un set de 100 consultas reales para evaluar la búsqueda. Cada mejora se activa solo si los números la respaldan: prenderla sin esa medición es opinión, no dato.
+
+**No inventar.** Si un dato no existe, no se muestra ni se estima. Si la fuente oficial cambia de forma, el extractor falla en vez de guardar datos incompletos.
+
+**La IA también está adentro del producto.** Un modelo de lenguaje convierte lo que escribís en filtros. Los embeddings ubican cada carrera según su significado, y eso alimenta la búsqueda y la vista que agrupa carreras parecidas. Un segundo modelo reordena los resultados para que lo más relevante quede arriba.
 
 ## Lo que viene
 
