@@ -2,7 +2,7 @@
 title: "Una evidencia, muchos retailers"
 category: "Logistics"
 excerpt: "Seis aplicativos conectados · Sistema configurable de evidencia de entrega para los principales clientes del ecosistema Pickit."
-order: 3
+order: 4
 media:
   kind: image
   ratio: "8 / 5"

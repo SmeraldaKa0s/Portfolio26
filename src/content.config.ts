@@ -8,6 +8,8 @@ const projects = defineCollection({
 		category: z.string(),
 		excerpt: z.string(),
 		order: z.number(),
+		// headline figures shown as a big-number strip under the cover (optional)
+		stats: z.array(z.object({ value: z.string(), label: z.string(), note: z.string().optional() })).optional(),
 		media: z.object({
 			kind: z.enum(["image", "video"]).default("image"),
 			ratio: z.string().default("8 / 5"),
