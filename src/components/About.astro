@@ -25,6 +25,10 @@ const { paragraphs, capabilities } = about;
 				/>
 				<!-- iridescent cursor trail (src/scripts/photoTrail.ts); the img shows until it draws -->
 				<canvas aria-hidden="true"></canvas>
+				<!-- speech bubble: types the phrase, holds, fades, repeats (decorative, so hidden from screen readers) -->
+				<div class="about__bubble" aria-hidden="true" data-bubble={about.bubble}>
+					<span class="about__bubble-body"><span class="about__bubble-text"></span></span>
+				</div>
 			</div>
 
 			<div class="about__text">
@@ -52,6 +56,54 @@ const { paragraphs, capabilities } = about;
 	import { startPhotoTrail } from "../scripts/photoTrail";
 
 	document.querySelectorAll<HTMLElement>("[data-photo-trail]").forEach(startPhotoTrail);
+
+	// Speech bubble over the photo: rises in, types the phrase, holds, blurs out, waits, repeats.
+	// It only runs while the photo is on screen.
+	const TYPE_MS = 45; // per letter
+	const COMMA_PAUSE = 220; // extra beat after the comma, like someone talking
+	const HOLD_MS = 2250; // how long the full phrase stays
+	const GAP_MS = 1200; // empty time between loops
+	const ENTER_MS = 350;
+	const LEAVE_MS = 700;
+
+	document.querySelectorAll<HTMLElement>("[data-bubble]").forEach((bubble) => {
+		const text = bubble.querySelector<HTMLElement>(".about__bubble-text")!;
+		const phrase = bubble.dataset.bubble ?? "";
+		const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const comma = phrase.indexOf(",");
+		let timers: number[] = [];
+		const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+		const stop = () => {
+			timers.forEach(clearTimeout);
+			timers = [];
+			bubble.classList.remove("is-in", "is-out", "is-done");
+		};
+
+		const play = () => {
+			stop();
+			text.innerHTML = '<span class="about__caret"></span>';
+			const caret = text.firstChild!;
+			void bubble.offsetWidth; // restart the enter transition
+			bubble.classList.add("is-in");
+			let typed = ENTER_MS;
+			if (reduced) {
+				text.insertBefore(document.createTextNode(phrase), caret);
+			} else {
+				[...phrase].forEach((ch, i) => {
+					later(() => text.insertBefore(document.createTextNode(ch), caret), ENTER_MS + i * TYPE_MS + (comma >= 0 && i > comma ? COMMA_PAUSE : 0));
+				});
+				typed += phrase.length * TYPE_MS + COMMA_PAUSE;
+			}
+			later(() => bubble.classList.add("is-done"), typed);
+			later(() => {
+				bubble.classList.remove("is-in");
+				bubble.classList.add("is-out");
+			}, typed + HOLD_MS);
+			later(play, typed + HOLD_MS + LEAVE_MS + GAP_MS);
+		};
+
+		new IntersectionObserver(([entry]) => (entry.isIntersecting ? play() : stop()), { threshold: 0.4 }).observe(bubble.parentElement!);
+	});
 </script>
 
 <style>
@@ -99,6 +151,104 @@ const { paragraphs, capabilities } = about;
 
 	.about__image:global(.is-gl) canvas {
 		opacity: 1;
+	}
+
+	/* speech bubble: the translucent white and mono caps of "Hablemos", with a comic tail toward the face.
+	   It sits just right of the face (≈ 28% / 13% of this crop) and grows out of the tail. */
+	.about__bubble {
+		position: absolute;
+		left: 34%;
+		top: 5%;
+		z-index: 1;
+		pointer-events: none;
+		font-family: var(--font-mono);
+		font-size: 9px;
+		line-height: 1.45em;
+		letter-spacing: 0;
+		text-transform: uppercase;
+		color: var(--bg);
+		transform-origin: 0% 100%;
+		opacity: 0;
+		filter: blur(4px);
+		transform: translateY(4px) scale(0.97);
+		transition:
+			opacity 0.45s cubic-bezier(0, -0.12, 0, 0.98),
+			filter 0.45s cubic-bezier(0, -0.12, 0, 0.98),
+			transform 0.45s cubic-bezier(0, -0.12, 0, 0.98);
+	}
+
+	.about__bubble:global(.is-in) {
+		opacity: 1;
+		filter: blur(0);
+		transform: none;
+	}
+
+	.about__bubble:global(.is-out) {
+		opacity: 0;
+		filter: blur(5px);
+		transform: translateY(-3px);
+		transition-duration: 0.6s;
+	}
+
+	.about__bubble-body {
+		position: relative;
+		display: block;
+		max-width: 190px;
+		padding: 8px 13px;
+		border-radius: 14px;
+		background: rgba(255, 255, 255, 0.64);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+	}
+
+	/* curved tail, starting right under the body so the two translucent layers don't overlap */
+	.about__bubble-body::after {
+		content: "";
+		position: absolute;
+		left: 12px;
+		top: 100%;
+		width: 16px;
+		height: 15px;
+		background: rgba(255, 255, 255, 0.64);
+		clip-path: path("M3 0 L16 0 Q8 4 0 15 Q4 7 3 0 Z");
+	}
+
+	.about__bubble-text {
+		display: block;
+		min-height: 1.45em;
+	}
+
+	.about__bubble :global(.about__caret) {
+		display: inline-block;
+		width: 0.5em;
+		height: 1em;
+		margin-left: 1px;
+		vertical-align: -0.15em;
+		background: currentColor;
+		opacity: 0.7;
+		animation: about-blink 1s steps(1) infinite;
+	}
+
+	.about__bubble:global(.is-done) :global(.about__caret) {
+		animation: about-blink 1s steps(1) 2 forwards;
+	}
+
+	@keyframes about-blink {
+		50% {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.about__bubble {
+			filter: none;
+			transform: none;
+			transition: opacity 0.2s linear;
+		}
+
+		.about__bubble :global(.about__caret) {
+			display: none;
+		}
 	}
 
 	.about__text {
