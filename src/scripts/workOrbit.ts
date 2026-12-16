@@ -5,7 +5,7 @@
 // Project cards are real DOM placed in CSS 3D by the same camera. The dots show only while the camera
 // travels, so the images and videos rest on a plain background.
 //
-// Tuned for 3 projects: 45° between stops, 90° in total. A top view only lines up with the screen when the
+// Tuned for 4 projects: 30° between stops, 90° in total. A top view only lines up with the screen when the
 // final turn is a multiple of 90°, so changing the project count means retuning TURN_PER_PROJECT.
 
 import { firstProject, hops } from "./firstProject";
@@ -20,7 +20,7 @@ type Vec3 = [number, number, number];
 const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 const TOP_H = 6;
-const TURN_PER_PROJECT = rad(45);
+const TURN_PER_PROJECT = rad(30);
 const ORBIT = { camera: 11.4, panel: 7.5, height: 1.42, centerZ: -13.4 };
 const VIEW_DISTANCE = ORBIT.camera - ORBIT.panel;
 const PX = 300; // CSS pixels per world unit on the cards

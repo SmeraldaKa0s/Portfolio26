@@ -143,5 +143,5 @@ export const cta = {
 };
 
 // temporary: only the first projects are shown, to keep the page short while working on it.
-// The camera journey in scripts/workOrbit.ts is tuned for 3: more projects need its orbit retuned.
-export const VISIBLE_PROJECTS = 3;
+// The camera journey in scripts/workOrbit.ts is tuned for 4: a different count needs its orbit retuned.
+export const VISIBLE_PROJECTS = 4;
