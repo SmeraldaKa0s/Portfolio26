@@ -1,7 +1,7 @@
 ---
-title: "Elegís entre las carreras que conocés"
+title: "Dondeestudio: buscador semántico"
 category: "Educación"
-excerpt: "Dondeestudio: todas las carreras universitarias de la Argentina en un solo lugar, buscables escribiendo como hablás."
+excerpt: "Escribís \"algo de salud a distancia\" y te entiende. Las 13.531 carreras universitarias de la Argentina, buscables con IA aunque no sepas cómo se llama lo que querés estudiar."
 order: 1
 stats:
   - value: "13.531"
