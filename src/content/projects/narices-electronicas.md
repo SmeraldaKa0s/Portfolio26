@@ -2,7 +2,7 @@
 title: "Narices electrónicas: de la investigación científica al MVP de una app"
 category: "Medio ambiente"
 excerpt: "Discovery con ingenieros de ACUMAR para medir los olores de la cuenca más contaminada de la Argentina, convertido en dos productos: una nariz electrónica y una app para los vecinos."
-order: 3
+order: 4
 stats:
   - value: "21"
     label: "patentes analizadas"
