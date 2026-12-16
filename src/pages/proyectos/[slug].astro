@@ -39,8 +39,24 @@ const { Content } = await render(project);
 
 			<Media kind={project.data.media.kind} ratio="16 / 9" />
 
-			<div class="project__body">
-				<Content />
+			<div class:list={["project__layout", { "project__layout--stats": project.data.stats }]}>
+				{
+					project.data.stats && (
+						<dl class="project__stats">
+							{project.data.stats.map((stat) => (
+								<div class="project__stat">
+									<dt class="project__stat-value">{stat.value}</dt>
+									<dd class="project__stat-label">{stat.label}</dd>
+									{stat.note && <dd class="project__stat-note">{stat.note}</dd>}
+								</div>
+							))}
+						</dl>
+					)
+				}
+
+				<div class="project__body">
+					<Content />
+				</div>
 			</div>
 		</div>
 	</article>
@@ -127,6 +143,69 @@ const { Content } = await render(project);
 		padding: 24px;
 		border-radius: 10px;
 		background: var(--fg);
+	}
+
+	/* with figures: numbers in a narrow left column, the story in the right one (stacked on small screens) */
+	.project__layout--stats {
+		margin-top: 48px;
+		padding-top: 40px;
+		border-top: 1px solid var(--border-color);
+	}
+
+	.project__layout--stats .project__body {
+		margin-top: 40px;
+	}
+
+	@media (min-width: 900px) {
+		.project__layout--stats {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			gap: 48px;
+		}
+
+		.project__layout--stats .project__body {
+			margin-top: 0;
+		}
+
+		.project__stats {
+			position: sticky;
+			top: 32px;
+			align-self: start;
+		}
+	}
+
+	.project__stats {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 32px 24px;
+		margin: 0;
+	}
+
+	.project__stat {
+		min-width: 0;
+	}
+
+	.project__stat-value {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: clamp(32px, 4.5vw, 48px);
+		line-height: 1;
+		letter-spacing: -0.02em;
+		color: var(--fg);
+	}
+
+	.project__stat-label {
+		margin: 12px 0 0;
+		max-width: 22ch;
+		font-size: 15px;
+		line-height: 1.35;
+		color: var(--fg);
+	}
+
+	.project__stat-note {
+		margin: 4px 0 0;
+		font-size: 13px;
+		color: var(--muted);
 	}
 
 	.project__body {
