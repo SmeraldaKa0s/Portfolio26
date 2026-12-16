@@ -2,7 +2,7 @@
 title: "Diseñar para que un préstamo se entienda: +60% de conversión en Cuadra"
 category: "Fintech"
 excerpt: "Rediseño de una app de microcréditos en Guatemala: más claridad, menos abandono y una mascota que acompaña el proceso."
-order: 3
+order: 4
 stats:
   - value: "83%"
     label: "de los guatemaltecos sin acceso a crédito bancario"

@@ -2,7 +2,7 @@
 title: "Labore Et Dolore"
 category: "Magna Aliqua"
 excerpt: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium."
-order: 5
+order: 6
 media:
   kind: video
   ratio: "8 / 5"
