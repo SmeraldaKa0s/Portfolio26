@@ -1,7 +1,7 @@
 ---
-title: "Dondeestudio: buscador semántico"
+title: "Dondeestudio: carreras con futuro"
 category: "Educación"
-excerpt: "Escribís \"algo de salud a distancia\" y te entiende. Las 13.531 carreras universitarias de la Argentina, buscables con IA aunque no sepas cómo se llama lo que querés estudiar."
+excerpt: "Una app para elegir carrera cuando nadie te lo explicó: búsqueda semántica sobre toda la oferta universitaria argentina, con el mercado de trabajo y los sueldos reales de cada carrera."
 order: 1
 stats:
   - value: "13.531"
