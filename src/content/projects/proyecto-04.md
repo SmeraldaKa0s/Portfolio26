@@ -62,9 +62,9 @@ La gente no se iba por falta de interés. Se iba porque no entendía qué estaba
 
 Con eso armé un benchmark, una nueva arquitectura de información y una persona actualizada a los objetivos del negocio. Prioricé todo con MoSCoW.
 
-<figure><div class="shot-slot">Imagen · mapa de flujos y caídas</div><figcaption>El recorrido completo, del registro al pago, con los puntos de abandono.</figcaption></figure>
+<figure><div class="shot-slot">Imagen · mapa de flujos y caídas</div></figure>
 
-<figure><div class="shot-slot">Imagen · arquitectura de información y MoSCoW</div><figcaption>La nueva arquitectura y la priorización.</figcaption></figure>
+<figure><div class="shot-slot">Imagen · arquitectura de información y MoSCoW</div></figure>
 
 ## Un sistema que crece con el producto.
 
@@ -74,21 +74,21 @@ Antes de las pantallas, las piezas. Armé un [sistema de diseño](#nota-cuadra-s
 
 Empecé por el brandbook de Cuadra. Lo que ya existía se respetó. Lo que le faltaba para vivir en una app se sumó: nuevos colores, tramas e ilustraciones.
 
-<figure><video src="/proyectos/cuadra/marca-paleta.mp4" poster="/proyectos/cuadra/marca-paleta-poster.jpg" autoplay muted loop playsinline aria-label="La paleta de Cuadra: Deep Blue, Blue Sky, Neón, Purple y White"></video><figcaption>La paleta de Cuadra, llevada a la app.</figcaption></figure>
+<figure><video src="/proyectos/cuadra/marca-paleta.mp4" poster="/proyectos/cuadra/marca-paleta-poster.jpg" autoplay muted loop playsinline aria-label="La paleta de Cuadra: Deep Blue, Blue Sky, Neón, Purple y White"></video></figure>
 
-<figure><img src="/proyectos/cuadra/marca-piezas.jpg" width="1600" height="814" loading="lazy" alt="Piezas de marca de Cuadra: afiches violeta y azul con la trama de la marca, y la familia de ilustraciones de línea para la app" /><figcaption>Tramas e ilustraciones que se sumaron a la marca.</figcaption></figure>
+<figure><img src="/proyectos/cuadra/marca-piezas.jpg" width="1600" height="756" loading="lazy" alt="Piezas de marca de Cuadra: afiches violeta y azul con la trama de la marca, y la familia de ilustraciones de línea para la app" /></figure>
 
 ### 2. De lo chico a lo grande.
 
 Lo armé con atomic design. Primero las piezas básicas: color, tipografía, botones, campos. Después las combinaciones: un paso del formulario, una tarjeta de pago. Al final, las pantallas completas.
 
-<figure><div class="shot-slot">Imagen · átomos, moléculas y organismos</div><figcaption>De un botón a una pantalla de pago.</figcaption></figure>
+<figure><div class="shot-slot">Imagen · átomos, moléculas y organismos</div></figure>
 
 ### 3. Cuati también es sistema.
 
 Cuati, la mascota de la app, tiene emociones que son componentes, con reglas de cuándo aparece cada una. Así el personaje se mantiene coherente en cualquier pantalla nueva.
 
-<figure><div class="shot-slot">Imagen · estados de Cuati como componentes</div><figcaption>Cada emoción, con su momento de uso.</figcaption></figure>
+<figure><div class="shot-slot">Imagen · estados de Cuati como componentes</div></figure>
 
 Lo que diseñé para el onboarding sirve para lo que venga después.
 
@@ -100,31 +100,31 @@ No rediseñé pantallas sueltas. Rediseñé cómo la app habla, espera y acompa�
 
 Separé lo que hacía falta para aprobar la cuenta de lo que se podía completar después. Con lo mínimo, entrás a evaluación. Con todo completo, accedés al monto total. Mientras tanto, la app te dice cuánto podés pedir y por qué.
 
-<figure><div class="shot-slot">Imagen · formulario en pasos</div><figcaption>El formulario nuevo, partido en pasos cortos.</figcaption></figure>
+<figure><div class="shot-slot">Imagen · formulario en pasos</div></figure>
 
 ### Saber siempre en qué paso estás.
 
 Estados visibles, mensajes y notificaciones acompañan la espera de la aprobación. "No entiendo qué pasó" se convirtió en "estoy esperando y la app me cuenta".
 
-<figure><div class="shot-slot">Imagen · estados y notificaciones</div><figcaption>Cada estado de la solicitud, a la vista.</figcaption></figure>
+<figure><div class="shot-slot">Imagen · estados y notificaciones</div></figure>
 
 ### Pagar sin dudar.
 
 El pago pasó a ser un recorrido: cuánto debés, cuándo y cómo (transferencia, tarjeta o banco), con carga de comprobante y un resumen final. Las promesas de pago te recuerdan la fecha que elegiste.
 
-<figure><div class="shot-slot">Imagen · flujo de pago</div><figcaption>Del monto al comprobante, en un solo recorrido.</figcaption></figure>
+<figure><div class="shot-slot">Imagen · flujo de pago</div></figure>
 
 ### Hablar como la gente.
 
 Escribí una guía de tono: tuteo, palabras de todos los días y un toque de cercanía local. "Plata", no "pisto" ni "dinero". Cada categoría tiene ejemplos y lo que no se dice.
 
-<figure><div class="shot-slot">Imagen · guía de tono</div><figcaption>Qué decir, qué no, y por qué.</figcaption></figure>
+<figure><div class="shot-slot">Imagen · guía de tono</div></figure>
 
 ### Cuati.
 
 Una mascota que acompaña todo el flujo. Da la bienvenida, explica los pasos difíciles y abre el chat de ayuda. Salta cuando algo sale bien y llora cuando algo se traba: sus emociones cuentan el estado del proceso sin una línea de texto.
 
-<figure><div class="shot-slot">Imagen · Cuati y sus emociones</div><figcaption>Bienvenida, festejo, error: un personaje para cada momento.</figcaption></figure>
+<figure><div class="shot-slot">Imagen · Cuati y sus emociones</div></figure>
 
 ## Qué cambió.
 

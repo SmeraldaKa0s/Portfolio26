@@ -12,4 +12,4 @@ Puede tener títulos, listas, imágenes y todo lo que tiene un caso de estudio.
 - Un punto.
 - Otro punto.
 
-<figure><div class="shot-slot">Imagen · tokens y componentes</div><figcaption>Las imágenes llevan pie, igual que en el caso.</figcaption></figure>
+<figure><div class="shot-slot">Imagen · tokens y componentes</div></figure>
