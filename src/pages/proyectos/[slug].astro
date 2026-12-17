@@ -211,9 +211,10 @@ const notes = await Promise.all(
 			margin-top: 0;
 		}
 
+		/* same offset as the sticky titles on the home: clear of the fixed nav row */
 		.project__stats {
 			position: sticky;
-			top: 32px;
+			top: var(--sticky-top);
 			align-self: start;
 		}
 	}
