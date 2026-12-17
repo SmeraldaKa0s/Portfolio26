@@ -29,7 +29,8 @@ facts:
     items: ["2025"]
 gallery:
   - component: "cuadra-forma-de-pago"
-  - {}
+  - src: "/proyectos/cuadra/app-tienda.jpg"
+    alt: "Ficha de Cuadra en la tienda: 4.9 estrellas con 9.8k calificaciones"
   - src: "/proyectos/cuadra/home-telefonos.jpg"
     alt: "Cuatro variantes de la home de Cuadra"
 media:
