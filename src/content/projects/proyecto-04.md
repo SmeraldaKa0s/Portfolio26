@@ -1,7 +1,7 @@
 ---
 title: "Cuadra: un préstamo que se entiende"
 category: "Fintech"
-excerpt: "Rediseño de una app de microcréditos en Guatemala que subió 60% la conversión: un proceso que se explica solo, una voz cercana y una mascota que acompaña."
+excerpt: "Rediseño y sistema de diseño de una app de microcréditos en Guatemala que subió 60% la conversión: un proceso que se explica solo, una voz cercana y una mascota que acompaña."
 order: 3
 stats:
   - value: "83%"
@@ -32,7 +32,7 @@ media:
   ratio: "8 / 5"
 ---
 
-Cuadra presta plata a quienes los bancos no miran: en Guatemala, más de 8 de cada 10 personas. Aun así, la mitad de quienes bajaban la app abandonaba antes de pedir su primer préstamo. Rediseñé la experiencia completa para que pedir un crédito dejara de sentirse como una puerta cerrada.
+Cuadra presta plata a quienes los bancos no miran: en Guatemala, más de 8 de cada 10 personas. Aun así, la mitad de quienes bajaban la app abandonaba antes de pedir su primer préstamo. Rediseñé la experiencia completa y armé el sistema de diseño sobre el que crece el producto, para que pedir un crédito dejara de sentirse como una puerta cerrada.
 
 ## Creían que ya habían pedido la plata.
 
@@ -41,8 +41,6 @@ Para saber cuánto podía prestarle a alguien, Cuadra pedía un formulario largo
 Y quien llegaba al final se llevaba una sorpresa. Creía que ya había pedido el préstamo, pero faltaba una aprobación que la app nunca había mencionado. El botón no hacía lo que esperaba, y la duda terminaba en soporte. Después venía el segundo golpe: no quedaba claro cómo pagar ni cuánto costaba atrasarse.
 
 En microcrédito, quien no entiende lo que firma no paga a tiempo, o no vuelve.
-
-<figure><div class="shot-slot">Imagen · formulario original</div><figcaption>El formulario original y el paso donde se caía la mitad.</figcaption></figure>
 
 ## Guatemala no es Argentina.
 
@@ -68,6 +66,30 @@ Con eso armé un benchmark, una nueva arquitectura de información y una persona
 
 <figure><div class="shot-slot">Imagen · arquitectura de información y MoSCoW</div><figcaption>La nueva arquitectura y la priorización.</figcaption></figure>
 
+## Un sistema que crece con el producto.
+
+Antes de las pantallas, las piezas. Cada pantalla nueva sale de las mismas, y así lo construí:
+
+### 1. Partir de la marca.
+
+Empecé por el brandbook de Cuadra. Lo que ya existía se respetó. Lo que le faltaba para vivir en una app se sumó: nuevos colores, tramas e ilustraciones.
+
+<figure><div class="shot-slot">Imagen · brandbook y paleta ampliada</div><figcaption>La marca original y lo que se sumó para el producto.</figcaption></figure>
+
+### 2. De lo chico a lo grande.
+
+Lo armé con atomic design. Primero las piezas básicas: color, tipografía, botones, campos. Después las combinaciones: un paso del formulario, una tarjeta de pago. Al final, las pantallas completas.
+
+<figure><div class="shot-slot">Imagen · átomos, moléculas y organismos</div><figcaption>De un botón a una pantalla de pago.</figcaption></figure>
+
+### 3. Cuati también es sistema.
+
+Cuati, la mascota de la app, tiene emociones que son componentes, con reglas de cuándo aparece cada una. Así el personaje se mantiene coherente en cualquier pantalla nueva.
+
+<figure><div class="shot-slot">Imagen · estados de Cuati como componentes</div><figcaption>Cada emoción, con su momento de uso.</figcaption></figure>
+
+Lo que diseñé para el onboarding sirve para lo que venga después.
+
 ## Un proceso que se explica solo.
 
 No rediseñé pantallas sueltas. Rediseñé cómo la app habla, espera y acompaña.
@@ -76,7 +98,7 @@ No rediseñé pantallas sueltas. Rediseñé cómo la app habla, espera y acompa�
 
 Separé lo que hacía falta para aprobar la cuenta de lo que se podía completar después. Con lo mínimo, entrás a evaluación. Con todo completo, accedés al monto total. Mientras tanto, la app te dice cuánto podés pedir y por qué.
 
-<figure><div class="shot-slot">Imagen · formulario antes y después</div><figcaption>De un formulario largo a pasos cortos.</figcaption></figure>
+<figure><div class="shot-slot">Imagen · formulario en pasos</div><figcaption>El formulario nuevo, partido en pasos cortos.</figcaption></figure>
 
 ### Saber siempre en qué paso estás.
 
@@ -101,30 +123,6 @@ Escribí una guía de tono: tuteo, palabras de todos los días y un toque de cer
 Una mascota que acompaña todo el flujo. Da la bienvenida, explica los pasos difíciles y abre el chat de ayuda. Salta cuando algo sale bien y llora cuando algo se traba: sus emociones cuentan el estado del proceso sin una línea de texto.
 
 <figure><div class="shot-slot">Imagen · Cuati y sus emociones</div><figcaption>Bienvenida, festejo, error: un personaje para cada momento.</figcaption></figure>
-
-## Un sistema que crece con el producto.
-
-Cada pantalla nueva salía de las mismas piezas. Así construí el sistema:
-
-### 1. Partir de la marca.
-
-Empecé por el brandbook de Cuadra. Lo que ya existía se respetó. Lo que le faltaba para vivir en una app se sumó: nuevos colores, tramas e ilustraciones.
-
-<figure><div class="shot-slot">Imagen · brandbook y paleta ampliada</div><figcaption>La marca original y lo que se sumó para el producto.</figcaption></figure>
-
-### 2. De lo chico a lo grande.
-
-Lo armé con atomic design. Primero las piezas básicas: color, tipografía, botones, campos. Después las combinaciones: un paso del formulario, una tarjeta de pago. Al final, las pantallas completas.
-
-<figure><div class="shot-slot">Imagen · átomos, moléculas y organismos</div><figcaption>De un botón a una pantalla de pago.</figcaption></figure>
-
-### 3. Cuati también es sistema.
-
-Las emociones de Cuati son componentes, con reglas de cuándo aparece cada una. Así el personaje se mantiene coherente en cualquier pantalla nueva.
-
-<figure><div class="shot-slot">Imagen · estados de Cuati como componentes</div><figcaption>Cada emoción, con su momento de uso.</figcaption></figure>
-
-Lo que diseñé para el onboarding sirve para lo que venga después.
 
 ## Qué cambió.
 
