@@ -14,7 +14,17 @@ const projects = defineCollection({
 		facts: z.array(z.object({ label: z.string(), items: z.array(z.string()) })).optional(),
 		// the other three images of the project on the home, in order (two side by side, then one wide);
 		// an entry without src stays a placeholder
-		gallery: z.array(z.object({ src: z.string().optional(), alt: z.string().optional() })).max(3).optional(),
+		// component: a live piece built in HTML instead of an image (see Work.astro for the names)
+		gallery: z
+			.array(
+				z.object({
+					src: z.string().optional(),
+					alt: z.string().optional(),
+					component: z.enum(["cuadra-forma-de-pago"]).optional(),
+				}),
+			)
+			.max(3)
+			.optional(),
 		media: z.object({
 			kind: z.enum(["image", "video"]).default("image"),
 			ratio: z.string().default("8 / 5"),

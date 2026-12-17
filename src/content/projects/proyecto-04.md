@@ -28,7 +28,7 @@ facts:
   - label: "Año"
     items: ["2025"]
 gallery:
-  - {}
+  - component: "cuadra-forma-de-pago"
   - {}
   - src: "/proyectos/cuadra/home-telefonos.jpg"
     alt: "Cuatro variantes de la home de Cuadra"
