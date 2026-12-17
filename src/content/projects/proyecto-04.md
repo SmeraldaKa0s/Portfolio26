@@ -76,6 +76,8 @@ Empecé por el brandbook de Cuadra. Lo que ya existía se respetó. Lo que le fa
 
 <figure><video src="/proyectos/cuadra/marca-paleta.mp4" poster="/proyectos/cuadra/marca-paleta-poster.jpg" autoplay muted loop playsinline aria-label="La paleta de Cuadra: Deep Blue, Blue Sky, Neón, Purple y White"></video><figcaption>La paleta de Cuadra, llevada a la app.</figcaption></figure>
 
+<figure><img src="/proyectos/cuadra/marca-piezas.jpg" width="1600" height="814" loading="lazy" alt="Piezas de marca de Cuadra: afiches violeta y azul con la trama de la marca, y la familia de ilustraciones de línea para la app" /><figcaption>Tramas e ilustraciones que se sumaron a la marca.</figcaption></figure>
+
 ### 2. De lo chico a lo grande.
 
 Lo armé con atomic design. Primero las piezas básicas: color, tipografía, botones, campos. Después las combinaciones: un paso del formulario, una tarjeta de pago. Al final, las pantallas completas.

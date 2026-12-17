@@ -305,7 +305,8 @@ const notes = await Promise.all(
 		text-align: center;
 	}
 
-	/* videos inside the story: full width, rounded like the image slots */
+	/* images and videos inside the story: full width, rounded like the image slots */
+	.project__body :global(figure img),
 	.project__body :global(video) {
 		display: block;
 		width: 100%;
