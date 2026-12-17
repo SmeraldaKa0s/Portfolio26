@@ -108,12 +108,6 @@ El pago pasó a ser un recorrido: cuánto debés, cuándo y cómo (transferencia
 
 <figure><div class="shot-slot">Imagen · flujo de pago</div></figure>
 
-### Hablar como la gente.
-
-Escribí una guía de tono: tuteo, palabras de todos los días y un toque de cercanía local. "Plata", no "pisto" ni "dinero". Cada categoría tiene ejemplos y lo que no se dice.
-
-<figure><div class="shot-slot">Imagen · guía de tono</div></figure>
-
 ## Cuati.
 
 Una mascota que acompaña todo el flujo. Da la bienvenida, explica los pasos difíciles y abre el chat de ayuda. Salta cuando algo sale bien y llora cuando algo se traba: sus emociones cuentan el estado del proceso sin una línea de texto.
