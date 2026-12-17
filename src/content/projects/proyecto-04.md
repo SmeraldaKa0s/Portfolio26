@@ -1,7 +1,7 @@
 ---
-title: "Cuadra: un préstamo que se entiende"
+title: "Cuadra: +60% de conversión con un préstamo que se entiende"
 category: "Fintech"
-excerpt: "Rediseño y sistema de diseño de una app de microcréditos en Guatemala que subió 60% la conversión: un proceso que se explica solo, una voz cercana y una mascota que acompaña."
+excerpt: "La mitad de los usuarios abandonaba antes de pedir su primer préstamo porque no entendía el proceso. Rediseño de una app de microcréditos en Guatemala para que se explique sola."
 order: 3
 stats:
   - value: "83%"
