@@ -47,20 +47,6 @@ const notes = await Promise.all(
 
 			<Media kind={project.data.media.kind} ratio="16 / 9" />
 
-			{
-				project.data.facts && (
-					<dl class="project__facts">
-						{project.data.facts.map((fact) => (
-							<div class="project__fact">
-								<dt>{fact.label}</dt>
-								{fact.items.map((item) => (
-									<dd>{item}</dd>
-								))}
-							</div>
-						))}
-					</dl>
-				)
-			}
 
 			<div class:list={["project__layout", { "project__layout--stats": project.data.stats }]}>
 				{
@@ -78,6 +64,18 @@ const notes = await Promise.all(
 				}
 
 				<div class="project__body">
+					{
+						project.data.facts && (
+							<p class="project__facts">
+								{project.data.facts.map((fact, i) => (
+									<>
+										{i > 0 && " · "}
+										<strong>{fact.label}:</strong> {fact.items.join(", ")}
+									</>
+								))}
+							</p>
+						)
+					}
 					<Content />
 				</div>
 			</div>
@@ -260,39 +258,14 @@ const notes = await Promise.all(
 		color: var(--muted);
 	}
 
-	/* fact sheet: label in mono, values below; 2 columns on phones, up to 5 on wide screens */
+	/* facts: one line at the top of the story, labels in white (like "Team: … · Duration: …") */
 	.project__facts {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 28px 24px;
-		margin: 40px 0 0;
-		padding-top: 32px;
-		border-top: 1px solid var(--border-color);
+		margin: 0 0 32px;
+		line-height: 1.6;
 	}
 
-	@media (min-width: 900px) {
-		.project__facts {
-			grid-template-columns: repeat(5, minmax(0, 1fr));
-		}
-	}
-
-	.project__fact {
-		min-width: 0;
-	}
-
-	.project__fact dt {
-		margin-bottom: 10px;
-		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--muted);
-	}
-
-	.project__fact dd {
-		margin: 0;
-		font-size: 15px;
-		line-height: 1.45;
+	.project__facts strong {
+		font-weight: 500;
 		color: var(--fg);
 	}
 

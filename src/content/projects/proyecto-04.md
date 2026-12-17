@@ -20,9 +20,9 @@ facts:
   - label: "Rol"
     items: ["Product Designer"]
   - label: "Cliente"
-    items: ["Cuadra, Guatemala", "vía PhinxLab"]
+    items: ["Cuadra, Guatemala (vía PhinxLab)"]
   - label: "Plataforma"
-    items: ["App móvil", "Android primero"]
+    items: ["App móvil, Android primero"]
   - label: "Qué hice"
     items: ["Discovery", "Arquitectura de información", "UX/UI", "Guía de tono", "Personaje", "Sistema de diseño"]
   - label: "Año"
