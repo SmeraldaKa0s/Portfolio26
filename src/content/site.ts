@@ -33,8 +33,6 @@ export const hero = {
 export const about = {
 	title: "Info",
 	statement: "Turning how a business really operates into products people actually use.",
-	// speech bubble that types itself over the photo, on a loop (About.astro)
-	bubble: "Puedo diseñar cualquier cosa, inclusive un arco.",
 	paragraphs: [
 		"I’m a Product Designer and AI Builder, crafting digital products for startups and product teams.",
 		"Over the past 5 years, I’ve helped companies in logistics, fintech and retail make sense of complex operations: the workarounds, spreadsheets and daily friction that never show up in a brief. I find what’s really slowing teams down and turn it into tools they actually adopt.",
