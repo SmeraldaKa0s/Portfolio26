@@ -8,4 +8,5 @@ export const getStaticPaths = (async () => {
 	return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }) satisfies GetStaticPaths;
 
-export const GET: APIRoute = ({ props }) => markdownResponse(projectMarkdown(props.project as CollectionEntry<"projects">));
+export const GET: APIRoute = async ({ props }) =>
+	markdownResponse(await projectMarkdown(props.project as CollectionEntry<"projects">));

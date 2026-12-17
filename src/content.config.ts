@@ -23,4 +23,15 @@ const projects = defineCollection({
 	}),
 });
 
-export const collections = { projects };
+// notes: a longer aside on one term of a case study, opened in a side drawer from a link in the text.
+// Link from a case study with [the words](#nota-<file name>).
+const notes = defineCollection({
+	loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
+	schema: z.object({
+		title: z.string(),
+		// small label above the title, e.g. the project's name (optional)
+		kicker: z.string().optional(),
+	}),
+});
+
+export const collections = { projects, notes };

@@ -68,7 +68,7 @@ Con eso armé un benchmark, una nueva arquitectura de información y una persona
 
 ## Un sistema que crece con el producto.
 
-Antes de las pantallas, las piezas. Cada pantalla nueva sale de las mismas, y así lo construí:
+Antes de las pantallas, las piezas. Armé un [sistema de diseño](#nota-cuadra-sistema-de-diseno) para que cada pantalla nueva salga de las mismas, y así lo construí:
 
 ### 1. Partir de la marca.
 
