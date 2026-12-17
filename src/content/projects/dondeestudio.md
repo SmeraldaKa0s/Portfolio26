@@ -1,5 +1,5 @@
 ---
-title: "Dónde Estudio"
+title: "Dónde Estudio: carreras con futuro"
 category: "Agentic AI · EdTech"
 excerpt: "Una app para elegir carrera cuando nadie te lo explicó: búsqueda semántica sobre toda la oferta universitaria argentina, con el mercado de trabajo y los sueldos reales de cada carrera."
 order: 1
