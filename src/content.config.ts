@@ -10,6 +10,8 @@ const projects = defineCollection({
 		order: z.number(),
 		// headline figures shown as a big-number strip under the cover (optional)
 		stats: z.array(z.object({ value: z.string(), label: z.string(), note: z.string().optional() })).optional(),
+		// fact sheet under the cover: role, client, what I did… (optional; one or more lines per entry)
+		facts: z.array(z.object({ label: z.string(), items: z.array(z.string()) })).optional(),
 		media: z.object({
 			kind: z.enum(["image", "video"]).default("image"),
 			ratio: z.string().default("8 / 5"),

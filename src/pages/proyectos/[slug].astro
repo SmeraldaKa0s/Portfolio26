@@ -39,6 +39,21 @@ const { Content } = await render(project);
 
 			<Media kind={project.data.media.kind} ratio="16 / 9" />
 
+			{
+				project.data.facts && (
+					<dl class="project__facts">
+						{project.data.facts.map((fact) => (
+							<div class="project__fact">
+								<dt>{fact.label}</dt>
+								{fact.items.map((item) => (
+									<dd>{item}</dd>
+								))}
+							</div>
+						))}
+					</dl>
+				)
+			}
+
 			<div class:list={["project__layout", { "project__layout--stats": project.data.stats }]}>
 				{
 					project.data.stats && (
@@ -212,5 +227,83 @@ const { Content } = await render(project);
 		max-width: 65ch;
 		margin-top: 48px;
 		color: var(--muted);
+	}
+
+	/* fact sheet: label in mono, values below; 2 columns on phones, up to 5 on wide screens */
+	.project__facts {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 28px 24px;
+		margin: 40px 0 0;
+		padding-top: 32px;
+		border-top: 1px solid var(--border-color);
+	}
+
+	@media (min-width: 900px) {
+		.project__facts {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+	}
+
+	.project__fact {
+		min-width: 0;
+	}
+
+	.project__fact dt {
+		margin-bottom: 10px;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.project__fact dd {
+		margin: 0;
+		font-size: 15px;
+		line-height: 1.45;
+		color: var(--fg);
+	}
+
+	/* chapters: short headline, white, with room above it */
+	.project__body :global(h2) {
+		margin: 72px 0 16px;
+		font-weight: 500;
+		font-size: clamp(22px, 3vw, 28px);
+		line-height: 1.15;
+		color: var(--fg);
+	}
+
+	.project__body :global(h3) {
+		margin: 40px 0 8px;
+		font-weight: 500;
+		font-size: 18px;
+		color: var(--fg);
+	}
+
+	/* image slots: a dashed box with the caption inside until the real image arrives */
+	.project__body :global(figure) {
+		margin: 32px 0 8px;
+	}
+
+	.project__body :global(.shot-slot) {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 16 / 10;
+		padding: 24px;
+		border: 1px dashed var(--border-color);
+		border-radius: 10px;
+		background: var(--bg-raised);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		text-align: center;
+	}
+
+	.project__body :global(figcaption) {
+		margin-top: 10px;
+		font-size: 13px;
+		line-height: 1.4;
 	}
 </style>

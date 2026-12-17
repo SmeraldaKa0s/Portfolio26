@@ -1,7 +1,7 @@
 ---
-title: "Diseñar para que un préstamo se entienda: +60% de conversión en Cuadra"
+title: "Cuadra: un préstamo que se entiende"
 category: "Fintech"
-excerpt: "Rediseño de una app de microcréditos en Guatemala: más claridad, menos abandono y una mascota que acompaña el proceso."
+excerpt: "Rediseño de una app de microcréditos en Guatemala que subió 60% la conversión: un proceso que se explica solo, una voz cercana y una mascota que acompaña."
 order: 3
 stats:
   - value: "83%"
@@ -16,83 +16,126 @@ stats:
   - value: "4.9"
     label: "calificación en App Store"
     note: "9.8k reseñas"
+facts:
+  - label: "Rol"
+    items: ["Product Designer"]
+  - label: "Cliente"
+    items: ["Cuadra, Guatemala", "vía PhinxLab"]
+  - label: "Plataforma"
+    items: ["App móvil", "Android primero"]
+  - label: "Qué hice"
+    items: ["Discovery", "Arquitectura de información", "UX/UI", "Guía de tono", "Personaje", "Sistema de diseño"]
+  - label: "Año"
+    items: ["2025"]
 media:
   kind: image
   ratio: "8 / 5"
 ---
 
-Cuadra presta plata a personas que los bancos no miran. En Guatemala son más de 8 de cada 10. Y aun así, la mitad de quienes bajaban la app abandonaba el formulario antes de poder pedir un préstamo. Rediseñé la experiencia completa para que el crédito dejara de sentirse como una puerta cerrada.
+Cuadra presta plata a quienes los bancos no miran: en Guatemala, más de 8 de cada 10 personas. Aun así, la mitad de quienes bajaban la app abandonaba antes de pedir su primer préstamo. Rediseñé la experiencia completa para que pedir un crédito dejara de sentirse como una puerta cerrada.
 
-**Rol:** Product Designer · **Cliente:** Cuadra (Guatemala) · **Agencia:** PhinxLab · **Plataforma:** app móvil, mayormente Android · **Fecha:** 2025
+## Creían que ya habían pedido la plata.
 
-## El problema: la gente llenaba un formulario creyendo que ya había pedido la plata
+Para saber cuánto podía prestarle a alguien, Cuadra pedía un formulario largo. La mitad se caía en el camino.
 
-Para saber si una persona podía recibir un préstamo y de cuánto, Cuadra le pedía un formulario largo. El número que lo contaba todo: la mitad se caía en ese camino.
+Y quien llegaba al final se llevaba una sorpresa. Creía que ya había pedido el préstamo, pero faltaba una aprobación que la app nunca había mencionado. El botón no hacía lo que esperaba, y la duda terminaba en soporte. Después venía el segundo golpe: no quedaba claro cómo pagar ni cuánto costaba atrasarse.
 
-No era solo el largo. Era una promesa mal entendida. El usuario terminaba el formulario convencido de que ya podía pedir el dinero. En realidad faltaba una aprobación, y la app no lo decía. Se encontraba con un botón que no hacía lo que esperaba, y escribía a soporte.
+En microcrédito, quien no entiende lo que firma no paga a tiempo, o no vuelve.
 
-Después, el segundo golpe: no quedaba claro cómo pagar, cómo funcionaban las cuotas ni cuánto costaba atrasarse.
+<figure><div class="shot-slot">Imagen · formulario original</div><figcaption>El formulario original y el paso donde se caía la mitad.</figcaption></figure>
 
-El negocio sangraba por tres lados a la vez:
+## Guatemala no es Argentina.
 
-- **Conversión.** La mitad no llegaba a su primer préstamo.
-- **Soporte.** Los tickets eran muchísimos, y casi todos eran la misma pregunta.
-- **Confianza.** En microcrédito, quien no entiende lo que firma no paga a tiempo, o directamente no vuelve.
+El cliente lo dijo desde el primer día, y cambió lo que diseñamos:
 
-## Un contexto que no era el mío
+- **Una cuenta por familia.** Muchas familias comparten un mail, y ese mail es la cuenta de todos. No hay un usuario por dispositivo.
+- **Montos chicos, errores grandes.** Préstamos de Q200 a Q800, entre 26 y 104 dólares. Poco para un banco, mucho para quien lo pide.
+- **Android, y no el mejor.** Pasos cortos, pantallas livianas, nada que pese.
 
-Diseñar crédito en Guatemala no se parece a hacerlo en Argentina. El cliente lo dijo desde el primer día, y cambió lo que diseñamos:
+## Primero, entender qué creía la gente.
 
-- **Una cuenta por familia.** Muchas familias comparten un mail, y ese mail es la cuenta de todas las personas. No se puede asumir un usuario, un dispositivo, una identidad.
-- **Microcréditos de poco margen.** Entre Q200 y Q800 quetzales, unos 26 a 104 dólares. Pequeños para un banco, enormes para quien los pide. Un error se siente.
-- **Android, y no el mejor.** Pasos cortos, pantallas livianas, cero adornos que cuesten.
+Antes de dibujar una pantalla, seguí al usuario por todo el recorrido:
 
-Un formulario que en un banco sería normal, acá era un muro.
+1. **Stakeholders.** Qué necesitaba el negocio del rediseño.
+2. **Datos de caída.** Dónde se iba la gente, paso por paso.
+3. **Flujos completos.** Del registro al pago, pantalla por pantalla.
 
-## Discovery: primero entender qué creía el usuario
+La gente no se iba por falta de interés. Se iba porque no entendía qué estaba pasando. Era un problema de comunicación antes que de pantallas.
 
-Antes de dibujar una pantalla, hice tres cosas:
+Con eso armé un benchmark, una nueva arquitectura de información y una persona actualizada a los objetivos del negocio. Prioricé todo con MoSCoW.
 
-1. Reuniones con los stakeholders, para entender qué necesitaba el negocio de este rediseño.
-2. Análisis de los datos de caída que ya tenía el cliente, paso por paso.
-3. Análisis de los flujos completos, desde el registro hasta el pago.
+<figure><div class="shot-slot">Imagen · mapa de flujos y caídas</div><figcaption>El recorrido completo, del registro al pago, con los puntos de abandono.</figcaption></figure>
 
-La conclusión fue directa: **la gente no se caía por falta de interés. Se caía porque no entendía qué estaba pasando.** La app no le decía qué venía después, y la persona llenaba el vacío con lo que suponía. Era un problema de comunicación antes que de pantallas.
+<figure><div class="shot-slot">Imagen · arquitectura de información y MoSCoW</div><figcaption>La nueva arquitectura y la priorización.</figcaption></figure>
 
-Con eso armé un benchmark, definí una nueva arquitectura de información y actualicé la user persona a los objetivos de negocio. Después ordené todo con MoSCoW.
+## Un proceso que se explica solo.
 
-## La solución: un proceso que se explica solo
+No rediseñé pantallas sueltas. Rediseñé cómo la app habla, espera y acompaña.
 
-No rediseñé pantallas sueltas. Rediseñé la forma en que la app habla, espera y acompaña. Tomé estas decisiones:
+### Pedir lo justo.
 
-**1. Un formulario más corto y partido en pasos.** Separé lo que hacía falta para aprobar la cuenta de lo que se podía completar después. Con lo mínimo, el usuario entra a evaluación. Con el resto completo, accede al monto total. Mientras tanto, la app le dice qué monto puede pedir y por qué es menor. Nadie termina un formulario creyendo que ya pidió el préstamo.
+Separé lo que hacía falta para aprobar la cuenta de lo que se podía completar después. Con lo mínimo, entrás a evaluación. Con todo completo, accedés al monto total. Mientras tanto, la app te dice cuánto podés pedir y por qué.
 
-**2. Decir siempre en qué estado estás.** Estados visibles, mensajes y notificaciones push acompañan la espera de la aprobación. El problema pasó de "no entiendo qué pasó" a "estoy esperando algo y la app me lo cuenta".
+<figure><div class="shot-slot">Imagen · formulario antes y después</div><figcaption>De un formulario largo a pasos cortos.</figcaption></figure>
 
-**3. Pagar sin dudar.** Rediseñé el pago como un recorrido: cuánto debo, cuándo y cómo (transferencia, tarjeta, convenios bancarios), con carga de comprobante y un resumen final. Sumé promesas de pago que recuerdan la fecha elegida, para que pagar a tiempo sea fácil.
+### Saber siempre en qué paso estás.
 
-**4. Una voz que se parece a la gente.** Escribí una guía de tono con un criterio claro: tuteo, lenguaje neutro con toques de cercanía local y palabras cotidianas ("plata" en vez de "pisto" o "dinero"). Cada categoría tiene ejemplos y lo que no se debe decir.
+Estados visibles, mensajes y notificaciones acompañan la espera de la aprobación. "No entiendo qué pasó" se convirtió en "estoy esperando y la app me cuenta".
 
-**5. Cuati.** Una mascota que acompaña a lo largo de todo el flujo: da la bienvenida, explica los pasos difíciles y abre un chat de ayuda. Salta cuando algo sale bien y llora cuando algo no puede avanzar. Las emociones comunican el estado del proceso sin una línea de texto. Cuati responde dudas con un chatbot y acerca la marca a un público más joven.
+<figure><div class="shot-slot">Imagen · estados y notificaciones</div><figcaption>Cada estado de la solicitud, a la vista.</figcaption></figure>
 
-**6. Un sistema de diseño que escala.** Atomic design, alineado al brandbook y ampliado con nuevos colores, tramas e ilustraciones. Lo que diseñé para el onboarding sirve para lo que venga después.
+### Pagar sin dudar.
 
-## Qué cambió
+El pago pasó a ser un recorrido: cuánto debés, cuándo y cómo (transferencia, tarjeta o banco), con carga de comprobante y un resumen final. Las promesas de pago te recuerdan la fecha que elegiste.
 
-Con el lanzamiento, los tres frentes del problema se movieron a la vez:
+<figure><div class="shot-slot">Imagen · flujo de pago</div><figcaption>Del monto al comprobante, en un solo recorrido.</figcaption></figure>
 
-- **La conversión subió 60%.** Muchas más personas llegaban a pedir su préstamo.
-- **Los tickets de soporte bajaron.** Cuati y los estados claros absorbieron las dudas que antes llegaban a personas.
-- **Se pagó más a tiempo.** Entender cuándo y cómo pagar tuvo efecto directo en el comportamiento.
+### Hablar como la gente.
+
+Escribí una guía de tono: tuteo, palabras de todos los días y un toque de cercanía local. "Plata", no "pisto" ni "dinero". Cada categoría tiene ejemplos y lo que no se dice.
+
+<figure><div class="shot-slot">Imagen · guía de tono</div><figcaption>Qué decir, qué no, y por qué.</figcaption></figure>
+
+### Cuati.
+
+Una mascota que acompaña todo el flujo. Da la bienvenida, explica los pasos difíciles y abre el chat de ayuda. Salta cuando algo sale bien y llora cuando algo se traba: sus emociones cuentan el estado del proceso sin una línea de texto.
+
+<figure><div class="shot-slot">Imagen · Cuati y sus emociones</div><figcaption>Bienvenida, festejo, error: un personaje para cada momento.</figcaption></figure>
+
+## Un sistema que crece con el producto.
+
+Cada pantalla nueva salía de las mismas piezas. Así construí el sistema:
+
+### 1. Partir de la marca.
+
+Empecé por el brandbook de Cuadra. Lo que ya existía se respetó. Lo que le faltaba para vivir en una app se sumó: nuevos colores, tramas e ilustraciones.
+
+<figure><div class="shot-slot">Imagen · brandbook y paleta ampliada</div><figcaption>La marca original y lo que se sumó para el producto.</figcaption></figure>
+
+### 2. De lo chico a lo grande.
+
+Lo armé con atomic design. Primero las piezas básicas: color, tipografía, botones, campos. Después las combinaciones: un paso del formulario, una tarjeta de pago. Al final, las pantallas completas.
+
+<figure><div class="shot-slot">Imagen · átomos, moléculas y organismos</div><figcaption>De un botón a una pantalla de pago.</figcaption></figure>
+
+### 3. Cuati también es sistema.
+
+Las emociones de Cuati son componentes, con reglas de cuándo aparece cada una. Así el personaje se mantiene coherente en cualquier pantalla nueva.
+
+<figure><div class="shot-slot">Imagen · estados de Cuati como componentes</div><figcaption>Cada emoción, con su momento de uso.</figcaption></figure>
+
+Lo que diseñé para el onboarding sirve para lo que venga después.
+
+## Qué cambió.
+
+- **+60% de conversión.** Muchas más personas llegaron a pedir su préstamo.
+- **Menos tickets de soporte.** Cuati y los estados claros respondieron las dudas que antes llegaban a una persona.
+- **Más pagos a tiempo.** Entender cuándo y cómo pagar cambió el comportamiento.
 
 Hoy la app tiene 4.9 estrellas con más de 9.8 mil reseñas.
 
-## Lo que me llevo
+## Lo que me llevo.
 
 **El problema casi nunca es la pantalla.** Era la expectativa. Acortar el formulario ayudó, pero lo que movió el número fue decirle a la persona qué iba a pasar antes de que pasara.
 
-**En crédito, la claridad es el producto.** Quien decide si se anima a pedir plata no compara tasas: decide si entiende. Lo que se entiende, se paga. Lo que no, se abandona.
-
-**Comunicar es parte del producto.** Los estados, el tono, las notificaciones y Cuati no se sumaron al final: son lo que hizo que el proceso se entendiera. Una persona que sabe en qué paso está y qué sigue es una persona que termina.
-
-**Inclusión financiera se diseña, no se declara.** Una cuenta por familia, Android y montos chicos no son casos borde en América Latina. Son el mercado.
+**En crédito, la claridad es el producto.** Lo que se entiende, se paga. Lo que no, se abandona.
