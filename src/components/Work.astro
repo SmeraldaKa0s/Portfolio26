@@ -2,9 +2,12 @@
 import { getCollection } from "astro:content";
 import Media from "./Media.astro";
 import CuadraFormaDePago from "./shots/CuadraFormaDePago.astro";
+import CuadraTienda from "./shots/CuadraTienda.astro";
 
 // live components a project can put in a home image slot (content.config.ts: gallery[].component)
-const shotComponents = { "cuadra-forma-de-pago": CuadraFormaDePago };
+const shotComponents = { "cuadra-forma-de-pago": CuadraFormaDePago, "cuadra-tienda": CuadraTienda };
+// the three slots after the cover: two side by side (3:4), then one wide (8:5)
+const slotRatios = ["3 / 4", "3 / 4", "8 / 5"];
 
 import { VISIBLE_PROJECTS } from "../content/site";
 
@@ -48,12 +51,19 @@ const projects = (await getCollection("projects"))
 								background={project.data.media.background}
 								alt={project.data.title}
 							/></div>
-						<div class="journey__shot" data-journey-shot>{project.data.gallery?.[0]?.component ? (() => {
-							const Shot = shotComponents[project.data.gallery[0].component];
-							return <div class="journey__live" style="aspect-ratio: 3 / 4"><Shot /></div>;
-						})() : <Media kind="image" ratio="3 / 4" src={project.data.gallery?.[0]?.src} alt={project.data.gallery?.[0]?.alt} />}</div>
-						<div class="journey__shot" data-journey-shot><Media kind="image" ratio="3 / 4" src={project.data.gallery?.[1]?.src} alt={project.data.gallery?.[1]?.alt} /></div>
-						<div class="journey__shot journey__shot--full" data-journey-shot><Media kind="image" ratio="8 / 5" src={project.data.gallery?.[2]?.src} alt={project.data.gallery?.[2]?.alt} /></div>
+						{slotRatios.map((ratio, i) => {
+							const shot = project.data.gallery?.[i];
+							const Shot = shot?.component && shotComponents[shot.component];
+							return (
+								<div class:list={["journey__shot", { "journey__shot--full": i === 2 }]} data-journey-shot>
+									{Shot ? (
+										<div class="journey__live" style={`aspect-ratio: ${ratio}`}><Shot /></div>
+									) : (
+										<Media kind="image" ratio={ratio} src={shot?.src} alt={shot?.alt} />
+									)}
+								</div>
+							);
+						})}
 					</a>
 
 					<div class="journey__cap" data-journey-cap>
