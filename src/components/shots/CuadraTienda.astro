@@ -1,6 +1,6 @@
 ---
-// Cuadra in the app store, as a loop for a home shot: a cursor hovers and presses "Obtener", the button
-// downloads and turns into "Abrir", then a phone rises with the app installing on its home screen.
+// Cuadra in the app store, as a loop for a home shot: "Obtener" lights up as if tapped, downloads and
+// turns into "Abrir"; then a phone, drawn in HTML on white, rises with the app on its home screen.
 // The store card is the image app-tienda.jpg (3:4); the button is redrawn in HTML exactly over the
 // image's own button so it can react. Positions are percentages of that image.
 ---
@@ -15,23 +15,28 @@
 		</span>
 	</div>
 
-	<div class="store__phone" aria-hidden="true">
-		<img src="/proyectos/cuadra/app-instalada.png" alt="" loading="lazy" decoding="async" />
-		<span class="store__install"></span>
+	<div class="store__home" aria-hidden="true">
+		<div class="store__phone">
+			<div class="store__screen">
+				<div class="store__status">
+					<span class="store__time">12:45</span>
+					<span class="store__island"></span>
+					<span class="store__icons">
+						<svg viewBox="0 0 24 18"><path d="M12 17.5 15.3 13.6a4.6 4.6 0 0 0-6.6 0L12 17.5Zm-5.6-6.4a8 8 0 0 1 11.2 0l2.1-2.4a11.2 11.2 0 0 0-15.4 0l2.1 2.4ZM2 6.2a14.4 14.4 0 0 1 20 0l2-2.4a17.6 17.6 0 0 0-24 0l2 2.4Z" fill="#fff"/></svg>
+						<svg viewBox="0 0 30 14"><rect x="0.5" y="0.5" width="25" height="13" rx="4" fill="#fff"/><rect x="27" y="4.5" width="2.5" height="5" rx="1.2" fill="#fff" opacity="0.5"/></svg>
+					</span>
+				</div>
+				<div class="store__app">
+					<img src="/proyectos/cuadra/cuadra-icono.jpg" alt="" loading="lazy" decoding="async" />
+					<span>Cuadra</span>
+				</div>
+				<span class="store__bar"></span>
+			</div>
+		</div>
 	</div>
-
-	<svg class="store__cursor" viewBox="0 0 24 24" aria-hidden="true">
-		<path d="M5 3.5v15.2l4.2-3.9 2.6 5.8 2.6-1.1-2.6-5.7 5.7-.3L5 3.5Z" fill="#fff" stroke="#1d1d27" stroke-width="1.3" stroke-linejoin="round" />
-	</svg>
 </div>
 
 <style>
-	@property --p {
-		syntax: "<percentage>";
-		inherits: false;
-		initial-value: 0%;
-	}
-
 	.store {
 		--cycle: 9s;
 		--blue: #3172f4;
@@ -200,20 +205,52 @@
 		}
 	}
 
-	/* the phone: the top of a phone, larger than the shot, rising from the bottom edge */
+	/* the phone scene: the image as it comes, on its own white, fading in over the blue */
+	.store__home {
+		position: absolute;
+		inset: 0;
+		background: #fff;
+		opacity: 0;
+		animation: store-home var(--cycle) ease-in-out infinite;
+	}
+
+	@keyframes store-home {
+		0%,
+		40% {
+			opacity: 0;
+		}
+		46%,
+		90% {
+			opacity: 1;
+		}
+		97%,
+		100% {
+			opacity: 0;
+		}
+	}
+
+	/* the phone: a whole handset, centred, rising from below; inner sizes are relative to the phone */
 	.store__phone {
 		position: absolute;
-		left: -8%;
-		bottom: 0;
-		width: 190%;
-		transform: translateY(105%);
+		left: 50%;
+		top: 7cqh;
+		height: 86cqh;
+		aspect-ratio: 9 / 19.5;
+		padding: 1.3cqh;
+		border-radius: 9cqh;
+		background: linear-gradient(145deg, #4b4b52, #1b1b1f 30%, #2c2c31 70%, #5a5a62);
+		box-shadow:
+			0 0 0 0.25cqh #8d8d96,
+			0 2cqh 5cqh rgb(30 20 60 / 0.25);
+		translate: -50% 0;
+		transform: translateY(110%);
 		animation: store-phone var(--cycle) cubic-bezier(0.22, 1, 0.36, 1) infinite;
 	}
 
 	@keyframes store-phone {
 		0%,
 		41% {
-			transform: translateY(105%);
+			transform: translateY(110%);
 		}
 		52%,
 		88% {
@@ -221,79 +258,110 @@
 		}
 		96%,
 		100% {
-			transform: translateY(105%);
+			transform: translateY(110%);
 		}
 	}
 
-	/* installing: the icon dims under a ring that fills, then clears (icon at 101–231 × 222–348 of 884 × 430) */
-	.store__install {
-		position: absolute;
-		left: 11.4%;
-		top: 51.6%;
-		width: 14.7%;
-		height: 29.3%;
-		border-radius: 22%;
+	.store__screen {
+		position: relative;
+		height: 100%;
+		overflow: hidden;
+		container-type: size;
+		border-radius: 7.8cqh;
 		background:
-			radial-gradient(circle, transparent 31%, rgb(0 0 0 / 0.45) 32%, rgb(0 0 0 / 0.45) 35%, transparent 36%),
-			conic-gradient(rgb(255 255 255 / 0) var(--p), rgb(20 20 30 / 0.55) 0);
-		animation: store-install var(--cycle) linear infinite;
+			radial-gradient(70% 45% at 50% 88%, #4b2fd6 0%, transparent 70%),
+			linear-gradient(170deg, #dd5ad4 0%, #b44cef 40%, #9443ee 70%, #6a3ae4 100%);
+		color: #fff;
 	}
 
-	@keyframes store-install {
-		0%,
-		52% {
-			--p: 0%;
-			opacity: 1;
-		}
-		66% {
-			--p: 100%;
-			opacity: 1;
-		}
-		70%,
-		100% {
-			--p: 100%;
-			opacity: 0;
-		}
+	.store__status {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: 9cqh;
+		padding: 0 9cqw;
 	}
 
-	/* the cursor: comes in from the corner, rests on the button, clicks, leaves */
-	.store__cursor {
+	.store__time {
+		font-size: 6.4cqw;
+		font-weight: 600;
+		letter-spacing: 0.01em;
+	}
+
+	.store__island {
 		position: absolute;
-		left: 0;
-		top: 0;
-		width: 5.2cqw;
-		height: 5.2cqw;
-		filter: drop-shadow(0 0.3cqw 0.6cqw rgb(0 0 0 / 0.25));
-		animation: store-cursor var(--cycle) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+		left: 50%;
+		top: 2.6cqh;
+		width: 30cqw;
+		height: 4.4cqh;
+		border-radius: 999px;
+		background: #0b0b0d;
+		translate: -50% 0;
 	}
 
-	@keyframes store-cursor {
-		0% {
+	.store__icons {
+		display: flex;
+		align-items: center;
+		gap: 2cqw;
+	}
+
+	.store__icons svg:first-child {
+		width: 6cqw;
+	}
+
+	.store__icons svg:last-child {
+		width: 8cqw;
+	}
+
+	/* the app, first slot of the home screen; it settles in with a small pop once the phone is up */
+	.store__app {
+		position: absolute;
+		left: 8cqw;
+		top: 12cqh;
+		width: 23cqw;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.2cqh;
+		animation: store-app var(--cycle) cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+	}
+
+	.store__app img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		border-radius: 23%;
+		box-shadow: 0 0.6cqh 1.6cqh rgb(40 10 90 / 0.25);
+	}
+
+	.store__app span {
+		font-size: 4.8cqw;
+		font-weight: 600;
+	}
+
+	@keyframes store-app {
+		0%,
+		53% {
 			opacity: 0;
-			transform: translate(78cqw, 86cqh) scale(1);
+			transform: scale(0.6);
 		}
-		4% {
-			opacity: 1;
-			transform: translate(78cqw, 86cqh) scale(1);
-		}
-		14%,
-		20% {
-			opacity: 1;
-			transform: translate(51cqw, 51cqh) scale(1);
-		}
-		22% {
-			transform: translate(51cqw, 51cqh) scale(0.85);
-		}
-		25%,
-		30% {
-			opacity: 1;
-			transform: translate(51cqw, 51cqh) scale(1);
-		}
-		36%,
+		60%,
 		100% {
-			opacity: 0;
-			transform: translate(62cqw, 66cqh) scale(1);
+			opacity: 1;
+			transform: scale(1);
 		}
+	}
+
+	.store__bar {
+		position: absolute;
+		left: 50%;
+		bottom: 1.6cqh;
+		width: 36cqw;
+		height: 0.9cqh;
+		border-radius: 999px;
+		background: rgb(255 255 255 / 0.85);
+		translate: -50% 0;
 	}
 
 	/* still with reduced motion: the store card as it is */
@@ -303,13 +371,12 @@
 		.store__label,
 		.store__spin,
 		.store__phone,
-		.store__install,
-		.store__cursor {
+		.store__app,
+		.store__home {
 			animation: none;
 		}
 
-		.store__phone,
-		.store__cursor,
+		.store__home,
 		.store__spin,
 		.store__label--open {
 			display: none;
