@@ -11,13 +11,16 @@ interface Props {
 
 const { kind = "image", ratio = "8 / 5", label, src, poster, background, alt } = Astro.props;
 const hasVideo = kind === "video" && Boolean(src);
+const hasImage = kind === "image" && Boolean(src);
 const boxStyle = [`aspect-ratio: ${ratio}`, hasVideo && background && `background: ${background}`]
 	.filter(Boolean)
 	.join("; ");
 ---
 
-<div class:list={["placeholder-media", { "media--video": hasVideo }]} style={boxStyle}>
-	{hasVideo ? (
+<div class:list={["placeholder-media", { "media--video": hasVideo, "media--image": hasImage }]} style={boxStyle}>
+	{hasImage ? (
+		<img class="media-image" src={src} alt={alt ?? ""} loading="lazy" decoding="async" />
+	) : hasVideo ? (
 		<video
 			class="media-video"
 			src={src}
@@ -45,8 +48,17 @@ const boxStyle = [`aspect-ratio: ${ratio}`, hasVideo && background && `backgroun
 </script>
 
 <style>
-	.media--video {
+	.media--video,
+	.media--image {
 		border: 0;
+	}
+
+	/* an image fills its box; the box's ratio decides the crop */
+	.media-image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
 	/* A 16:9 video at this width leaves the same margin on all four sides of an 8:5 box,

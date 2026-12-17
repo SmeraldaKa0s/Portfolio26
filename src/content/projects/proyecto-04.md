@@ -27,6 +27,11 @@ facts:
     items: ["Discovery", "Arquitectura de información", "UX/UI", "Guía de tono", "Personaje", "Sistema de diseño"]
   - label: "Año"
     items: ["2025"]
+gallery:
+  - {}
+  - {}
+  - src: "/proyectos/cuadra/home-telefonos.jpg"
+    alt: "Cuatro variantes de la home de Cuadra"
 media:
   kind: image
   ratio: "8 / 5"

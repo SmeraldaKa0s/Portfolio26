@@ -44,9 +44,9 @@ const projects = (await getCollection("projects"))
 								background={project.data.media.background}
 								alt={project.data.title}
 							/></div>
-						<div class="journey__shot" data-journey-shot><Media kind="image" ratio="3 / 4" /></div>
-						<div class="journey__shot" data-journey-shot><Media kind="image" ratio="3 / 4" /></div>
-						<div class="journey__shot journey__shot--full" data-journey-shot><Media kind="image" ratio="8 / 5" /></div>
+						<div class="journey__shot" data-journey-shot><Media kind="image" ratio="3 / 4" src={project.data.gallery?.[0]?.src} alt={project.data.gallery?.[0]?.alt} /></div>
+						<div class="journey__shot" data-journey-shot><Media kind="image" ratio="3 / 4" src={project.data.gallery?.[1]?.src} alt={project.data.gallery?.[1]?.alt} /></div>
+						<div class="journey__shot journey__shot--full" data-journey-shot><Media kind="image" ratio="8 / 5" src={project.data.gallery?.[2]?.src} alt={project.data.gallery?.[2]?.alt} /></div>
 					</a>
 
 					<div class="journey__cap" data-journey-cap>
