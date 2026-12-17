@@ -106,7 +106,7 @@ Separé lo que hacía falta para aprobar la cuenta de lo que se podía completar
 
 Estados visibles, mensajes y notificaciones acompañan la espera de la aprobación. "No entiendo qué pasó" se convirtió en "estoy esperando y la app me cuenta".
 
-<figure><div class="shot-slot">Imagen · estados y notificaciones</div></figure>
+<figure><img src="/proyectos/cuadra/home-estados.jpg" width="1600" height="760" loading="lazy" alt="Cuatro variantes de la home de Cuadra: avance del proceso, revisión exitosa, monto disponible para pedir y gestión de mora" /></figure>
 
 ### Pagar sin dudar.
 
