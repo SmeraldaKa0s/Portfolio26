@@ -1,5 +1,5 @@
 ---
-title: "Dondeestudio: carreras con futuro"
+title: "Dónde Estudio"
 category: "Agentic AI · EdTech"
 excerpt: "Una app para elegir carrera cuando nadie te lo explicó: búsqueda semántica sobre toda la oferta universitaria argentina, con el mercado de trabajo y los sueldos reales de cada carrera."
 order: 1
@@ -21,7 +21,7 @@ media:
   background: "#0d5a43"
 ---
 
-En la Argentina hay más de 13.500 carreras universitarias, pero quien termina el secundario sin nadie en su familia que haya ido a la universidad elige entre muy pocas. Dondeestudio pone toda la oferta en un solo lugar, buscable escribiendo como hablás, para que elegir deje de depender de lo que ya conocés.
+En la Argentina hay más de 13.500 carreras universitarias, pero quien termina el secundario sin nadie en su familia que haya ido a la universidad elige entre muy pocas. Dónde Estudio pone toda la oferta en un solo lugar, buscable escribiendo como hablás, para que elegir deje de depender de lo que ya conocés.
 
 **Rol:** Producto y diseño · **Equipo:** Belisario Studio · **Construido con:** Claude Code · **Fecha:** 2026
 
@@ -57,7 +57,7 @@ La primera etapa resuelve la base: que toda la oferta universitaria se pueda enc
 
 ## Cómo lo construimos
 
-Dondeestudio lo construyeron agentes de IA con Claude Code, de punta a punta: el extractor que baja las 13.531 carreras de la fuente oficial, la base de datos, el buscador, el mapa y la vista semántica. El trabajo humano se movió a otro lugar: decidir qué construir, en qué orden y con qué reglas.
+Dónde Estudio lo construyeron agentes de IA con Claude Code, de punta a punta: el extractor que baja las 13.531 carreras de la fuente oficial, la base de datos, el buscador, el mapa y la vista semántica. El trabajo humano se movió a otro lugar: decidir qué construir, en qué orden y con qué reglas.
 
 El riesgo del código escrito por agentes es conocido: cada pieza se ve bien por separado, pero el conjunto se desordena. Ya había una función igual dos carpetas más allá, o un supuesto que nadie escribió. La respuesta no fue revisar más, que no escala, sino convertir cada regla en algo que se controla solo.
 
