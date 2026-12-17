@@ -84,12 +84,6 @@ Lo armé con atomic design. Primero las piezas básicas: color, tipografía, bot
 
 <figure><div class="shot-slot">Imagen · átomos, moléculas y organismos</div></figure>
 
-### 3. Cuati también es sistema.
-
-Cuati, la mascota de la app, tiene emociones que son componentes, con reglas de cuándo aparece cada una. Así el personaje se mantiene coherente en cualquier pantalla nueva.
-
-<figure><div class="shot-slot">Imagen · estados de Cuati como componentes</div></figure>
-
 Lo que diseñé para el onboarding sirve para lo que venga después.
 
 ## Un proceso que se explica solo.
@@ -120,16 +114,16 @@ Escribí una guía de tono: tuteo, palabras de todos los días y un toque de cer
 
 <figure><div class="shot-slot">Imagen · guía de tono</div></figure>
 
-### Cuati.
+## Cuati.
 
 Una mascota que acompaña todo el flujo. Da la bienvenida, explica los pasos difíciles y abre el chat de ayuda. Salta cuando algo sale bien y llora cuando algo se traba: sus emociones cuentan el estado del proceso sin una línea de texto.
 
-<figure><div class="shot-slot">Imagen · Cuati y sus emociones</div></figure>
+<figure><video src="/proyectos/cuadra/cuati.mp4" poster="/proyectos/cuadra/cuati-poster.jpg" autoplay muted loop playsinline aria-label="Cuati en cuatro momentos del flujo: bienvenida, cuenta verificada, error y pedido de ayuda"></video></figure>
 
 ## Qué cambió.
 
 - **+60% de conversión.** Muchas más personas llegaron a pedir su préstamo.
-- **Menos tickets de soporte.** Cuati y los estados claros respondieron las dudas que antes llegaban a una persona.
+- **Menos tickets de soporte.** Las dudas que antes llegaban a una persona ahora se resuelven en la app.
 - **Más pagos a tiempo.** Entender cuándo y cómo pagar cambió el comportamiento.
 
 Hoy la app tiene 4.9 estrellas con más de 9.8 mil reseñas.
