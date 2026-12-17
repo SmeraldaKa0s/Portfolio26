@@ -305,6 +305,14 @@ const notes = await Promise.all(
 		text-align: center;
 	}
 
+	/* videos inside the story: full width, rounded like the image slots */
+	.project__body :global(video) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 10px;
+	}
+
 	.project__body :global(figcaption) {
 		margin-top: 10px;
 		font-size: 13px;
@@ -446,6 +454,14 @@ const notes = await Promise.all(
 </style>
 
 <script>
+	// videos in the story loop on their own; with reduced motion they stay on their first frame
+	if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		document.querySelectorAll<HTMLVideoElement>(".project__body video[autoplay]").forEach((video) => {
+			video.removeAttribute("autoplay");
+			video.pause();
+		});
+	}
+
 	// open the note drawer from links like #nota-<id>; the URL keeps the hash, so a note can be shared
 	// and the browser's back button closes it
 	const drawer = document.querySelector<HTMLDialogElement>("[data-note-drawer]");

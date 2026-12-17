@@ -74,7 +74,7 @@ Antes de las pantallas, las piezas. Armé un [sistema de diseño](#nota-cuadra-s
 
 Empecé por el brandbook de Cuadra. Lo que ya existía se respetó. Lo que le faltaba para vivir en una app se sumó: nuevos colores, tramas e ilustraciones.
 
-<figure><div class="shot-slot">Imagen · brandbook y paleta ampliada</div><figcaption>La marca original y lo que se sumó para el producto.</figcaption></figure>
+<figure><video src="/proyectos/cuadra/marca-paleta.mp4" poster="/proyectos/cuadra/marca-paleta-poster.jpg" autoplay muted loop playsinline aria-label="La paleta de Cuadra: Deep Blue, Blue Sky, Neón, Purple y White"></video><figcaption>La paleta de Cuadra, llevada a la app.</figcaption></figure>
 
 ### 2. De lo chico a lo grande.
 
