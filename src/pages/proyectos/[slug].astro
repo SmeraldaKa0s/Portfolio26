@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
 import CTA from "../../components/CTA.astro";
 import Media from "../../components/Media.astro";
+import CuadraSistema from "../../components/shots/CuadraSistema.astro";
 import { projectMarkdownPath } from "../../lib/markdown";
 
 export async function getStaticPaths() {
@@ -19,6 +20,10 @@ const { Content } = await render(project);
 
 // notes this case study links to with [words](#nota-<id>): each opens in the side drawer
 const linked = new Set([...(project.body ?? "").matchAll(/\(#nota-([\w-]+)\)/g)].map((m) => m[1]));
+// live figures: an empty <figure data-live="<id>"></figure> in the Markdown is filled with the component of that id
+const liveFigures = { "cuadra-sistema": CuadraSistema };
+const lives = Object.entries(liveFigures).filter(([id]) => (project.body ?? "").includes(`data-live="${id}"`));
+
 const notes = await Promise.all(
 	(await getCollection("notes"))
 		.filter((note) => linked.has(note.id))
@@ -44,7 +49,15 @@ const notes = await Promise.all(
 			<h1 class="project__title">{project.data.title}</h1>
 			<p class="project__excerpt">{project.data.excerpt}</p>
 
-			<Media kind={project.data.media.kind} ratio="16 / 9" />
+			{
+				project.data.hero ? (
+					<div class="project__hero">
+						<Media kind="video" ratio="16 / 9" src={project.data.hero.src} poster={project.data.hero.poster} alt={project.data.hero.alt} />
+					</div>
+				) : (
+					<Media kind={project.data.media.kind} ratio="16 / 9" />
+				)
+			}
 
 
 			<div class:list={["project__layout", { "project__layout--stats": project.data.stats }]}>
@@ -76,6 +89,21 @@ const notes = await Promise.all(
 						)
 					}
 					<Content />
+					{lives.map(([id, Live]) => (
+						<div hidden data-live-src={id}><Live /></div>
+					))}
+					{
+						lives.length > 0 && (
+							<script is:inline>
+								// move each live figure into its place in the text before the first paint
+								document.querySelectorAll("[data-live-src]").forEach((src) => {
+									const slot = document.querySelector(`figure[data-live="${src.dataset.liveSrc}"]`);
+									if (slot) slot.append(...src.childNodes);
+									src.remove();
+								});
+							</script>
+						)
+					}
 				</div>
 			</div>
 		</div>
@@ -162,6 +190,24 @@ const notes = await Promise.all(
 		font-size: clamp(28px, 5vw, 40px);
 		margin: 0 0 24px;
 		max-width: 20ch;
+	}
+
+	/* the case's own video at the top: full bleed in its box, a little narrower than the page so the title still leads */
+	.project__hero {
+		max-width: 1120px;
+	}
+
+	.project__hero :global(.placeholder-media) {
+		border-radius: 10px;
+		overflow: hidden;
+		background: #111fc3;
+	}
+
+	.project__hero :global(.media-video) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 0;
 	}
 
 	.project__excerpt {

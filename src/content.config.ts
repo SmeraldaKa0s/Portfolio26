@@ -25,6 +25,8 @@ const projects = defineCollection({
 			)
 			.max(3)
 			.optional(),
+		// optional video at the top of the case study page (the home keeps using media)
+		hero: z.object({ src: z.string(), poster: z.string().optional(), alt: z.string().optional() }).optional(),
 		media: z.object({
 			kind: z.enum(["image", "video"]).default("image"),
 			ratio: z.string().default("8 / 5"),

@@ -32,6 +32,10 @@ gallery:
   - component: "cuadra-tienda"
   - src: "/proyectos/cuadra/mockup-mano.jpg"
     alt: "Una persona pide un préstamo de Q 800 en la app de Cuadra y elige pagarlo en dos cuotas"
+hero:
+  src: "/proyectos/cuadra/reel.mp4"
+  poster: "/proyectos/cuadra/reel-poster.jpg"
+  alt: "Video de Cuadra: las pantallas de la app, componentes que cambian de estado, el monto disponible y personas felices con su préstamo"
 media:
   kind: image
   ratio: "8 / 5"
@@ -88,7 +92,7 @@ Empecé por el brandbook de Cuadra. Lo que ya existía se respetó. Lo que le fa
 
 Lo armé con atomic design. Primero las piezas básicas: color, tipografía, botones, campos. Después las combinaciones: un paso del formulario, una tarjeta de pago. Al final, las pantallas completas.
 
-<figure><div class="shot-slot">Imagen · átomos, moléculas y organismos</div></figure>
+<figure data-live="cuadra-sistema"></figure>
 
 Lo que diseñé para el onboarding sirve para lo que venga después.
 
