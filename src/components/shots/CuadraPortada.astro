@@ -37,7 +37,7 @@
 		<span class="method" style="--i:2"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></b>Transferencia</span>
 		<span class="method" style="--i:3"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="18" height="10" rx="1.5"/><circle cx="12" cy="12" r="2.2"/></svg></b>Efectivo</span>
 		</div>
-		<div class="pick__foot"><span>Cancelar</span><span class="btn btn--primary">Continuar</span></div>
+		<div class="pick__foot"><span class="btn btn--text btn--on-dark">Cancelar</span><span class="btn btn--primary">Continuar</span></div>
 		</div>
 		<div class="tile hero" style="top:19.6cqw;height:60cqw">
 		<div class="status"><span>9:30</span><i></i><svg viewBox="0 0 44 14"><path d="M18 12h3V8h-3Zm5 0h3V5h-3Zm5 0h3V2h-3Z" fill="#22203a"/><rect x="34" y="3" width="9" height="9" rx="2" fill="#22203a"/></svg></div>
@@ -148,6 +148,8 @@
 	@keyframes cp-pick{0%,2%{opacity:0}6%,23%{opacity:1}27%,100%{opacity:0}}
 	.pick__foot{display:flex;justify-content:space-between;align-items:center;font-size:1.2cqw}
 	.pick__foot .btn{padding-inline:2.2cqw}
+	/* Cancelar is a button too, just without a fill: same box and padding as Continuar, so both sides match */
+	.btn--on-dark{color:#fff}
 	
 	/* 4 · hero: the app's own "Disponible" gauge (col 2) */
 	.hero{background:#fff;display:flex;flex-direction:column;align-items:center}
