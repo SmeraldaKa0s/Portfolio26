@@ -10,6 +10,21 @@ const projects = defineCollection({
 		order: z.number(),
 		// headline figures shown as a big-number strip under the cover (optional)
 		stats: z.array(z.object({ value: z.string(), label: z.string(), note: z.string().optional() })).optional(),
+		// fact sheet under the cover: role, client, what I did… (optional; one or more lines per entry)
+		facts: z.array(z.object({ label: z.string(), items: z.array(z.string()) })).optional(),
+		// the other three images of the project on the home, in order (two side by side, then one wide);
+		// an entry without src stays a placeholder
+		// component: a live piece built in HTML instead of an image (see Work.astro for the names)
+		gallery: z
+			.array(
+				z.object({
+					src: z.string().optional(),
+					alt: z.string().optional(),
+					component: z.enum(["cuadra-forma-de-pago", "cuadra-tienda"]).optional(),
+				}),
+			)
+			.max(3)
+			.optional(),
 		media: z.object({
 			kind: z.enum(["image", "video"]).default("image"),
 			ratio: z.string().default("8 / 5"),
@@ -17,8 +32,21 @@ const projects = defineCollection({
 			poster: z.string().optional(),
 			// colour behind the video: the whole frame stays visible inside the box
 			background: z.string().optional(),
+			// or a live component drawn in HTML instead of an image (Work.astro: shotComponents)
+			component: z.enum(["cuadra-portada"]).optional(),
 		}),
 	}),
 });
 
-export const collections = { projects };
+// notes: a longer aside on one term of a case study, opened in a side drawer from a link in the text.
+// Link from a case study with [the words](#nota-<file name>).
+const notes = defineCollection({
+	loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
+	schema: z.object({
+		title: z.string(),
+		// small label above the title, e.g. the project's name (optional)
+		kicker: z.string().optional(),
+	}),
+});
+
+export const collections = { projects, notes };

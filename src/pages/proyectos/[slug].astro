@@ -16,6 +16,14 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+
+// notes this case study links to with [words](#nota-<id>): each opens in the side drawer
+const linked = new Set([...(project.body ?? "").matchAll(/\(#nota-([\w-]+)\)/g)].map((m) => m[1]));
+const notes = await Promise.all(
+	(await getCollection("notes"))
+		.filter((note) => linked.has(note.id))
+		.map(async (note) => ({ note, Body: (await render(note)).Content })),
+);
 ---
 
 <Layout title={`${project.data.title} – Alexandra Lerner`} markdown={projectMarkdownPath(project)}>
@@ -38,6 +46,7 @@ const { Content } = await render(project);
 
 			<Media kind={project.data.media.kind} ratio="16 / 9" />
 
+
 			<div class:list={["project__layout", { "project__layout--stats": project.data.stats }]}>
 				{
 					project.data.stats && (
@@ -54,11 +63,46 @@ const { Content } = await render(project);
 				}
 
 				<div class="project__body">
+					{
+						project.data.facts && (
+							<p class="project__facts">
+								{project.data.facts.map((fact, i) => (
+									<>
+										{i > 0 && " · "}
+										<strong>{fact.label}:</strong> {fact.items.join(", ")}
+									</>
+								))}
+							</p>
+						)
+					}
 					<Content />
 				</div>
 			</div>
 		</div>
 	</article>
+
+	{
+		notes.length > 0 && (
+			<dialog class="note-drawer" data-note-drawer>
+				<div class="note-drawer__bar">
+					<button type="button" class="note-drawer__close" aria-label="Cerrar" data-note-close>
+						<svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+							<path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+						</svg>
+					</button>
+				</div>
+				<div class="note-drawer__scroll">
+					{notes.map(({ note, Body }) => (
+						<section class="note-drawer__note project__body" id={`nota-${note.id}`} hidden>
+							{note.data.kicker && <p class="eyebrow note-drawer__kicker">{note.data.kicker}</p>}
+							<h2 class="note-drawer__title" id={`nota-${note.id}-title`}>{note.data.title}</h2>
+							<Body />
+						</section>
+					))}
+				</div>
+			</dialog>
+		)
+	}
 
 	<CTA />
 </Layout>
@@ -149,7 +193,7 @@ const { Content } = await render(project);
 	@media (min-width: 900px) {
 		.project__layout--stats {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 			gap: 48px;
 		}
 
@@ -157,9 +201,10 @@ const { Content } = await render(project);
 			margin-top: 0;
 		}
 
+		/* same offset as the sticky titles on the home: clear of the fixed nav row */
 		.project__stats {
 			position: sticky;
-			top: 32px;
+			top: var(--sticky-top);
 			align-self: start;
 		}
 	}
@@ -167,7 +212,7 @@ const { Content } = await render(project);
 	.project__stats {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 32px 24px;
+		gap: 20px 24px;
 		margin: 0;
 	}
 
@@ -178,29 +223,293 @@ const { Content } = await render(project);
 	.project__stat-value {
 		font-family: var(--font-display);
 		font-weight: 500;
-		font-size: clamp(32px, 4.5vw, 48px);
+		font-size: 28px;
 		line-height: 1;
 		letter-spacing: -0.02em;
 		color: var(--fg);
 	}
 
 	.project__stat-label {
-		margin: 12px 0 0;
+		margin: 8px 0 0;
 		max-width: 22ch;
-		font-size: 15px;
+		font-size: 13px;
 		line-height: 1.35;
 		color: var(--fg);
 	}
 
 	.project__stat-note {
 		margin: 4px 0 0;
-		font-size: 13px;
+		font-size: 12px;
 		color: var(--muted);
 	}
 
+	/* the story fills its column so images can be large; text keeps a comfortable 65-character line */
 	.project__body {
-		max-width: 65ch;
 		margin-top: 48px;
 		color: var(--muted);
 	}
+
+	.project__body > :global(:not(figure)) {
+		max-width: 65ch;
+	}
+
+	/* facts: one line at the top of the story, labels in white (like "Team: … · Duration: …") */
+	.project__facts {
+		margin: 0 0 32px;
+		line-height: 1.6;
+	}
+
+	.project__facts strong {
+		font-weight: 500;
+		color: var(--fg);
+	}
+
+	/* chapters: short headline, white, with room above it */
+	.project__body :global(h2) {
+		margin: 72px 0 16px;
+		font-weight: 500;
+		font-size: clamp(22px, 3vw, 28px);
+		line-height: 1.15;
+		color: var(--fg);
+	}
+
+	.project__body :global(h3) {
+		margin: 40px 0 8px;
+		font-weight: 500;
+		font-size: 18px;
+		color: var(--fg);
+	}
+
+	/* image slots: a dashed box with the caption inside until the real image arrives */
+	.project__body :global(figure) {
+		margin: 32px 0 8px;
+	}
+
+	.project__body :global(.shot-slot) {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 16 / 10;
+		padding: 24px;
+		border: 1px dashed var(--border-color);
+		border-radius: 10px;
+		background: var(--bg-raised);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		text-align: center;
+	}
+
+	/* images and videos inside the story: full width, rounded like the image slots */
+	.project__body :global(figure img),
+	.project__body :global(video) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 10px;
+	}
+
+	.project__body :global(figcaption) {
+		margin-top: 10px;
+		font-size: 13px;
+		line-height: 1.4;
+	}
+
+	/* links that open a note: accent underline, like any link in the text, with the pointer on hover */
+	.project__body :global(a[href^="#nota-"]) {
+		color: var(--fg);
+		text-decoration: underline;
+		text-decoration-color: var(--accent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+		transition: color 0.2s ease;
+	}
+
+	@media (hover: hover) {
+		.project__body :global(a[href^="#nota-"]:hover) {
+			color: var(--accent);
+		}
+	}
+
+	/* note drawer: comes in from the right, inset from the edges, page dimmed behind it */
+	.note-drawer {
+		position: fixed;
+		inset: 8px 8px 8px auto;
+		width: min(960px, calc(100% - 16px));
+		height: auto;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--border-color);
+		border-radius: 16px;
+		background: var(--bg-raised);
+		color: var(--muted);
+		transform: translateX(calc(100% + 16px));
+		transition:
+			transform 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+			overlay 0.4s allow-discrete,
+			display 0.4s allow-discrete;
+	}
+
+	.note-drawer:not([open]) {
+		display: none;
+	}
+
+	.note-drawer[open] {
+		transform: none;
+	}
+
+	@starting-style {
+		.note-drawer[open] {
+			transform: translateX(calc(100% + 16px));
+		}
+	}
+
+	.note-drawer::backdrop {
+		background: rgb(0 0 0 / 0);
+		transition:
+			background-color 0.4s ease,
+			overlay 0.4s allow-discrete,
+			display 0.4s allow-discrete;
+	}
+
+	.note-drawer[open]::backdrop {
+		background: rgb(0 0 0 / 0.6);
+	}
+
+	@starting-style {
+		.note-drawer[open]::backdrop {
+			background: rgb(0 0 0 / 0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.note-drawer,
+		.note-drawer::backdrop {
+			transition: none;
+		}
+	}
+
+	.note-drawer__bar {
+		display: flex;
+		justify-content: flex-end;
+		padding: 12px;
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.note-drawer__close {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		color: var(--muted);
+		cursor: pointer;
+		transition:
+			background-color 0.2s ease,
+			color 0.2s ease;
+	}
+
+	@media (hover: hover) {
+		.note-drawer__close:hover {
+			background: var(--border-color);
+			color: var(--fg);
+		}
+	}
+
+	.note-drawer__close:focus-visible {
+		background: var(--border-color);
+		color: var(--fg);
+		outline: none;
+	}
+
+	.note-drawer__scroll {
+		flex: 1;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: 56px clamp(24px, 8%, 96px) 80px;
+	}
+
+	.note-drawer__note {
+		margin: 0 auto;
+	}
+
+	.note-drawer__kicker {
+		margin: 0 0 12px;
+	}
+
+	.note-drawer .note-drawer__title {
+		margin: 0 0 24px;
+		font-size: clamp(28px, 4vw, 40px);
+	}
 </style>
+
+<script>
+	// videos in the story loop on their own; with reduced motion they stay on their first frame
+	if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		document.querySelectorAll<HTMLVideoElement>(".project__body video[autoplay]").forEach((video) => {
+			video.removeAttribute("autoplay");
+			video.pause();
+		});
+	}
+
+	// open the note drawer from links like #nota-<id>; the URL keeps the hash, so a note can be shared
+	// and the browser's back button closes it
+	const drawer = document.querySelector<HTMLDialogElement>("[data-note-drawer]");
+
+	if (drawer) {
+		const notes = [...drawer.querySelectorAll<HTMLElement>(".note-drawer__note")];
+		const scroller = drawer.querySelector<HTMLElement>(".note-drawer__scroll")!;
+		let opener: HTMLElement | null = null;
+
+		const show = (hash: string) => {
+			const note = notes.find((n) => `#${n.id}` === hash);
+			if (!note) return false;
+			notes.forEach((n) => (n.hidden = n !== note));
+			drawer.setAttribute("aria-labelledby", `${note.id}-title`);
+			scroller.scrollTop = 0;
+			if (!drawer.open) drawer.showModal();
+			return true;
+		};
+
+		const isNote = (hash: string) => hash.startsWith("#nota-");
+
+		// closing: drop the hash without adding a history entry, then hand focus back to the link
+		const close = () => {
+			if (!drawer.open) return;
+			drawer.close();
+			if (isNote(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+		};
+
+		drawer.addEventListener("close", () => {
+			if (isNote(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+			opener?.focus({ preventScroll: true });
+		});
+
+		document.addEventListener("click", (event) => {
+			const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#nota-"]');
+			if (!link) return;
+			event.preventDefault();
+			opener = link;
+			if (show(link.hash)) history.pushState(null, "", link.hash);
+		});
+
+		drawer.querySelector("[data-note-close]")?.addEventListener("click", close);
+		// a click on the dimmed page (the dialog's own box outside its content) closes it
+		drawer.addEventListener("click", (event) => {
+			if (event.target === drawer) close();
+		});
+
+		addEventListener("popstate", () => {
+			if (isNote(location.hash)) show(location.hash);
+			else if (drawer.open) drawer.close();
+		});
+
+		if (isNote(location.hash)) show(location.hash);
+	}
+</script>

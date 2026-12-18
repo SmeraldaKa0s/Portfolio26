@@ -66,8 +66,11 @@ export async function homeMarkdown() {
 	return out.join("\n") + "\n";
 }
 
-export function projectMarkdown(project: Project) {
+export async function projectMarkdown(project: Project) {
 	const { title, category, excerpt } = project.data;
+	// notes the text links to as #nota-<id> (a drawer on the page): appended here so the links resolve
+	const linked = new Set([...(project.body ?? "").matchAll(/\(#nota-([\w-]+)\)/g)].map((m) => m[1]));
+	const notes = (await getCollection("notes")).filter((note) => linked.has(note.id));
 	const out = [
 		`# ${title}`,
 		"",
@@ -77,6 +80,16 @@ export function projectMarkdown(project: Project) {
 		"",
 		(project.body ?? "").trim(),
 		"",
+		...notes.flatMap((note) => [
+			"---",
+			"",
+			`<a id="nota-${note.id}"></a>`,
+			"",
+			`## Nota: ${note.data.title}`,
+			"",
+			(note.body ?? "").trim(),
+			"",
+		]),
 		"---",
 		"",
 		`- Portfolio: ${abs(homeMarkdownPath)}`,
