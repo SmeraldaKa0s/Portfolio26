@@ -30,8 +30,8 @@ facts:
 gallery:
   - component: "cuadra-forma-de-pago"
   - component: "cuadra-tienda"
-  - src: "/proyectos/cuadra/home-telefonos.jpg"
-    alt: "Cuatro variantes de la home de Cuadra"
+  - src: "/proyectos/cuadra/mockup-mano.jpg"
+    alt: "Una persona pide un préstamo de Q 800 en la app de Cuadra y elige pagarlo en dos cuotas"
 media:
   kind: image
   ratio: "8 / 5"
