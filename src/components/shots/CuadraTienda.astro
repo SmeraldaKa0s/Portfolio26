@@ -232,7 +232,9 @@
 	/* the phone: a whole handset, centred, rising from below; inner sizes are relative to the phone */
 	.store__phone {
 		position: absolute;
-		left: 50%;
+		/* centred by arithmetic, not with translate: the production CSS minifier drops "translate" when the
+		   same rule also sets "transform" (used here for the rise), which left the phone off-centre */
+		left: calc(50% - 86cqh * 9 / 19.5 / 2);
 		top: 7cqh;
 		height: 86cqh;
 		aspect-ratio: 9 / 19.5;
@@ -242,7 +244,6 @@
 		box-shadow:
 			0 0 0 0.25cqh #8d8d96,
 			0 2cqh 5cqh rgb(30 20 60 / 0.25);
-		translate: -50% 0;
 		transform: translateY(110%);
 		animation: store-phone var(--cycle) cubic-bezier(0.22, 1, 0.36, 1) infinite;
 	}
