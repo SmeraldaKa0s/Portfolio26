@@ -49,7 +49,15 @@ const notes = await Promise.all(
 			<h1 class="project__title">{project.data.title}</h1>
 			<p class="project__excerpt">{project.data.excerpt}</p>
 
-			<Media kind={project.data.media.kind} ratio="16 / 9" />
+			{
+				project.data.hero ? (
+					<div class="project__hero">
+						<Media kind="video" ratio="16 / 9" src={project.data.hero.src} poster={project.data.hero.poster} alt={project.data.hero.alt} />
+					</div>
+				) : (
+					<Media kind={project.data.media.kind} ratio="16 / 9" />
+				)
+			}
 
 
 			<div class:list={["project__layout", { "project__layout--stats": project.data.stats }]}>
@@ -182,6 +190,24 @@ const notes = await Promise.all(
 		font-size: clamp(28px, 5vw, 40px);
 		margin: 0 0 24px;
 		max-width: 20ch;
+	}
+
+	/* the case's own video at the top: full bleed in its box, a little narrower than the page so the title still leads */
+	.project__hero {
+		max-width: 1120px;
+	}
+
+	.project__hero :global(.placeholder-media) {
+		border-radius: 10px;
+		overflow: hidden;
+		background: #111fc3;
+	}
+
+	.project__hero :global(.media-video) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 0;
 	}
 
 	.project__excerpt {

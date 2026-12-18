@@ -32,6 +32,10 @@ gallery:
   - component: "cuadra-tienda"
   - src: "/proyectos/cuadra/mockup-mano.jpg"
     alt: "Una persona pide un préstamo de Q 800 en la app de Cuadra y elige pagarlo en dos cuotas"
+hero:
+  src: "/proyectos/cuadra/reel.mp4"
+  poster: "/proyectos/cuadra/reel-poster.jpg"
+  alt: "Video de Cuadra: las pantallas de la app, componentes que cambian de estado, el monto disponible y personas felices con su préstamo"
 media:
   kind: image
   ratio: "8 / 5"
