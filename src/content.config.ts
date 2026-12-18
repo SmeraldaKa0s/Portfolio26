@@ -32,6 +32,8 @@ const projects = defineCollection({
 			poster: z.string().optional(),
 			// colour behind the video: the whole frame stays visible inside the box
 			background: z.string().optional(),
+			// or a live component drawn in HTML instead of an image (Work.astro: shotComponents)
+			component: z.enum(["cuadra-portada"]).optional(),
 		}),
 	}),
 });

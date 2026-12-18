@@ -35,6 +35,7 @@ gallery:
 media:
   kind: image
   ratio: "8 / 5"
+  component: "cuadra-portada"
 ---
 
 Cuadra presta plata a quienes los bancos no miran: en Guatemala, más de 8 de cada 10 personas. Aun así, la mitad de quienes bajaban la app abandonaba antes de pedir su primer préstamo. Rediseñé la experiencia completa y armé el sistema de diseño sobre el que crece el producto, para que pedir un crédito dejara de sentirse como una puerta cerrada.
