@@ -138,8 +138,8 @@
 	
 	/* 3 · payment methods (col 2, top) */
 	.pick{background:var(--dark);color:#fff;padding:0 2cqw 2.4cqw;display:flex;flex-direction:column;justify-content:flex-end}
-	.methods{display:flex;gap:.7cqw;margin-bottom:2.6cqw}
-	.method{position:relative;flex:1;text-align:center;font-size:1.05cqw;color:#cfcde0}
+	.methods{display:flex;justify-content:space-between;margin-bottom:2.6cqw} /* first and last box line up with Cancelar and Continuar */
+	.method{position:relative;flex:none;width:5cqw;display:flex;flex-direction:column;align-items:center;white-space:nowrap;font-size:1.05cqw;color:#cfcde0}
 	.method b{position:relative;display:grid;place-items:center;width:5cqw;aspect-ratio:1;border-radius:1.2cqw;margin:0 auto .9cqw;background:#3172f4;overflow:hidden}
 	/* the pattern stays in the background: faint, and cleared around the icon */
 	.method b::before{content:"";position:absolute;inset:0;background:url(/proyectos/cuadra/portada/trama-lineas.jpg) center/320% auto;opacity:.4;-webkit-mask:radial-gradient(circle,transparent 34%,#000 80%);mask:radial-gradient(circle,transparent 34%,#000 80%)}
