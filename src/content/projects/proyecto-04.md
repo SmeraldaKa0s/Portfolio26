@@ -88,7 +88,7 @@ Empecé por el brandbook de Cuadra. Lo que ya existía se respetó. Lo que le fa
 
 Lo armé con atomic design. Primero las piezas básicas: color, tipografía, botones, campos. Después las combinaciones: un paso del formulario, una tarjeta de pago. Al final, las pantallas completas.
 
-<figure><div class="shot-slot">Imagen · átomos, moléculas y organismos</div></figure>
+<figure data-live="cuadra-sistema"></figure>
 
 Lo que diseñé para el onboarding sirve para lo que venga después.
 

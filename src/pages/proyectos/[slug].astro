@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
 import CTA from "../../components/CTA.astro";
 import Media from "../../components/Media.astro";
+import CuadraSistema from "../../components/shots/CuadraSistema.astro";
 import { projectMarkdownPath } from "../../lib/markdown";
 
 export async function getStaticPaths() {
@@ -19,6 +20,10 @@ const { Content } = await render(project);
 
 // notes this case study links to with [words](#nota-<id>): each opens in the side drawer
 const linked = new Set([...(project.body ?? "").matchAll(/\(#nota-([\w-]+)\)/g)].map((m) => m[1]));
+// live figures: an empty <figure data-live="<id>"></figure> in the Markdown is filled with the component of that id
+const liveFigures = { "cuadra-sistema": CuadraSistema };
+const lives = Object.entries(liveFigures).filter(([id]) => (project.body ?? "").includes(`data-live="${id}"`));
+
 const notes = await Promise.all(
 	(await getCollection("notes"))
 		.filter((note) => linked.has(note.id))
@@ -76,6 +81,21 @@ const notes = await Promise.all(
 						)
 					}
 					<Content />
+					{lives.map(([id, Live]) => (
+						<div hidden data-live-src={id}><Live /></div>
+					))}
+					{
+						lives.length > 0 && (
+							<script is:inline>
+								// move each live figure into its place in the text before the first paint
+								document.querySelectorAll("[data-live-src]").forEach((src) => {
+									const slot = document.querySelector(`figure[data-live="${src.dataset.liveSrc}"]`);
+									if (slot) slot.append(...src.childNodes);
+									src.remove();
+								});
+							</script>
+						)
+					}
 				</div>
 			</div>
 		</div>
