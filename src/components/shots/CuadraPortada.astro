@@ -16,7 +16,7 @@
 		<div><dt>Plazo</dt><dd>3 meses</dd></div>
 		<div><dt>Primera cuota</dt><dd>05/03</dd></div>
 		</dl>
-		<div class="pills"><span class="btn btn--primary">Pagar</span><span class="btn">Simular</span><span class="btn btn--text">Detalle</span></div>
+		<div class="pills"><span class="btn btn--pay">Pagar</span><span class="btn btn--simulate">Simular</span><span class="btn btn--text">Detalle</span></div>
 		</div>
 		<div class="tile chat" style="top:26.6cqw;height:48cqw">
 		<div class="status"><span>9:30</span><i></i><svg viewBox="0 0 44 14"><path d="M18 12h3V8h-3Zm5 0h3V5h-3Zm5 0h3V2h-3Z" fill="#fff"/><rect x="34" y="3" width="9" height="9" rx="2" fill="#fff"/></svg></div>
@@ -59,14 +59,15 @@
 		</div>
 
 		<div class="col col--3">
-		<div class="tile cuati" style="top:-4cqw;height:34cqw">
+		<div class="tile cuati" style="top:-4cqw;height:37cqw">
 		<div class="stage">
 		<span class="shadow"></span>
 		<div class="mascot"><img class="f0" src="/proyectos/cuadra/portada/cuati-suelo.png" alt="" loading="lazy" decoding="async"><img class="f2" src="/proyectos/cuadra/portada/cuati-salto.png" alt="" loading="lazy" decoding="async"></div>
 		</div>
-		<div class="prompt"><span>¿Cuánto necesitas hoy?</span><i></i></div>
+		<span class="suggest">¿Cuánto necesitas hoy?</span>
+		<div class="prompt"><span>Quiero Q 400</span><i></i></div>
 		</div>
-		<div class="tile pay" style="top:32.6cqw;height:40cqw">
+		<div class="tile pay" style="top:35.6cqw;height:40cqw">
 		<h4>Próximos pagos</h4>
 		<div class="pay__cards">
 		<div class="pay__card"><p class="pay__name">Escuela</p><p class="pay__date">05/03</p><p class="pay__q">Q 267</p><p class="pay__left">Faltan 2 cuotas</p><span class="toggle"></span></div>
@@ -116,6 +117,11 @@
 	@keyframes cp-on{0%,45%{opacity:0}52%,94%{opacity:1}100%{opacity:0}}
 	.loan .pills{display:flex;gap:.8cqw}
 	.loan .pills .btn{flex:1}
+	/* while "En revisión" you can only simulate; once "Aprobado", paying is the action (same beats as the status) */
+	.btn--pay{animation:cp-pay-state 8s ease infinite}
+	.btn--simulate{animation:cp-sim-state 8s ease infinite}
+	@keyframes cp-pay-state{0%,45%{background:var(--ds-grey);color:#a2a2ad}52%,94%{background:var(--ds-green);color:var(--ds-text)}100%{background:var(--ds-grey);color:#a2a2ad}}
+	@keyframes cp-sim-state{0%,45%{background:var(--ds-green)}52%,94%{background:var(--ds-blue-1)}100%{background:var(--ds-green)}}
 	
 	/* 2 · chat (col 1, bottom) */
 	.chat{background:var(--deep);color:#fff}
@@ -170,20 +176,22 @@
 	.cuati{background:linear-gradient(180deg,#fff 30%,var(--soft))}
 	.stage{position:absolute;left:50%;top:5.4cqw;width:12.5cqw;height:17cqw;translate:-50% 0}
 	.shadow{position:absolute;left:50%;bottom:0;width:8.4cqw;height:1.1cqw;border-radius:50%;background:rgb(29 50 196/.14);translate:-50% 50%;animation:cp-shadow 4s infinite}
-	.mascot{position:absolute;inset:0 0 -.9cqw;transform-origin:50% 100%;animation:cp-jump 4s infinite}
+	.mascot{position:absolute;inset:0 0 -.9cqw;transform-origin:50% 100%;animation:cp-jump 4s infinite,cp-smear 4s linear infinite}
 	/* two drawings only, cross-faded while the body moves fastest (take-off and landing), so no pose ever "pops":
 	   standing on the ground, arms up in the air. The motion in between is carried by squash, stretch, lean and an eased arc. */
-	.mascot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;animation:4s linear infinite}
-	.f0{animation-name:cp-f0!important}.f2{animation-name:cp-f2!important;z-index:1;transform:translateY(14.8%)} /* the air pose is drawn 40px higher: line the feet up */
-	/* the new pose fades in ON TOP of the old one, which stays solid until it is covered: no see-through moment */
-	@keyframes cp-f0{0%,29.9%{opacity:1}30%,46.4%{opacity:0}46.5%,100%{opacity:1}}
-	@keyframes cp-f2{0%,27.5%{opacity:0}30%,46.5%{opacity:1}49%,100%{opacity:0}}
+	.mascot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+	.mascot .f0{animation:cp-f0 4s linear infinite}.mascot .f2{z-index:1;transform:translateY(14.8%);animation:cp-f2 4s linear infinite} /* the air pose is drawn 40px higher: line the feet up */
+	/* only one drawing is ever shown: the swap is a clean cut at take-off and just before touch-down,
+	   when the body moves fastest, with a short motion smear so the eye reads movement, not a jump cut */
+	@keyframes cp-f0{0%,29.9%{opacity:1}30%,47.4%{opacity:0}47.5%,100%{opacity:1}}
+	@keyframes cp-f2{0%,29.9%{opacity:0}30%,47.4%{opacity:1}47.5%,100%{opacity:0}}
+	@keyframes cp-smear{0%,28%{filter:blur(0)}30%{filter:blur(.18cqw)}32.5%,45.5%{filter:blur(0)}47.5%{filter:blur(.16cqw)}50%,100%{filter:blur(0)}}
 	@keyframes cp-jump{
 	  0%{transform:translateY(0) scale(1,1) rotate(0);animation-timing-function:ease-in-out}
 	  10%{transform:translateY(0) scale(1,1.01) rotate(-.8deg);animation-timing-function:ease-in-out}
 	  20%{transform:translateY(0) scale(1,1) rotate(0);animation-timing-function:cubic-bezier(.4,0,.6,1)}
 	  27%{transform:translateY(0) scale(1.05,.93) rotate(0);animation-timing-function:cubic-bezier(.2,.6,.3,1)}       /* crouch */
-	  31%{transform:translateY(-1.2cqw) scale(.97,1.05) rotate(-1.5deg);animation-timing-function:cubic-bezier(.1,.5,.3,1)} /* take-off, stretched */
+	  31%{transform:translateY(-1.2cqw) scale(.95,1.07) rotate(-1.5deg);animation-timing-function:cubic-bezier(.1,.5,.3,1)} /* take-off, stretched */
 	  39%{transform:translateY(-4.6cqw) scale(1,1) rotate(-2.5deg);animation-timing-function:cubic-bezier(.55,0,.8,.5)}  /* top, hangs a moment */
 	  47%{transform:translateY(-.4cqw) scale(.98,1.03) rotate(0);animation-timing-function:linear}                      /* coming down */
 	  49%{transform:translateY(0) scale(1,1) rotate(0);animation-timing-function:cubic-bezier(.2,.6,.4,1)}               /* touch down */
@@ -203,6 +211,7 @@
 	  64%,100%{transform:scale(1);opacity:1}}
 	.prompt{position:absolute;left:1.6cqw;right:1.6cqw;bottom:2.4cqw;display:flex;align-items:center;gap:1cqw;padding:.9cqw .9cqw .9cqw 2cqw;border-radius:99px;background:#fff;box-shadow:0 .4cqw 2cqw rgb(29 50 196/.1);font-size:1.3cqw;color:#3c3a55}
 	.prompt span{flex:1}
+	.suggest{position:absolute;left:1.6cqw;bottom:8.6cqw;padding:.7cqw 1.3cqw;border-radius:99px;background:#eceef5;color:#7a7a8c;font-size:1.1cqw}
 	.prompt span::after{content:"";display:inline-block;width:.12cqw;height:1.4cqw;margin-left:.2cqw;vertical-align:-.25cqw;background:var(--ds-text);animation:cp-caret 1.1s steps(1) infinite}
 	@keyframes cp-caret{50%{opacity:0}}
 	.prompt i{width:3.4cqw;height:3.4cqw;border-radius:50%;background:var(--ds-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 18V6m-5 5 5-5 5 5' fill='none' stroke='%231d32c4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/52% no-repeat}
