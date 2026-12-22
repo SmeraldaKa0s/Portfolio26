@@ -3,6 +3,25 @@ title: "Cuadra: +60% de conversión con un préstamo que se entiende"
 category: "Fintech"
 excerpt: "La mitad de los usuarios abandonaba antes de pedir su primer préstamo porque no entendía el proceso. Rediseño de una app de microcréditos en Guatemala para que se explique sola."
 order: 3
+layout: indice
+heroLayout: video-first
+index:
+  - label: "Impacto"
+    slug: "qué-cambió"
+  - label: "Contexto"
+    slug: "guatemala-no-es-argentina"
+  - label: "Problema"
+    slug: "creían-que-ya-habían-pedido-la-plata"
+  - label: "Investigación"
+    slug: "primero-entender-qué-creía-la-gente"
+  - label: "Sistema de diseño"
+    slug: "un-sistema-que-crece-con-el-producto"
+  - label: "Flujo de crédito"
+    slug: "un-proceso-que-se-explica-solo"
+  - label: "Cuati"
+    slug: "cuati"
+  - label: "Reflexión"
+    slug: "lo-que-me-llevo"
 stats:
   - value: "83%"
     label: "de los guatemaltecos sin acceso a crédito bancario"
@@ -44,13 +63,13 @@ media:
 
 Cuadra presta plata a quienes los bancos no miran: en Guatemala, más de 8 de cada 10 personas. Aun así, la mitad de quienes bajaban la app abandonaba antes de pedir su primer préstamo. Rediseñé la experiencia completa y armé el sistema de diseño sobre el que crece el producto, para que pedir un crédito dejara de sentirse como una puerta cerrada.
 
-## Creían que ya habían pedido la plata.
+## Qué cambió.
 
-Para saber cuánto podía prestarle a alguien, Cuadra pedía un formulario largo. La mitad se caía en el camino.
+- **+60% de conversión.** Muchas más personas llegaron a pedir su préstamo.
+- **Menos tickets de soporte.** Las dudas que antes llegaban a una persona ahora se resuelven en la app.
+- **Más pagos a tiempo.** Entender cuándo y cómo pagar cambió el comportamiento.
 
-Y quien llegaba al final se llevaba una sorpresa. Creía que ya había pedido el préstamo, pero faltaba una aprobación que la app nunca había mencionado. El botón no hacía lo que esperaba, y la duda terminaba en soporte. Después venía el segundo golpe: no quedaba claro cómo pagar ni cuánto costaba atrasarse.
-
-En microcrédito, quien no entiende lo que firma no paga a tiempo, o no vuelve.
+Hoy la app tiene 4.9 estrellas con más de 9.8 mil reseñas.
 
 ## Guatemala no es Argentina.
 
@@ -59,6 +78,14 @@ El cliente lo dijo desde el primer día, y cambió lo que diseñamos:
 - **Una cuenta por familia.** Muchas familias comparten un mail, y ese mail es la cuenta de todos. No hay un usuario por dispositivo.
 - **Montos chicos, errores grandes.** Préstamos de Q200 a Q800, entre 26 y 104 dólares. Poco para un banco, mucho para quien lo pide.
 - **Android, y no el mejor.** Pasos cortos, pantallas livianas, nada que pese.
+
+## Creían que ya habían pedido la plata.
+
+Para saber cuánto podía prestarle a alguien, Cuadra pedía un formulario largo. La mitad se caía en el camino.
+
+Y quien llegaba al final se llevaba una sorpresa. Creía que ya había pedido el préstamo, pero faltaba una aprobación que la app nunca había mencionado. El botón no hacía lo que esperaba, y la duda terminaba en soporte. Después venía el segundo golpe: no quedaba claro cómo pagar ni cuánto costaba atrasarse.
+
+En microcrédito, quien no entiende lo que firma no paga a tiempo, o no vuelve.
 
 ## Primero, entender qué creía la gente.
 
@@ -123,14 +150,6 @@ El pago pasó a ser un recorrido: cuánto debés, cuándo y cómo (transferencia
 Una mascota que acompaña todo el flujo. Da la bienvenida, explica los pasos difíciles y abre el chat de ayuda. Salta cuando algo sale bien y llora cuando algo se traba: sus emociones cuentan el estado del proceso sin una línea de texto.
 
 <figure><video src="/proyectos/cuadra/cuati.mp4" poster="/proyectos/cuadra/cuati-poster.jpg" autoplay muted loop playsinline aria-label="Cuati en cuatro momentos del flujo: bienvenida, cuenta verificada, error y pedido de ayuda"></video></figure>
-
-## Qué cambió.
-
-- **+60% de conversión.** Muchas más personas llegaron a pedir su préstamo.
-- **Menos tickets de soporte.** Las dudas que antes llegaban a una persona ahora se resuelven en la app.
-- **Más pagos a tiempo.** Entender cuándo y cómo pagar cambió el comportamiento.
-
-Hoy la app tiene 4.9 estrellas con más de 9.8 mil reseñas.
 
 ## Lo que me llevo.
 

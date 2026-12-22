@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
+import CaseIndex from "../../components/CaseIndex.astro";
 import CTA from "../../components/CTA.astro";
 import Media from "../../components/Media.astro";
 import CuadraSistema from "../../components/shots/CuadraSistema.astro";
@@ -16,7 +17,8 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
+const indice = project.data.layout === "indice";
 
 // notes this case study links to with [words](#nota-<id>): each opens in the side drawer
 const linked = new Set([...(project.body ?? "").matchAll(/\(#nota-([\w-]+)\)/g)].map((m) => m[1]));
@@ -34,6 +36,52 @@ const notes = await Promise.all(
 <Layout title={`${project.data.title} – Alexandra Lerner`} markdown={projectMarkdownPath(project)}>
 	<Nav />
 
+	{indice && (
+		<CaseIndex
+			category={project.data.category}
+			title={project.data.title}
+			excerpt={project.data.excerpt}
+			media={project.data.media}
+			hero={project.data.hero}
+			headings={headings}
+			stats={project.data.stats}
+			facts={project.data.facts}
+			fullCase={project.data.fullCase}
+			heroLayout={project.data.heroLayout}
+			index={project.data.index}
+			draftCompare={project.data.draftCompare}
+		>
+			<div class="project__body">
+				<Content />
+				{lives.map(([id, Live]) => (
+					<div hidden data-live-src={id}><Live /></div>
+				))}
+				<script is:inline>
+					// each ## chapter goes in its own <section>, revealed on enter like the home's sections
+					(() => {
+						const body = document.querySelector(".case-index .project__body");
+						if (!body) return;
+						let section = null;
+						[...body.childNodes].forEach((node) => {
+							if (node.nodeName === "H2") {
+								section = document.createElement("section");
+								section.setAttribute("data-reveal", "");
+								body.insertBefore(section, node);
+							}
+							if (section && !(node.nodeType === 1 && node.hasAttribute("data-live-src"))) section.append(node);
+						});
+						document.querySelectorAll("[data-live-src]").forEach((src) => {
+							const slot = document.querySelector(`figure[data-live="${src.dataset.liveSrc}"]`);
+							if (slot) slot.append(...src.childNodes);
+							src.remove();
+						});
+					})();
+				</script>
+			</div>
+		</CaseIndex>
+	)}
+
+	{!indice && (
 	<article class="frame project">
 		<div class="container">
 			<!-- back bar: chevron on the left, in --muted -->
@@ -108,6 +156,7 @@ const notes = await Promise.all(
 			</div>
 		</div>
 	</article>
+	)}
 
 	{
 		notes.length > 0 && (
@@ -559,3 +608,4 @@ const notes = await Promise.all(
 		if (isNote(location.hash)) show(location.hash);
 	}
 </script>
+

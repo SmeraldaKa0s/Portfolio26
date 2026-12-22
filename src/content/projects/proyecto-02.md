@@ -1,80 +1,113 @@
 ---
-title: "¿Qué se rompe cuando un same-day escala?"
+title: "Pickit: pedidos de varios paquetes y pickers con motivos para llevarlos"
 category: "Logistics"
-excerpt: "Rediseño del servicio de same day para habilitar pedidos multi-bulto para Mercado Pago."
+excerpt: "Same-day para Mercado Pago necesitaba pedidos de varios paquetes, pero el sistema entendía un paquete por pedido y nada motivaba a los pickers a cargar más. Rediseñé la app de pickers y la Web Puntos, y sumé un pago extra para los pedidos prioritarios, para que llevar tres cajas fuera posible y tuviera sentido."
 order: 2
+layout: indice
+fullCase: locked
+heroLayout: video-first
+stats:
+  - value: "3%"
+    label: "Entregas fantasmas"
+    note: "Hoy"
+  - value: "1%"
+    label: "Entregas fantasmas"
+    note: "Meta"
+  - value: "65% → 95%"
+    label: "Entregas dentro del plazo (SLA)"
+    note: "Meta"
+  - value: "1 → 10"
+    label: "Paquetes por pedido"
+    note: "Primera versión"
+facts:
+  - label: "Rol"
+    items: ["Product Designer"]
+  - label: "Cliente"
+    items: ["Mercado Pago"]
+  - label: "Plataforma"
+    items: ["Pickit (logística de última milla)"]
+  - label: "Procesos"
+    items: ["Etiquetado", "Despacho", "Entrega", "Devolución", "Ingreso de ítems"]
+  - label: "Año"
+    items: ["2026"]
 media:
   kind: image
   ratio: "8 / 5"
 ---
 
-## El problema
+## Impacto
 
-Pickit no podía operar transacciones Same-day con más de un bulto. La limitación bloqueaba cinco procesos: etiquetado, despacho, entrega, devolución e ingreso de ítems.
+**De 1 a 10 paquetes por pedido. El resto son metas.**
 
-Para Mercado Pago, esto significaba que una vertical entera de sellers con catálogo de points no podía usar Same-day. El servicio estaba diseñado para transacciones de 1 ítem = 1 bulto = 1 serial, y ese supuesto se rompía apenas una transacción tenía varios ítems de un mismo SKU. Era la última pieza del servicio Same-day que faltaba habilitar.
+Esto ya está definido: antes un pedido llevaba un paquete, ahora puede llevar hasta 10. Era la última pieza que le faltaba al Same-day para una vertical entera de sellers de Mercado Pago. Y las primeras reglas contra entregas fantasmas (un pedido a la vez, validación de distancia, el motivo nuevo de incidencia) ya salieron.
 
-**Fricción concreta en los aplicativos:**
+Lo que sigue son metas y proyecciones, no resultados medidos.
 
-- La Web Puntos congelaba la pantalla al despachar pedidos multi-bulto.
-- Se imprimía una sola etiqueta por transacción, aunque hubiera varios bultos físicos. El layout no tenía cómo mostrar "bulto 1 de 3".
-- La app de pickers no sabía cómo colectar ni entregar varios bultos asociados al mismo serial de transacción.
+- **Entregas fantasmas:** de 3% a 1%.
+- **Entregas a tiempo (SLA):** de 65% a 95%. El SLA es el plazo de entrega que se promete al retailer.
+- **Pedidos que no se pudieron retirar ni entregar:** menos de 1%.
+- **Proyección del MVP:** un SLA de 4 horas y unas 500 transacciones por mes.
+
+![Métricas proyectadas (MVP) de la iniciativa Same-day multi-bulto](/images/projects/projected_metrics_multibulto_v2.svg)
+
+## Contexto
+
+**Pickit entrega el mismo día, pero el sistema suponía un paquete por pedido.**
+
+Pickit entrega pedidos el mismo día. Pero el sistema suponía un paquete por pedido. Si un seller de Mercado Pago vendía tres productos iguales en una compra, todo se trataba como uno.
+
+## Problema
+
+**Un pedido, tres cajas y un picker sin motivos para llevarlas.**
+
+Esa suposición rompía cinco procesos: etiquetado, despacho, entrega, devolución e ingreso de ítems al punto. La pantalla de despacho se congelaba. Se imprimía una sola etiqueta. Y la app de los pickers, que son quienes retiran y entregan, no sabía cómo manejar varias cajas de un mismo pedido.
+
+Había un segundo problema, más humano. Tres cajas son más peso y más tiempo que una. Los viajes se armaban solo por distancia, sin ningún incentivo, y el picker podía saltearse pedidos o rechazarlos. Nada lo invitaba a tomar el más pesado.
+
+Y un tercero. Algunos pickers marcaban "entregado" lejos de la dirección, porque la app no validaba dónde estaban. Son las entregas fantasmas, y rondaban el 3%.
 
 ![Matriz de actores por aplicativos afectados](/images/projects/mapa_actores_aplicativos_pod.svg)
 
-Esta es la matriz que armamos. Muestra cómo cada perfil interactúa con cada aplicativo del ecosistema Pickit, y deja en claro dónde se concentró el trabajo de diseño.
+Cada perfil usa distinto cada aplicativo de Pickit. Esta matriz muestra dónde se concentró el diseño.
 
-Rol: Product Designer / PM · Cliente: Mercado Pago · Plataforma: Pickit (ecosistema de logística de última milla) · Fecha: 2026
+## Mi rol
 
-## Métricas proyectadas (MVP)
+**Hice un solo plan para dos problemas que parecían separados.**
 
-![Projected metrics for multi-package Same-day initiative](/images/projects/projected_metrics_multibulto_v2.svg)
+Trabajé como Product Designer. Empecé siguiendo un pedido de punta a punta, desde que se crea hasta que se devuelve, y marqué cada lugar donde el sistema daba por hecho "un paquete".
 
-## Cómo lo abordé
+Con Comercial y Desarrollo acotamos la primera versión con tres reglas. Un solo producto por pedido. Todos con código único (el serial de cada paquete), de la categoría points. Hasta 10 paquetes. Y una cuarta que nos ahorró mucho diseño: todo o nada. Si el picker no lleva todos los paquetes, no se entrega.
 
-Mapeé el flujo completo antes de tocar nada. Documenté imposición → etiquetado → despacho → colecta → entrega → devolución, marcando cada punto donde el sistema asumía que una transacción equivalía a un bulto. Separé lo que era lógica de backend (validaciones de imposición) de lo que era experiencia en los aplicativos.
+Después, las ideas. Las trabajé con el seller, el operador del punto, el picker, el equipo interno de atención al cliente y los programadores. Tener a los programadores desde el principio cambió el rumbo: algunas soluciones lindas en pantalla costaban un mundo, y otras que parecían complicadas eran triviales.
 
-**Acoté el alcance con reglas duras.** Con Comercial y Desarrollo cerramos tres restricciones para el R1:
+De esa mesa salió la idea que unió las dos iniciativas. Tratar los pedidos de varios paquetes como pedidos prioritarios. El sistema ya sabía priorizar al armar viajes, así que reutilizamos esa lógica en vez de construir otra. Y la prioridad traía lo que faltaba, un lugar natural para el pago extra.
 
-1. 1 SKU por transacción
-2. Todos los ítems serializados, categoría points
-3. Máximo 10 ítems
+## Decisiones de diseño
 
-Además, R1 no habilita entrega parcial. Todo o nada. Si la entrega no se completa, es un Imposible de Entrega que pasa a Atención Operativa y se reprograma. Esta decisión simplificó mucho el diseño porque eliminó los flujos de "qué pasa si el picker solo lleva 2 de 3 bultos". Ese problema queda para un R2.
+**Cada pantalla le saca una duda a quien tiene una caja en la mano.**
 
-**Trabajé los criterios de aceptación con desarrollo.** Cada regla quedó trazable con su endpoint y microservicio correspondiente, lo que permitió que QA y dev trabajen en paralelo y que el handoff no dependiera de reuniones de aclaración.
+**En la app de pickers**, empecé por la lista de viajes.
 
-**Ideación con cuatro perfiles de usuario más el equipo de desarrollo de Pickit:** Seller, Operador de Punto, Picker, Colaborador Interno de CX, y los programadores que iban a implementar los cambios. Meter a developers en la etapa de ideación fue clave: varias soluciones que parecían limpias desde UX tenían costos técnicos altos, y otras que parecían complicadas eran triviales de implementar. De esa instancia salió, por ejemplo, tratar a las transacciones multi-bulto como transacciones PRO para reusar el flujo de priorización del ruteador en vez de construir uno nuevo.
+- Los pedidos prioritarios se distinguen con una variante nueva del Tag en el sistema de diseño, con ícono y color propios. Al ofrecer el viaje se ve cuántas paradas y cuántos paquetes son.
+- Los pedidos prioritarios pagan un plus al picker, una plata extra sobre la tarifa estándar, como el extra por lluvia. Es la respuesta a por qué alguien llevaría tres cajas.
+- El orden de las entregas lo sigue eligiendo el picker, como antes. La app le muestra cuál le queda más cerca, pero la decisión es suya.
+- Al colectar, se ve el total a retirar contra lo que el picker ya cargó. Al entregar, no se cierra hasta completar todos.
+- Solo un pedido puede estar "en lugar de entrega" a la vez. Si elige otro, la app avisa y pide confirmar.
+- A más de 125 metros del destino, la app no deja finalizar la entrega y le pide acercarse.
+- Y una salida honesta. Como el multibulto era nuevo, sumé un motivo de incidencia para quien aceptó el viaje pero no pudo colectar o no pudo entregar: "Demasiados paquetes en mi viaje/vehículo". El picker devuelve el pedido sin gastar un reintento, y vuelve a quedar disponible para otro.
 
-## Diseño de app
+**En la Web Puntos**, dos cambios chicos con efecto grande. Cada etiqueta dice "bulto 1 de 3", así que el operador sabe si imprimió todo sin mirar la pantalla. Y "Confirmar" queda deshabilitado hasta escanear todos los códigos del pedido.
 
-### Pickers app
+**En el back office**, diseñé dónde se marca un pedido como prioritario y dónde se define el monto del plus. Son dos tipos de pedido, común o prioritario.
 
-La decisión de base fue tratar a las transacciones multi-bulto como transacciones PRO, para entrar en el flujo de priorización existente del algoritmo de ruteo. Sobre eso, adapté la interfaz para que el mismo picker pueda colectar y entregar varios bultos asociados a un solo serial.
+**En el sistema de diseño**, extendí el branding con un color nuevo. Ese color pidió un ícono y un componente nuevos, y terminé modificando muchos componentes existentes. Aproveché para revisar todo el flujo y acortar el proceso de los viajes.
 
-**Cambios puntuales:**
+## Reflexión
 
-- **Nueva variante del componente Tag en el design system.** Incorporé al sistema una variante promocional del Tag, pensada para distinguir transacciones de tratamiento preferente dentro del listado de viajes. A diferencia de los tags funcionales (estado, categoría), este opera sobre la percepción del picker y compite por su atención en la lista. El trabajo incluyó un ícono nuevo que aporta refuerzo visual al label y un token de color incorporado a la paleta, que sostiene la jerarquía sin pisar las convenciones ya ocupadas por success, warning, info y danger. Tag, ícono y color funcionan como un sistema coordinado: cada uno cubre un nivel distinto de lectura (forma, figura, color) y su valor aparece en el conjunto, no en cada pieza por separado.
-- **Información mínima visible al ofrecer el viaje:** cantidad de paradas y cantidad total de bultos.
-- **Pantalla de colecta** que muestra el total de bultos a retirar del punto contra lo que efectivamente carga el picker.
-- **Pantalla de entrega** que obliga a completar los N bultos. Sin entrega parcial, sin excepciones en R1.
+**Las restricciones eran la herramienta.**
 
-### Web Puntos
+Entré queriendo diseñar una plataforma genérica. Salí convencido de que una restricción bien negociada es una herramienta de diseño.
 
-Rediseñé dos momentos críticos:
+Si hubiera insistido con entrega parcial, varios productos por pedido o ítems sin código único desde la primera versión, probablemente seguiríamos en discovery. La versión acotada sale, se mide contra el SLA, y recién ahí decidimos qué sumar.
 
-- **Etiqueta.** Agregué un contador "bulto X de Y" visible en cada impresión. Cambio chico de layout, impacto directo en la operación: el operador deja de depender de la pantalla para saber si imprimió todo, la información vive en el papel que tiene en la mano.
-- **Flujo de despacho.** El botón de confirmar queda deshabilitado hasta que el operador escanea los seriales completos de la transacción. Esto resuelve la pantalla congelada del problema original y previene despachos incompletos que después se convertirían en tickets de CX.
-
-## Qué dejé afuera del R1
-
-- **Entrega parcial.** Abre una cadena de decisiones (qué se factura, qué vuelve, cómo se reprograma lo faltante) que no podíamos resolver a tiempo para este release.
-- **Ítems no serializados.** R1 exige serialización completa para trackear cada bulto. Soportar ítems sin serial duplica las validaciones.
-- **Más de 1 SKU por transacción.** Simplifica el ruteo, el etiquetado y la conciliación con Mercado Pago.
-- **Restricciones volumétricas en el ruteador para estos viajes.** Como cada viaje multi-bulto lleva una sola transacción a un solo destino, no necesitamos recalcular volumen.
-
-## Lo que me llevo
-
-Entré queriendo diseñar una plataforma genérica. Salí convencido de que las restricciones, bien negociadas, son una herramienta de diseño. Si hubiera insistido en soportar entrega parcial, múltiples SKUs o ítems no serializados desde la v1, probablemente seguiríamos en discovery. La versión acotada sale, se mide contra el SLA, y recién ahí decidimos qué sumar al R2.
-
-La otra cosa: el caso real del diseño fue la interfaz de pickers, no el proceso. Un operador en la calle, con el teléfono en una mano y una caja en la otra, no necesita más información, necesita menos fricción. Todo el rediseño de colecta y entrega se pensó desde ahí.
+Lo otro que me llevo es que motivar también es diseño. Un sistema puede permitir tres cajas y aun así nadie las lleva. Hizo falta mirar el viaje desde la calle, con el teléfono en una mano y una caja en la otra. Esa persona no necesita más información. Necesita menos fricción, y una razón para decir que sí.

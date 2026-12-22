@@ -13,6 +13,17 @@
 	/* ashcamp uses PP Telegraf (licensed); Hanken Grotesk is the free stand-in */
 	--font-sans: "PP Telegraf Regular", "PP Telegraf", "Hanken Grotesk", ui-sans-serif, sans-serif;
 
+	/* font-size scale: reuse these instead of raw px; 14px is for secondary UI text such as the case index and the project facts */
+	--fs-10: 10px;
+	--fs-11: 11px;
+	--fs-12: 12px;
+	--fs-13: 13px;
+	--fs-14: 14px;
+	--fs-16: 16px;
+	--fs-20: 20px;
+	--fs-28: 28px;
+	--fs-40: 40px;
+
 	--container: 1600px;
 	--gutter: 20px;
 	--section-gap: 0px;

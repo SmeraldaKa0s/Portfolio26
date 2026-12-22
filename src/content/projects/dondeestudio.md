@@ -3,6 +3,9 @@ title: "Dónde Estudio"
 category: "Agentic AI · EdTech"
 excerpt: "Una app para elegir carrera cuando nadie te lo explicó: búsqueda semántica sobre toda la oferta universitaria argentina, con el mercado de trabajo y los sueldos reales de cada carrera."
 order: 1
+layout: indice
+heroLayout: video-first
+draftCompare: "/borrador/dondeestudio-lab/"
 stats:
   - value: "13.531"
     label: "carreras universitarias"
@@ -13,6 +16,24 @@ stats:
     label: "sedes en el mapa"
   - value: "100"
     label: "consultas para medir la búsqueda"
+facts:
+  - label: "Rol"
+    items: ["Producto y diseño"]
+  - label: "Equipo"
+    items: ["Belisario Studio"]
+  - label: "Construido con"
+    items: ["Claude Code"]
+  - label: "Año"
+    items: ["2026"]
+index:
+  - { label: "Impacto", slug: "impacto" }
+  - { label: "Contexto", slug: "para-quién" }
+  - { label: "Problema", slug: "el-problema-elegís-entre-las-carreras-que-conocés" }
+  - { label: "Solución", slug: "qué-construimos" }
+  - { label: "Flujo automatizado", slug: "cómo-lo-construimos" }
+  - { label: "Sistema que escala", slug: "sistema-que-escala" }
+  - { label: "Próximos pasos", slug: "lo-que-viene" }
+  - { label: "Reflexión", slug: "lo-que-me-llevo" }
 media:
   kind: video
   ratio: "8 / 5"
@@ -23,7 +44,17 @@ media:
 
 En la Argentina hay más de 13.500 carreras universitarias, pero quien termina el secundario sin nadie en su familia que haya ido a la universidad elige entre muy pocas. Dónde Estudio pone toda la oferta en un solo lugar, buscable escribiendo como hablás, para que elegir deje de depender de lo que ya conocés.
 
-**Rol:** Producto y diseño · **Equipo:** Belisario Studio · **Construido con:** Claude Code · **Fecha:** 2026
+## Impacto
+
+**13.531 carreras en un solo lugar, buscables escribiendo como hablás.**
+
+Esto ya está en el producto: 13.531 carreras de 129 universidades (69 estatales y 60 privadas), 1.271 sedes en el mapa y un set de 100 consultas para medir la búsqueda antes de prender cada mejora.
+
+<p class="a-confirmar">A confirmar: la North Star (por definir), las métricas de uso (todavía no hay) y si la vista semántica ya está en producción.</p>
+
+## Para quién
+
+Jóvenes desde los 17 años que terminan el secundario y no tienen en su familia a alguien que les explique cómo funciona la universidad. Tienen todo por decidir y muy poca información para hacerlo.
 
 ## El problema: elegís entre las carreras que conocés
 
@@ -34,10 +65,6 @@ Lo vivimos en carne propia, anotándonos en distintas carreras y en terciarios, 
 Pero esa salida laboral que prometen las webs de las universidades depende de cosas que ninguna te cuenta: los contactos que hiciste, a qué universidad fuiste, dónde queda, cuánto te moviste dentro de la comunidad universitaria. A eso se suman carreras largas, con planes de estudio que cambian más lento que el mercado. Y con la inteligencia artificial esa distancia crece.
 
 Las webs de las universidades tampoco ayudan a comparar. Son confusas, viejas y tienen tanta información que no responden la pregunta que más pesa: **¿de qué voy a trabajar y cuánto voy a ganar?**
-
-## Para quién
-
-Jóvenes desde los 17 años que terminan el secundario y no tienen en su familia a alguien que les explique cómo funciona la universidad. Tienen todo por decidir y muy poca información para hacerlo.
 
 ## Qué construimos
 
@@ -72,6 +99,16 @@ El riesgo del código escrito por agentes es conocido: cada pieza se ve bien por
 **No inventar.** Si un dato no existe, no se muestra ni se estima. Si la fuente oficial cambia de forma, el extractor falla en vez de guardar datos incompletos.
 
 **La IA también está adentro del producto.** Un modelo de lenguaje convierte lo que escribís en filtros. Los embeddings ubican cada carrera según su significado, y eso alimenta la búsqueda y la vista que agrupa carreras parecidas. Un segundo modelo reordena los resultados para que lo más relevante quede arriba.
+
+## Sistema que escala
+
+**Todo el producto se construye con un flujo 100% hecho con Claude Code, y el sistema de diseño y el branding van en la misma dirección.**
+
+La idea es que el sistema de diseño y el branding también queden automatizados y se puedan escalar, y que se retroalimenten a medida que el producto crece. Eso es hacia dónde va, no algo terminado: lo que ya funciona es el flujo de construcción que se cuenta arriba.
+
+En la Argentina todavía son raros los productos con el flujo entero automatizado. Me interesa mostrar el método: cómo se arma un sistema donde cada decisión de diseño se vuelve una regla que el próximo agente ya conoce.
+
+<p class="a-confirmar">A confirmar: qué parte del sistema de diseño y del branding ya está automatizada y cuál es plan, y cómo funciona el ciclo de retroalimentación.</p>
 
 ## Lo que viene
 
