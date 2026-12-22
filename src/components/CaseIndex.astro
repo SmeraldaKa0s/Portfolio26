@@ -1,0 +1,891 @@
+---
+import Media from "./Media.astro";
+import { contact } from "../content/site";
+
+interface Props {
+	category: string;
+	title: string;
+	excerpt: string;
+	media: { kind: "image" | "video"; ratio: string; src?: string; poster?: string; background?: string };
+	hero?: { src: string; poster?: string; alt?: string; ratio?: string };
+	// the ## headings of the Markdown (Astro's render() headings): they drive the index
+	headings: { depth: number; slug: string; text: string }[];
+	// headline figures (optional): if the first two share a label they show as a from → to pair; the rest are individual metrics
+	stats?: { value: string; label: string; note?: string }[];
+	// fact sheet under the first image: a column per entry, label + one line per item (optional)
+	facts?: { label: string; items: string[] }[];
+	// "locked": adds a "Caso completo" item at the end of the index and a password block after the sections
+	fullCase?: "locked";
+	// "video-first": the cover goes first under the navbar, centred and wide; then title, excerpt and facts in the text column
+	heroLayout?: "video-first";
+	// index labels separate from the headings (optional). Each entry links to the h2 with that slug; a ## not listed
+	// belongs to the previous listed entry. Without it, the index is one item per ##, with the heading's own text.
+	index?: { label: string; slug: string }[];
+	// dev only: path of this case on another branch; the dev badge links to it
+	draftCompare?: string;
+}
+
+const { category, title, excerpt, media, hero, headings, stats, facts, fullCase, heroLayout, index, draftCompare } = Astro.props;
+const vf = heroLayout === "video-first";
+// the ## headings, in order
+const h2s = headings.filter((h) => h.depth === 2);
+// Index items. With `index` in the frontmatter: exactly those labels, in that order (a slug that matches no ## warns
+// at build time). Without it: one item per ##, with the heading's own text. A locked case adds "Caso completo" last.
+const sections = index
+	? index.map((e) => {
+			if (!h2s.some((h) => h.slug === e.slug)) console.warn(`[CaseIndex] "${title}": index slug "${e.slug}" no coincide con ningún ##`);
+			return { slug: e.slug, text: e.label, locked: false };
+		})
+	: h2s.map((h) => ({ slug: h.slug, text: h.text, locked: false }));
+const items = fullCase === "locked" ? [...sections, { slug: "caso-completo", text: "Caso completo", locked: true }] : sections;
+// Which index item each ## belongs to (for scroll-spy): a listed ## is its own item; any other ## stays with the
+// previous listed item (the first one if it comes before them all). The lock block belongs to the last item.
+let owner = 0;
+const spyMap = h2s.map((h) => {
+	const at = items.findIndex((it) => it.slug === h.slug);
+	if (at >= 0) owner = at;
+	return { slug: h.slug, item: owner };
+});
+if (fullCase === "locked") spyMap.push({ slug: "caso-completo", item: items.length - 1 });
+// cover of the video-first header: the case's own video if any, else the media; 16 / 9 unless the video says otherwise
+const leadRatio = hero ? (hero.ratio ?? "16 / 9") : media.kind === "video" && media.src ? media.ratio : "16 / 9";
+const dev = import.meta.env.DEV;
+const hasStats = !!stats && stats.length > 0;
+// Display rule: the big "from → to" pair only appears when the first two stats measure the same thing
+// (same label, e.g. "Hoy" / "Meta" of one metric). Otherwise there is no pair or arrow: every stat is an
+// individual metric (value, label, note on its own line).
+const norm = (t?: string) => (t ?? "").trim().toLowerCase();
+const hasPair = hasStats && stats!.length > 1 && norm(stats![0].label) === norm(stats![1].label);
+const pair = hasPair ? stats!.slice(0, 2) : [];
+const individual = hasStats ? stats!.slice(hasPair ? 2 : 0) : [];
+// one unit line under the pair: result's label + both notes (before / after), derived from the stats
+const lc = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+const unitLine = hasPair
+	? [pair[1].label, [pair[0].note, pair[1].note].filter(Boolean).map((n) => lc(n!)).join(" / ")].filter(Boolean).join(" · ")
+	: "";
+---
+
+<!-- Two-column grid. Row 1: category, title, excerpt and cover, all in the content column (the left
+     column is empty). Row 2: the index on the left (sticky under the nav) beside the sections. The home's
+     column line is not drawn: only the outer page frame stays. -->
+<article class={`frame case-index${vf ? " case-index--video-first" : ""}${dev ? " case-index--dev" : ""}`}>
+	{
+		vf && (
+			<div class="case-index__lead" data-reveal>
+				<div class="case-index__cover case-index__cover--lead">
+					{hero ? (
+						<Media kind="video" ratio={leadRatio} src={hero.src} poster={hero.poster} alt={hero.alt} />
+					) : (
+						<Media kind={media.kind} ratio={leadRatio} src={media.src} poster={media.poster} background={media.background} alt={title} />
+					)}
+				</div>
+			</div>
+		)
+	}
+	<div class="case-index__top" data-reveal>
+		{!vf && <p class="eyebrow case-index__category">{category}</p>}
+		<h1 class="case-index__title">{title}</h1>
+		<p class="case-index__excerpt">{excerpt}</p>
+		{
+			vf ? null : hero ? (
+				<div class="case-index__cover case-index__cover--hero">
+					<Media kind="video" ratio="8 / 5" src={hero.src} poster={hero.poster} alt={hero.alt} />
+				</div>
+			) : (
+				<div class="case-index__cover">
+					<Media kind={media.kind} ratio={media.ratio} src={media.src} poster={media.poster} background={media.background} alt={title} />
+				</div>
+			)
+		}
+	</div>
+
+	{
+		facts && facts.length > 0 && (
+			<dl class="case-index__facts" style={`--cols:${Math.min(facts.length, 5)}`} data-reveal>
+				{facts.map((fact) => (
+					<div class="case-index__fact">
+						<dt>{fact.label}:</dt>
+						{fact.items.length > 1 ? (
+							<dd>{fact.items.join(" · ")}</dd>
+						) : (
+							fact.items.map((item) => <dd>{item}</dd>)
+						)}
+					</div>
+				))}
+			</dl>
+		)
+	}
+
+	{
+		hasStats && (
+			<div class="case-index__strip" data-reveal aria-label="Resumen de métricas">
+				{hasPair && (
+					<>
+						<div class="case-index__compact-pair">
+							<span class="case-index__compact-num case-index__compact-num--from">{pair[0].value}</span>
+							<span class="case-index__compact-arrow" aria-hidden="true">→</span>
+							<span class="case-index__compact-num">{pair[1].value}</span>
+						</div>
+						<p class="case-index__compact-unit">{unitLine}</p>
+					</>
+				)}
+				{individual.length > 0 && (
+					<ul class="case-index__compact-sec">
+						{individual.map((stat) => (
+							<li>
+								<span class="case-index__compact-sec-num">{stat.value}</span>
+								<span class="case-index__compact-sec-label">{stat.label}</span>
+								{stat.note && <span class="case-index__compact-sec-note">{stat.note}</span>}
+							</li>
+						))}
+					</ul>
+				)}
+			</div>
+		)
+	}
+
+	<aside class="case-index__side" data-case-side data-case-map={JSON.stringify(spyMap)}>
+		<div class="case-index__stick">
+		<nav class="case-index__nav" aria-label="Secciones del caso" data-reveal>
+			<ul>
+				{
+					items.map((item, i) => (
+						<li>
+							<a href={`#${item.slug}`} data-case-link aria-current={i === 0 ? "true" : undefined}>
+								{item.text}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+		{
+			hasStats && (
+				<div class="case-index__compact" data-reveal aria-label="Resumen de métricas">
+					{hasPair && (
+						<>
+							<div class="case-index__compact-pair">
+								<span class="case-index__compact-num case-index__compact-num--from">{pair[0].value}</span>
+								<span class="case-index__compact-arrow" aria-hidden="true">→</span>
+								<span class="case-index__compact-num">{pair[1].value}</span>
+							</div>
+							<p class="case-index__compact-unit">{unitLine}</p>
+						</>
+					)}
+					{individual.length > 0 && (
+						<ul class="case-index__compact-sec">
+							{individual.map((stat) => (
+								<li>
+									<span class="case-index__compact-sec-num">{stat.value}</span>
+									<span class="case-index__compact-sec-label">{stat.label}</span>
+									{stat.note && <span class="case-index__compact-sec-note">{stat.note}</span>}
+								</li>
+							))}
+						</ul>
+					)}
+				</div>
+			)
+		}
+		</div>
+	</aside>
+
+	<div class="case-index__main">
+		<slot />
+		{
+			fullCase === "locked" && (
+				<section class="case-lock" id="caso-completo" data-reveal>
+					<h2 class="case-lock__title">Caso completo</h2>
+					<p class="case-lock__text">Este caso es privado. El detalle completo está protegido con contraseña.</p>
+					<form class="case-lock__form" data-case-lock novalidate>
+						<label class="case-lock__label" for="caso-completo-pass">Contraseña</label>
+						<div class="case-lock__row">
+							<input
+								class="case-lock__input"
+								id="caso-completo-pass"
+								name="password"
+								type="password"
+								autocomplete="off"
+								spellcheck="false"
+								data-1p-ignore
+								data-lpignore="true"
+							/>
+							<button class="case-lock__button" type="submit">Ver caso</button>
+						</div>
+						<p class="case-lock__msg" data-case-lock-msg aria-live="polite" />
+						<template data-case-lock-template>
+							El caso completo todavía no está disponible. Si querés verlo,{" "}
+							<a href={contact.booking} target="_blank" rel="noreferrer">
+								escribime
+							</a>
+							.
+						</template>
+					</form>
+				</section>
+			)
+		}
+	</div>
+</article>
+
+{
+	dev && (
+		<div class="case-index__draft">
+			Borrador · estructura en revisión
+			{draftCompare && (
+				<a href={draftCompare} target="_blank" rel="noopener">
+					Ver versión de la otra rama ↗
+				</a>
+			)}
+		</div>
+	)
+}
+
+<style>
+	.case-index__draft {
+		position: fixed;
+		left: 16px;
+		bottom: 16px;
+		z-index: 60;
+		padding: 6px 12px;
+		font-family: var(--font-sans);
+		font-size: var(--fs-12);
+		line-height: 1.2;
+		color: var(--muted);
+		background: var(--bg-raised);
+		border: 1px solid var(--border-color);
+		border-radius: 999px;
+		pointer-events: none;
+	}
+
+	/* the badge ignores the pointer, except its compare link */
+	.case-index__draft a {
+		margin-left: 10px;
+		color: var(--fg);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		pointer-events: auto;
+	}
+
+	/* "a confirmar" marks inside the text (<span class="a-confirmar"> inline, <p class="a-confirmar"> block):
+	   content still to be confirmed. Hidden by default, so production builds never ship them; in dev
+	   (.case-index--dev, added only when import.meta.env.DEV) they show with a muted dashed outline. */
+	.case-index :global(.a-confirmar) {
+		display: none;
+	}
+
+	.case-index--dev :global(span.a-confirmar),
+	.case-index--dev :global(p.a-confirmar) {
+		display: inline;
+		padding: 1px 6px;
+		border: 1px dashed var(--muted);
+		border-radius: 4px;
+		font-family: var(--font-sans);
+		font-size: var(--fs-12);
+		line-height: 1.6;
+		color: var(--muted);
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	.case-index--dev :global(p.a-confirmar) {
+		display: block;
+		width: fit-content;
+		padding: 6px 12px;
+	}
+
+	/* Three columns: [index] [bridge] [text].
+	   - index: same width as the home's narrow column.
+	   - text: starts where the body text of a Cuadra case starts (below its title and hero). Cuadra splits its
+	     container (page minus 20px of padding per side) 4fr / 8fr with a 48px gap, so the text begins at
+	     1/3 of (container − gap) + gap. From the article's left edge: 20px + (100% − 40px − 48px) / 3 + 48px.
+	   - bridge: the difference between the two, so the header block (category, title, excerpt, cover) keeps
+	     starting right after the index column while the facts and the sections use the text column.
+	   The text column ends 20px short of the article's right edge, which is the right edge of the navbar's
+	   round arrow button (and of Cuadra's body), so media can simply be 100% of it. */
+	.case-index {
+		--case-edge: 20px;
+		--case-gap: 48px;
+		--case-text-x: calc(var(--case-edge) + (100% - 2 * var(--case-edge) - var(--case-gap)) / 3 + var(--case-gap));
+		display: grid;
+		grid-template-columns: var(--col-narrow-w) calc(var(--case-text-x) - var(--col-narrow-w)) minmax(0, 1fr);
+		align-items: stretch;
+	}
+
+	.case-index__top {
+		grid-column: 2 / -1;
+		grid-row: 1;
+		padding: 60px 60px 0;
+	}
+
+	/* same column width as the home's split sections, with no line on its right; it starts where the first
+	   section's heading does and spans the sections' height, so the nav can stay sticky inside it */
+	.case-index__side {
+		grid-column: 1;
+		grid-row: 2 / span 2;
+		padding: 40px 20px 60px;
+	}
+
+	/* the link's vertical padding is pulled back so the first item's capitals line up with the first facts label's */
+	.case-index__nav {
+		margin-top: var(--case-nav-pull, -6.2px);
+	}
+
+	/* index + compact metrics travel together under the navbar */
+	.case-index__stick {
+		position: sticky;
+		top: var(--sticky-top);
+	}
+
+	/* when the container ends, the block starts to scroll up: fade it out in its first pixels of travel so it
+	   never shows over the fixed navbar */
+	@supports (animation-timeline: view()) {
+		.case-index__stick {
+			animation: case-stick-out linear both;
+			animation-timeline: view(block var(--sticky-top) 0px);
+			animation-range: exit 0px exit 24px;
+		}
+	}
+
+	@keyframes case-stick-out {
+		to {
+			opacity: 0;
+			visibility: hidden;
+		}
+	}
+
+	.case-index__nav ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	/* 14px index, 33.3px rhythm (16.8 line + 2 × 8.25); the padding is also the tap area */
+	.case-index__nav a {
+		display: block;
+		padding-block: 8.25px;
+		font-family: var(--font-sans);
+		font-size: var(--fs-14);
+		line-height: 1.2em;
+		color: var(--muted);
+		transition: color 0.2s ease;
+	}
+
+	@media (hover: hover) {
+		.case-index__nav a:hover {
+			color: var(--fg);
+		}
+	}
+
+	.case-index__nav a[aria-current="true"],
+	.case-index__nav a:focus-visible {
+		color: var(--fg);
+	}
+
+	.case-index__nav a:focus-visible {
+		outline: 1px solid var(--fg);
+		outline-offset: 4px;
+		border-radius: 2px;
+	}
+
+	.case-index__main {
+		grid-column: 3;
+		grid-row: 3;
+		min-width: 0;
+		padding: 0 var(--case-edge) 60px 0;
+	}
+
+	/* cover: 8 / 5 and 10px radius, like the images on the home */
+	.case-index__cover--hero :global(.placeholder-media) {
+		background: #111fc3;
+	}
+
+	.case-index__cover--hero :global(.media-video) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.case-index__category {
+		margin: 0 0 16px;
+	}
+
+	.case-index__title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: clamp(28px, 5vw, 40px);
+		margin: 0 0 24px;
+		max-width: 20ch;
+	}
+
+	.case-index__excerpt {
+		color: var(--muted);
+		max-width: 60ch;
+		margin: 0 0 40px;
+	}
+
+	/* compact metrics: below the index, part of the aside */
+	.case-index__compact {
+		margin-top: 56px;
+	}
+
+	.case-index__compact-pair {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--fs-20);
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+		color: var(--fg);
+	}
+
+	.case-index__compact-num--from,
+	.case-index__compact-arrow {
+		color: var(--muted);
+	}
+
+	.case-index__compact-unit {
+		margin: 6px 0 0;
+		font-family: var(--font-sans);
+		font-size: var(--fs-12);
+		line-height: 1.3;
+		color: var(--muted);
+	}
+
+	.case-index__compact-sec {
+		list-style: none;
+		margin: 24px 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px 16px;
+	}
+
+	.case-index__compact-sec:first-child {
+		margin-top: 0;
+	}
+
+	.case-index__compact-sec-num {
+		display: block;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: var(--fs-20);
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+		color: var(--fg);
+	}
+
+	.case-index__compact-sec-label {
+		display: block;
+		margin-top: 6px;
+		font-family: var(--font-sans);
+		font-size: var(--fs-12);
+		line-height: 1.3;
+		color: var(--muted);
+	}
+
+	/* the note sits on its own line under the label, same muted tone */
+	.case-index__compact-sec-note {
+		display: block;
+		margin-top: 2px;
+		font-family: var(--font-sans);
+		font-size: var(--fs-12);
+		line-height: 1.3;
+		color: var(--muted);
+	}
+
+	/* mobile strip: hidden on desktop */
+	.case-index__strip {
+		display: none;
+	}
+
+	/* facts, right under the first image: a column per entry, label then values, one per line */
+	.case-index__facts {
+		display: grid;
+		grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+		column-gap: 24px;
+		row-gap: 32px;
+		grid-column: 3;
+		grid-row: 2;
+		margin: 0;
+		padding: 40px var(--case-edge) 0 0;
+		font-family: var(--font-sans);
+		font-size: var(--fs-14);
+		line-height: 1.45;
+	}
+
+	.case-index__fact {
+		min-width: 0;
+	}
+
+	.case-index__fact dt {
+		margin: 0 0 13px;
+		color: var(--muted);
+	}
+
+	.case-index__fact dd {
+		margin: 0 0 7px;
+		color: var(--muted);
+	}
+
+	@media (max-width: 1199.98px) {
+		.case-index__facts {
+			grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		}
+	}
+
+	@media (max-width: 599.98px) {
+		.case-index__facts {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	/* the story: sections are wrapped by the script below, so the width rules move one level down */
+	.case-index :global(.project__body) {
+		margin-top: 0;
+	}
+
+	/* prose measure = Cuadra's: 65ch of its 16px Space Grotesk body = 666.5px. Plain 65ch here would give
+	   582px (this body font is narrower), hence rem */
+	.case-index {
+		--case-measure: 41.66rem;
+	}
+
+	.case-index :global(.project__body > section > :not(figure)) {
+		max-width: var(--case-measure);
+	}
+
+	/* every image/video/figure: the whole text column, from the text's left x to the navbar arrow's right edge
+	   (the column is built from those same layout values, see the grid above); not limited by the measure */
+	.case-index {
+		--case-media-w: 100%;
+	}
+
+	/* the cover above the facts keeps the home's horizontal-shot size */
+	.case-index__cover {
+		width: min(100%, 900px);
+	}
+
+	.case-index :global(.project__body > section > p:has(> img:only-child)),
+	.case-index :global(.project__body > section > p:has(> video:only-child)),
+	.case-index :global(.project__body > section > figure),
+	.case-index :global(.project__body > section > video),
+	.case-index :global(.project__body > section > img),
+	.case-index :global(.project__body > section > .shot-slot) {
+		max-width: none;
+	}
+
+	.case-index :global(.project__body > section img),
+	.case-index :global(.project__body > section video),
+	.case-index :global(.project__body > section figure),
+	.case-index :global(.project__body > section .shot-slot) {
+		width: min(100%, var(--case-media-w));
+		max-width: var(--case-media-w);
+		margin-inline: 0;
+		border-radius: 10px;
+	}
+
+	.case-index :global(.project__body > section figure img),
+	.case-index :global(.project__body > section figure video),
+	.case-index :global(.project__body > section figure .shot-slot) {
+		width: 100%;
+	}
+
+	.case-index :global(.project__body > section) {
+		max-width: none;
+		font-family: var(--font-sans);
+	}
+
+	.case-index :global(.project__body > section > h2) {
+		font-family: var(--font-display);
+	}
+
+	/* locked "Caso completo" block: same width as the prose, heading like the sections' h2 */
+	.case-lock {
+		max-width: var(--case-measure);
+		font-family: var(--font-sans);
+	}
+
+	.case-lock__title {
+		margin: 90px 0 16px;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: clamp(22px, 3vw, 28px);
+		line-height: 1.15;
+		color: var(--fg);
+		scroll-margin-top: calc(var(--sticky-top) - 40px);
+	}
+
+	.case-lock__text {
+		margin: 0 0 24px;
+		color: var(--muted);
+	}
+
+	.case-lock__label {
+		display: block;
+		margin-bottom: 8px;
+		font-size: var(--fs-14);
+		color: var(--fg);
+	}
+
+	.case-lock__row {
+		display: flex;
+		gap: 8px;
+		max-width: 420px;
+	}
+
+	.case-lock__input {
+		flex: 1;
+		min-width: 0;
+		height: 44px;
+		padding: 0 14px;
+		font-family: var(--font-sans);
+		font-size: 16px;
+		color: var(--fg);
+		background: var(--bg-raised);
+		border: 1px solid var(--border-color);
+		border-radius: 10px;
+		transition: border-color 0.2s ease;
+	}
+
+	.case-lock__input:focus-visible,
+	.case-lock__button:focus-visible {
+		outline: 1px solid var(--fg);
+		outline-offset: 3px;
+	}
+
+	.case-lock__button {
+		height: 44px;
+		padding: 0 20px;
+		font-family: var(--font-sans);
+		font-size: var(--fs-14);
+		color: var(--bg);
+		background: var(--fg);
+		border: 0;
+		border-radius: 10px;
+		cursor: pointer;
+		white-space: nowrap;
+		transition: transform 0.16s ease-out;
+	}
+
+	.case-lock__button:active {
+		transform: scale(0.97);
+	}
+
+	.case-lock__msg {
+		margin: 12px 0 0;
+		font-size: var(--fs-14);
+		line-height: 1.45;
+		color: var(--muted);
+	}
+
+	.case-lock__msg:empty {
+		display: none;
+	}
+
+	.case-lock__msg a {
+		color: var(--fg);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	@media (hover: hover) {
+		.case-lock__input:hover {
+			border-color: var(--muted);
+		}
+	}
+
+	/* the first section sits right after the facts row: its h2 margin is the only gap */
+	.case-index :global(.project__body > section:first-child > h2) {
+		margin-top: 90px;
+	}
+
+	.case-index :global(.project__body > section > h2) {
+		margin: 90px 0 16px;
+		scroll-margin-top: calc(var(--sticky-top) - 40px);
+	}
+
+	/* ---- hero "video-first" (opt-in: heroLayout: video-first in the project's frontmatter) ----
+	   Row 1: the cover, centred in the page frame at Cuadra's hero size (1120px max, 16 / 9, 10px radius).
+	   Then, in the usual two columns: title + excerpt (row 2) and facts (row 3) in the text column, with the
+	   index starting on the title's line; the sections follow (row 4). */
+	.case-index--video-first {
+		--case-lead-gap: 72px;
+		/* pulls the index's first item so its capitals sit on the title's capitals */
+		--case-nav-pull: -3px;
+	}
+
+	.case-index__lead {
+		grid-column: 1 / -1;
+		grid-row: 1;
+		padding: 60px 0 0;
+	}
+
+	.case-index__cover--lead {
+		width: min(1120px, calc(100% - 42px));
+		margin-inline: auto;
+	}
+
+	/* a video (the case's own, or media of kind video) fills the box: rounded, whole frame set by its ratio */
+	.case-index__cover--lead :global(.placeholder-media.media--video) {
+		border-radius: 10px;
+		overflow: hidden;
+		background: #111fc3;
+	}
+
+	.case-index__cover--lead :global(.media-video) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 0;
+	}
+
+	.case-index--video-first .case-index__top {
+		grid-column: 3;
+		grid-row: 2;
+		padding: var(--case-lead-gap) var(--case-edge) 0 0;
+	}
+
+	.case-index--video-first .case-index__title {
+		max-width: none;
+	}
+
+	.case-index--video-first .case-index__excerpt {
+		margin-bottom: 0;
+	}
+
+	.case-index--video-first .case-index__facts {
+		grid-row: 3;
+	}
+
+	.case-index--video-first .case-index__side {
+		grid-row: 2 / span 3;
+		padding-top: var(--case-lead-gap);
+	}
+
+	.case-index--video-first .case-index__main {
+		grid-row: 4;
+	}
+
+	@media (max-width: 899.98px) {
+		.case-index__lead {
+			padding: 20px 20px 0;
+		}
+
+		.case-index__cover--lead {
+			width: 100%;
+		}
+
+		.case-index--video-first .case-index__top {
+			padding: 40px 20px 0;
+		}
+	}
+
+	/* 900px: the index goes away (the home also drops its sticky titles on small screens); the page is a single column */
+	@media (max-width: 899.98px) {
+		.case-index {
+			display: block;
+		}
+
+		.case-index__side {
+			display: none;
+		}
+
+		/* static compact metrics, once, after the facts */
+		.case-index__strip {
+			display: block;
+			padding: 40px 20px 0;
+		}
+
+		.case-index__top {
+			padding: 20px 20px 0;
+		}
+
+		.case-index__facts {
+			padding: 40px 20px 0;
+		}
+	}
+
+	@media (max-width: 899.98px) {
+
+		.case-index__main {
+			padding: 0 20px 20px;
+		}
+
+		.case-index :global(.project__body > section > h2) {
+			margin-top: 56px;
+		}
+	}
+</style>
+
+<script>
+	// "Caso completo": nothing is checked or sent; submitting only explains the case isn't available yet
+	const lockForm = document.querySelector<HTMLFormElement>("[data-case-lock]");
+	if (lockForm) {
+		const msg = lockForm.querySelector<HTMLElement>("[data-case-lock-msg]");
+		const tpl = lockForm.querySelector<HTMLTemplateElement>("[data-case-lock-template]");
+		lockForm.addEventListener("submit", (event) => {
+			event.preventDefault();
+			if (msg && tpl && !msg.hasChildNodes()) msg.append(tpl.content.cloneNode(true));
+		});
+	}
+
+	const side = document.querySelector<HTMLElement>("[data-case-side]");
+	const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-case-link]")];
+	const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	if (side && links.length) {
+		// link targets: the h2 with the link's slug
+		const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+		// every ## and the index item it belongs to (a ## not listed in the index stays with the previous item)
+		const map: { slug: string; item: number }[] = JSON.parse(side.dataset.caseMap || "[]");
+		const owned = map
+			.map((m) => ({ el: document.getElementById(m.slug), item: m.item }))
+			.filter((m): m is { el: HTMLElement; item: number } => !!m.el);
+
+		const setActive = (i: number) =>
+			links.forEach((a, n) => (n === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+
+		// scroll-spy: the last section whose top has crossed the upper part of the viewport decides the active item
+		const seen = new Set<number>();
+		const pick = () => {
+			const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+			const atStart = scrollY < 40;
+			if (atStart) return setActive(0);
+			if (atEnd) return setActive(links.length - 1);
+			const line = innerHeight * 0.35;
+			let current = 0;
+			owned.forEach(({ el, item }) => {
+				if (el.getBoundingClientRect().top <= line) current = item;
+			});
+			setActive(current);
+		};
+
+		if ("IntersectionObserver" in window) {
+			const io = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((e) => {
+						const i = owned.findIndex((m) => m.el === e.target);
+						if (e.isIntersecting) seen.add(i);
+						else seen.delete(i);
+					});
+					pick();
+				},
+				{ rootMargin: "0px 0px -40% 0px" },
+			);
+			owned.forEach(({ el }) => io.observe(el));
+		}
+		addEventListener("scroll", pick, { passive: true });
+		pick();
+
+		links.forEach((a, i) =>
+			a.addEventListener("click", (event) => {
+				const el = targets[i];
+				if (!el) return;
+				event.preventDefault();
+				el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+				history.replaceState(null, "", a.hash);
+			}),
+		);
+	}
+</script>
