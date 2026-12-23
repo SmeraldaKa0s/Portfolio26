@@ -154,7 +154,7 @@ const unitLine = hasPair
 				{
 					items.map((item, i) => (
 						<li>
-							<a href={`#${item.slug}`} data-case-link aria-current={i === 0 ? "true" : undefined}>
+							<a href={`#${item.slug}`} data-case-link>
 								<span class="case-index__nav-label">{item.text}</span>
 							</a>
 						</li>
@@ -1115,10 +1115,11 @@ const unitLine = hasPair
 		const pick = () => {
 			const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
 			const atStart = scrollY < 40;
-			if (atStart) return setActive(0);
+			// nothing is marked until the first section is reached
+			if (atStart) return setActive(-1);
 			if (atEnd) return setActive(links.length - 1);
 			const line = innerHeight * 0.35;
-			let current = 0;
+			let current = -1;
 			owned.forEach(({ el, item }) => {
 				// the lock card is short and centred when reached from the index: it counts earlier
 					if (el.getBoundingClientRect().top <= (el.id === "caso-completo" ? innerHeight * 0.6 : line)) current = item;
