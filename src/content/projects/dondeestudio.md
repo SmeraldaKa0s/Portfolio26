@@ -17,14 +17,14 @@ stats:
   - value: "100"
     label: "consultas para medir la búsqueda"
 facts:
-  - label: "Rol"
-    items: ["Producto y diseño"]
   - label: "Equipo"
-    items: ["Belisario Studio"]
-  - label: "Construido con"
-    items: ["Claude Code"]
-  - label: "Año"
-    items: ["2026"]
+    items: ["Producto y diseño (yo), con Belisario Studio"]
+  - label: "Duración"
+    items: ["A confirmar"]
+  - label: "Tipo de proyecto"
+    items: ["Producto construido con Claude Code"]
+  - label: "Industria"
+    items: ["EdTech"]
 index:
   - { label: "Impacto", slug: "impacto" }
   - { label: "Contexto", slug: "para-quién" }

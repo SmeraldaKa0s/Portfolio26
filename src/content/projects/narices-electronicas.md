@@ -18,14 +18,14 @@ stats:
     label: "productos nacidos del mismo discovery"
     note: "Un dispositivo y una app"
 facts:
-  - label: "Rol"
-    items: ["Investigación de producto y MVP"]
-  - label: "Cliente"
-    items: ["ACUMAR (Autoridad de Cuenca Matanza-Riachuelo)"]
   - label: "Equipo"
-    items: ["Secretaría de Investigación, UNTREF"]
-  - label: "Fecha"
-    items: ["oct 2022 – abr 2023"]
+    items: ["Investigación de producto y MVP (yo), con la Secretaría de Investigación de UNTREF"]
+  - label: "Duración"
+    items: ["7 meses (oct 2022 – abr 2023)"]
+  - label: "Tipo de proyecto"
+    items: ["Hardware con IA y MVP de app para ACUMAR"]
+  - label: "Industria"
+    items: ["Medio ambiente"]
 index:
   - label: "Impacto"
     slug: "dos-productos-en-paralelo"
