@@ -20,16 +20,14 @@ stats:
     label: "Paquetes por pedido"
     note: "Primera versión"
 facts:
-  - label: "Rol"
-    items: ["Product Designer"]
-  - label: "Cliente"
-    items: ["Mercado Pago"]
-  - label: "Plataforma"
-    items: ["Pickit (logística de última milla)"]
-  - label: "Procesos"
-    items: ["Etiquetado", "Despacho", "Entrega", "Devolución", "Ingreso de ítems"]
-  - label: "Año"
-    items: ["2026"]
+  - label: "Equipo"
+    items: ["Product Designer (yo), con Comercial y Desarrollo"]
+  - label: "Duración"
+    items: ["A confirmar"]
+  - label: "Tipo de proyecto"
+    items: ["Pedidos de varios paquetes en una plataforma de entregas"]
+  - label: "Industria"
+    items: ["Logística de última milla"]
 media:
   kind: image
   ratio: "8 / 5"

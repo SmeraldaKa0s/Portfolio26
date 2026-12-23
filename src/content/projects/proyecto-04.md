@@ -36,16 +36,14 @@ stats:
     label: "calificación en App Store"
     note: "9.8k reseñas"
 facts:
-  - label: "Rol"
-    items: ["Product Designer"]
-  - label: "Cliente"
-    items: ["Cuadra, Guatemala (vía PhinxLab)"]
-  - label: "Plataforma"
-    items: ["App móvil, Android primero"]
-  - label: "Qué hice"
-    items: ["Discovery", "Arquitectura de información", "UX/UI", "Guía de tono", "Personaje", "Sistema de diseño"]
-  - label: "Año"
-    items: ["2025"]
+  - label: "Equipo"
+    items: ["Product Designer (yo)"]
+  - label: "Duración"
+    items: ["A confirmar"]
+  - label: "Tipo de proyecto"
+    items: ["Rediseño de app móvil, Android primero"]
+  - label: "Industria"
+    items: ["Fintech · microcréditos"]
 gallery:
   - component: "cuadra-forma-de-pago"
   - component: "cuadra-tienda"

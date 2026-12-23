@@ -25,7 +25,11 @@ interface Props {
 	draftCompare?: string;
 }
 
-const { category, title, excerpt, media, hero, headings, stats, facts, fullCase, heroLayout, index, draftCompare } = Astro.props;
+const { category, title, excerpt, media, hero, headings, stats, fullCase, heroLayout, index, draftCompare } = Astro.props;
+const dev = import.meta.env.DEV;
+// A fact whose value is still "A confirmar" shows (as the dev-only .a-confirmar badge) in dev and is left out entirely in production
+const TBC = "A confirmar";
+const facts = (Astro.props.facts ?? []).filter((f) => dev || !f.items.every((i) => i === TBC));
 const vf = heroLayout === "video-first";
 // the ## headings, in order
 const h2s = headings.filter((h) => h.depth === 2);
@@ -49,7 +53,6 @@ const spyMap = h2s.map((h) => {
 if (fullCase === "locked") spyMap.push({ slug: "caso-completo", item: items.length - 1 });
 // cover of the video-first header: the case's own video if any, else the media; 16 / 9 unless the video says otherwise
 const leadRatio = hero ? (hero.ratio ?? "16 / 9") : media.kind === "video" && media.src ? media.ratio : "16 / 9";
-const dev = import.meta.env.DEV;
 const hasStats = !!stats && stats.length > 0;
 // Display rule: the big "from → to" pair only appears when the first two stats measure the same thing
 // (same label, e.g. "Hoy" / "Meta" of one metric). Otherwise there is no pair or arrow: every stat is an
@@ -100,7 +103,7 @@ const unitLine = hasPair
 	</div>
 
 	{
-		facts && facts.length > 0 && (
+		facts.length > 0 && (
 			<dl class="case-index__facts" style={`--cols:${Math.min(facts.length, 5)}`} data-reveal>
 				{facts.map((fact) => (
 					<div class="case-index__fact">
@@ -108,7 +111,7 @@ const unitLine = hasPair
 						{fact.items.length > 1 ? (
 							<dd>{fact.items.join(" · ")}</dd>
 						) : (
-							fact.items.map((item) => <dd>{item}</dd>)
+							fact.items.map((item) => <dd>{item === TBC ? <span class="a-confirmar">{item}</span> : item}</dd>)
 						)}
 					</div>
 				))}
@@ -152,7 +155,7 @@ const unitLine = hasPair
 					items.map((item, i) => (
 						<li>
 							<a href={`#${item.slug}`} data-case-link aria-current={i === 0 ? "true" : undefined}>
-								{item.text}
+								<span class="case-index__nav-label">{item.text}</span>
 							</a>
 						</li>
 					))
@@ -379,6 +382,49 @@ const unitLine = hasPair
 		color: var(--fg);
 	}
 
+	/* active item: a small dot fades in at the left edge and the label slides right to make room for it */
+	.case-index__nav a {
+		position: relative;
+	}
+
+	.case-index__nav a::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 50%;
+		width: 4px;
+		height: 4px;
+		margin-top: -2px;
+		border-radius: 50%;
+		background: currentColor;
+		opacity: 0;
+		transform: scale(0.4);
+		transition:
+			opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+			transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.case-index__nav-label {
+		display: inline-block;
+		transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.case-index__nav a[aria-current="true"]::before {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	.case-index__nav a[aria-current="true"] .case-index__nav-label {
+		transform: translateX(14px);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.case-index__nav a::before,
+		.case-index__nav-label {
+			transition: none;
+		}
+	}
+
 	.case-index__nav a:focus-visible {
 		outline: 1px solid var(--fg);
 		outline-offset: 4px;
@@ -411,12 +457,14 @@ const unitLine = hasPair
 		font-family: var(--font-display);
 		font-weight: 500;
 		font-size: clamp(28px, 5vw, 40px);
+		line-height: 1.1;
 		margin: 0 0 24px;
 		max-width: 20ch;
 	}
 
 	.case-index__excerpt {
 		color: var(--muted);
+		line-height: 1.55;
 		max-width: 60ch;
 		margin: 0 0 40px;
 	}
@@ -447,7 +495,7 @@ const unitLine = hasPair
 		margin: 6px 0 0;
 		font-family: var(--font-sans);
 		font-size: var(--fs-12);
-		line-height: 1.3;
+		line-height: 1.4;
 		color: var(--muted);
 	}
 
@@ -479,7 +527,7 @@ const unitLine = hasPair
 		margin-top: 6px;
 		font-family: var(--font-sans);
 		font-size: var(--fs-12);
-		line-height: 1.3;
+		line-height: 1.4;
 		color: var(--muted);
 	}
 
@@ -489,7 +537,7 @@ const unitLine = hasPair
 		margin-top: 2px;
 		font-family: var(--font-sans);
 		font-size: var(--fs-12);
-		line-height: 1.3;
+		line-height: 1.4;
 		color: var(--muted);
 	}
 
@@ -502,7 +550,7 @@ const unitLine = hasPair
 	.case-index__facts {
 		display: grid;
 		grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
-		column-gap: 24px;
+		column-gap: 16px;
 		row-gap: 32px;
 		grid-column: 3;
 		grid-row: 2;
@@ -510,7 +558,7 @@ const unitLine = hasPair
 		padding: 40px var(--case-edge) 0 0;
 		font-family: var(--font-sans);
 		font-size: var(--fs-14);
-		line-height: 1.45;
+		line-height: 1.5;
 	}
 
 	.case-index__fact {
@@ -893,6 +941,116 @@ const unitLine = hasPair
 
 		.case-index :global(.project__body > section > h2) {
 			margin-top: 56px;
+		}
+	}
+	/* ---- case pages: leading system ("Equilibrado"), scoped to the case body so the home's 1.2 is untouched ---- */
+	.case-index :global(.project__body),
+	.case-index :global(.project__body > section) {
+		line-height: 1.65;
+	}
+
+	.case-index :global(.project__body :is(p, ul, ol, blockquote)) {
+		margin-top: 0;
+		margin-bottom: 16px;
+	}
+
+	.case-index :global(.project__body :is(ul, ol)) {
+		padding-left: 1.25em;
+	}
+
+	.case-index :global(.project__body li + li) {
+		margin-top: 8px;
+	}
+
+	.case-index :global(.project__body h2) {
+		line-height: 1.2;
+		margin-bottom: 16px;
+	}
+
+	.case-index :global(.project__body h3) {
+		line-height: 1.3;
+		margin-top: 40px;
+		margin-bottom: 8px;
+	}
+
+	.case-index :global(.project__body figcaption) {
+		line-height: 1.45;
+		max-width: var(--case-measure);
+	}
+
+	/* case pages have no frame lines under the navbar nor between the index and the content (the home keeps all of its lines) */
+	.case-index.frame {
+		border-top: none;
+		border-bottom: none;
+	}
+
+	:global(body:has(.case-index) .nav-slot.frame) {
+		border-bottom: none;
+	}
+
+	:global(body:has(.case-index) .nav-slot .col-narrow) {
+		border-right: none;
+	}
+
+	/* the sidebar's compact metrics are hidden for now (the mobile strip is a separate element and stays) */
+	.case-index__compact {
+		display: none;
+	}
+
+	/* ---- desktop: the home's geometry. The index is the home's left column (labels at its 20px padding); the content
+	   (title, facts, explanation, sections) starts at the x of the home's images (left column + 60px) and its
+	   figures end 60px before the right edge, like .about__image. All text keeps the measure (41.66rem) from that x.
+	   Order: hero video → title → facts → explanation → sections. ---- */
+	@media (min-width: 900px) {
+		.case-index {
+			--case-edge: 60px;
+			--case-text-x: calc(var(--col-narrow-w) + 60px);
+		}
+
+		/* hero video: as wide as the home's images and symmetric in the viewport (same distance from both edges) */
+		.case-index__cover--lead {
+			width: calc(100% - 120px);
+		}
+
+		/* the title and the explanation are grid items of their own (the wrapper stops generating a box) */
+		.case-index--video-first .case-index__top {
+			display: contents;
+		}
+
+		.case-index--video-first .case-index__title {
+			grid-column: 3;
+			grid-row: 2;
+			margin: 0;
+			padding: var(--case-lead-gap) 0 0;
+			max-width: var(--case-measure);
+		}
+
+		.case-index__facts {
+			box-sizing: border-box;
+			max-width: var(--case-measure);
+			padding: 32px 0 0;
+		}
+
+		.case-index--video-first .case-index__excerpt {
+			grid-column: 3;
+			grid-row: 4;
+			margin: 32px 0 0;
+			max-width: var(--case-measure);
+			font-family: var(--font-sans);
+			line-height: 1.65;
+		}
+
+		/* intro paragraph(s) before the first ##: one paragraph's space below the explanation */
+		.case-index :global(.project__body > p:first-child) {
+			margin-top: 16px;
+		}
+
+		.case-index--video-first .case-index__side {
+			grid-row: 2 / span 4;
+		}
+
+		.case-index--video-first .case-index__main {
+			grid-row: 5;
 		}
 	}
 </style>
