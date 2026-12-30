@@ -1,0 +1,165 @@
+---
+// The discovery in four panels, same family as NaricesPaneles (its styles and its script move this one too):
+// the river, the people, the first questions and the research tree, both taken from the project's own boards.
+import NaricesCaras from "./NaricesCaras.astro";
+
+// each question with notes from the project's board: [text, colour of the paper, tilt]
+const questions: [string, [string, string, number][]][] = [
+	["¿Cuál es la problemática?", [["Olores de origen industrial", "am", -2], ["Denuncias focalizadas", "am", 1.5], ["Vecinos organizados", "ce", -1], ["Normativa para control del aire", "am", 2]]],
+	["¿Cuál es la aplicación del dispositivo?", [["¿Detección ambiental?", "na", 1.5], ["¿Salud?", "na", -2], ["Mapeo de denuncias", "ro", 1], ["Red de monitoreo", "am", -1.5]]],
+	["¿Quién fabrica esta tecnología?", [["Sensores de gas", "am", -1.5], ["Medición remota", "am", 2], ["Prototipos", "ce", -1], ["Aplicaciones a medida", "am", 1.5]]],
+];
+
+// [branch, leaves]; a leaf with a third column is what we kept: the chosen problem and what came out of it
+const tree: [string[], [string, string?][]][] = [
+	[["Situación", "actual"], [["Denuncias de vecinos", "El problema"], ["Estaciones de monitoreo"], ["Normativa"]]],
+	[["Corto", "plazo"], [["Objetivar los olores", "Escala de olores"], ["Entrenar con IA", "App para vecinos"], ["Trabajo con los vecinos"]]],
+	[["Mediano y", "largo plazo"], [["Protocolo de medición"], ["Estaciones multigases"], ["Datos de las industrias"]]],
+];
+const PITCH = 74;
+const GROUP = 16;
+const X = { root: 0, branch: 196, leaf: 402, tip: 764 };
+const W = { root: 152, branch: 162, leaf: 318, tip: 236 };
+const leaves = tree.flatMap(([, list], g) => list.map(([name, tip], i) => ({ name, tip, g, y: 28 + (g * 3 + i) * PITCH + g * GROUP })));
+const branches = tree.map(([lines], g) => ({ lines, y: 28 + (g * 3 + 1) * PITCH + g * GROUP, on: g < 2 }));
+const height = 56 + 8 * PITCH + 2 * GROUP;
+const root = branches[1].y;
+const curve = (x1: number, y1: number, x2: number, y2: number) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
+const lines = [
+	...branches.map((b) => ({ d: curve(X.root + W.root, root, X.branch, b.y), on: b.on })),
+	...leaves.map((l) => ({ d: curve(X.branch + W.branch, branches[l.g].y, X.leaf, l.y), on: !!l.tip })),
+	...leaves.filter((l) => l.tip).map((l) => ({ d: curve(X.leaf + W.leaf, l.y, X.tip, l.y), on: true })),
+].sort((a, b) => Number(a.on) - Number(b.on));
+const at = (x: number, y: number, w: number) => `--x:${x};--y:${y};--w:${w}`;
+const arrow = "M9 4l8 8-8 8";
+---
+
+<div class="narices-paneles narices-discovery">
+	<div class="lam api" data-narices-paneles role="group" aria-label="El discovery: el río, el equipo, las preguntas y el árbol de investigación">
+		<div class="pz ab">
+			<div class="fo"><canvas data-g="nafta" data-n="1" data-vivo></canvas></div>
+			<button type="button" class="bz" aria-expanded="true" aria-controls="dp0"><span>Río</span><svg viewBox="0 0 24 24"><path d={arrow} /></svg></button>
+			<div class="in" id="dp0">
+				<p>La primera reunión fue en un bote.</p>
+				<h3>Ver el problema desde el agua</h3>
+				<div class="vi"><img class="foto" src="/proyectos/narices/equipo-bote.jpg" alt="El equipo de investigación con chalecos salvavidas en una lancha por el Riachuelo" loading="lazy" /><img class="foto rio" src="/proyectos/narices/riachuelo-bote.jpg" alt="Un bote a remo en el Riachuelo" loading="lazy" /></div>
+			</div>
+		</div>
+
+		<div class="pz">
+			<div class="fo"><canvas data-g="remedio" data-n="1" data-vivo></canvas></div>
+			<button type="button" class="bz" aria-expanded="false" aria-controls="dp1"><span>Equipo</span><svg viewBox="0 0 24 24"><path d={arrow} /></svg></button>
+			<div class="in" id="dp1" inert>
+				<p>Se hablaba de sensores, gases y normativas.</p>
+				<h3>Entender a cada especialista</h3>
+				<div class="vi"><NaricesCaras /></div>
+			</div>
+		</div>
+
+		<div class="pz">
+			<div class="fo"><canvas data-g="fosforo" data-n="1" data-vivo></canvas></div>
+			<button type="button" class="bz" aria-expanded="false" aria-controls="dp2"><span>Preguntas</span><svg viewBox="0 0 24 24"><path d={arrow} /></svg></button>
+			<div class="in" id="dp2" inert>
+				<p>Con esto arrancó la investigación.</p>
+				<h3>Tres preguntas disparadoras</h3>
+				<div class="vi">
+					<ul class="preg">
+						{questions.map(([question, notes], r) => (
+							<li><b>{question}</b><div>{notes.map(([text, paper, tilt], i) => <span class={paper} style={`--r:${tilt}deg;--d:${r * 180 + i * 70 + 500}ms`}>{text}</span>)}</div></li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="pz">
+			<div class="fo"><canvas data-g="amoniaco" data-n="1" data-vivo></canvas></div>
+			<button type="button" class="bz" aria-expanded="false" aria-controls="dp3"><span>Árbol</span><svg viewBox="0 0 24 24"><path d={arrow} /></svg></button>
+			<div class="in" id="dp3" inert>
+				<p>De todo lo que se podía investigar, esto elegimos.</p>
+				<h3>Un problema y un recorte a corto plazo</h3>
+				<div class="vi">
+					<div class="arb" aria-hidden="true" style={`--h:${height}`}>
+						<svg viewBox={`0 0 1000 ${height}`}>{lines.map((l) => <path d={l.d} class:list={{ on: l.on }} pathLength="1" />)}</svg>
+						<span class="on dos" style={at(X.root, root, W.root)}>Narices<br />electrónicas</span>
+						{branches.map((b) => <span class:list={["dos", { on: b.on }]} style={at(X.branch, b.y, W.branch)}>{b.lines[0]}<br />{b.lines[1]}</span>)}
+						{leaves.map((l) => <span class:list={{ on: l.tip }} style={at(X.leaf, l.y, W.leaf)}>{l.name}</span>)}
+						{leaves.filter((l) => l.tip).map((l) => <span class:list={["fin", { prob: l.g === 0 }]} style={at(X.tip, l.y, W.tip)}>{l.tip}</span>)}
+					</div>
+					<ul class="ram">
+						{tree.map(([name, list]) => (
+							<li><b>{name.join(" ")}</b><div>{list.map(([leaf, tip]) => (<><span class:list={{ on: tip }}>{leaf}</span>{tip && <span class:list={["fin", { prob: tip === "El problema" }]}>{tip}</span>}</>))}</div></li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style is:global>
+	.narices-paneles.narices-discovery .lam.api .pz{--c:152;flex-basis:calc(var(--c)*var(--u))}
+	.narices-paneles.narices-discovery .lam.api .pz.ab{flex-basis:calc(var(--c)*var(--u))}
+	.narices-paneles.narices-discovery .lam.api .pz:not(.ab):hover{flex-basis:calc(168*var(--u))}
+	.narices-paneles.narices-discovery .bz span,.narices-paneles.narices-discovery .bz svg,.narices-paneles.narices-discovery .pz:not(.ab):hover .bz svg{left:calc(76*var(--u))}
+	.narices-paneles.narices-discovery .ab .bz span{left:calc(48*var(--u))}
+	.narices-paneles.narices-discovery .fo,.narices-paneles.narices-discovery .pz:not(.ab) .fo,.narices-paneles.narices-discovery .in{width:calc(1096*var(--u))}
+	.narices-paneles.narices-discovery .api .bz{font-size:calc(24*var(--u))}
+	.narices-paneles.narices-discovery .vi>.rio{display:none}
+	.narices-paneles.narices-discovery .foto{display:block;width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 40%;border-radius:calc(32*var(--u))}
+	.narices-paneles.narices-discovery .vi>.caras{padding:0;background:none;border-radius:0;overflow:visible}
+	.narices-paneles.narices-discovery ul{display:flex;flex-direction:column;width:100%;margin:0!important;padding:0!important;list-style:none!important}
+	.narices-paneles.narices-discovery li{margin:0!important;padding:0;line-height:1.2}
+	.narices-paneles.narices-discovery li::before{content:none}
+	.narices-paneles.narices-discovery .preg{gap:calc(32*var(--u))}
+	.narices-paneles.narices-discovery .preg li{display:grid;grid-template-columns:calc(272*var(--u)) 1fr;gap:calc(32*var(--u));align-items:center}
+	.narices-paneles.narices-discovery .preg li>div{flex-wrap:nowrap;gap:0;margin:0}
+	.narices-paneles.narices-discovery .preg li span{flex:none;box-sizing:border-box;width:calc(180*var(--u));height:calc(180*var(--u));margin-right:calc(-8*var(--u));padding:calc(16*var(--u));place-content:center;justify-content:center;border-radius:calc(4*var(--u));color:#15181a;font-size:calc(23*var(--u));line-height:1.2;font-weight:500;text-align:center;white-space:normal;box-shadow:0 calc(8*var(--u)) calc(20*var(--u)) rgb(21 24 26/.14);opacity:0;transform:translateY(calc(-24*var(--u))) rotate(0deg)}
+	.narices-paneles.narices-discovery .ab .preg li span{opacity:1;transform:rotate(var(--r));transition:opacity .3s var(--d) ease-out,transform .5s var(--d) cubic-bezier(.2,.8,.2,1)}
+	.narices-paneles.narices-discovery .preg .am{background:#ffe94f}
+	.narices-paneles.narices-discovery .preg .ce{background:#8fd6ee}
+	.narices-paneles.narices-discovery .preg .na{background:#ffb35c}
+	.narices-paneles.narices-discovery .preg .ro{background:#f79ac0}
+	.narices-paneles.narices-discovery li>b{display:block;font-size:calc(36*var(--u));line-height:1.2;font-weight:600;letter-spacing:-.02em}
+	.narices-paneles.narices-discovery li>div{display:flex;flex-wrap:wrap;gap:calc(12*var(--u));margin-top:calc(24*var(--u))}
+	.narices-paneles.narices-discovery li span{display:flex;align-items:center;height:calc(56*var(--u));padding:0 calc(24*var(--u));border-radius:calc(28*var(--u));background:#fff;color:#4c5351;font-size:calc(24*var(--u));font-weight:400;white-space:nowrap}
+	.narices-paneles.narices-discovery .arb{position:relative;flex:none;width:calc(1000*var(--u));height:calc(var(--h)*var(--u))}
+	.narices-paneles.narices-discovery .lam .arb svg{position:absolute;inset:0;width:100%;height:100%;stroke-width:2}
+	.narices-paneles.narices-discovery .arb path{opacity:.16}
+	.narices-paneles.narices-discovery .arb .on{opacity:1}
+	.narices-paneles.narices-discovery .arb path.on{stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1}
+	.narices-paneles.narices-discovery .ab .arb path.on{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s .7s cubic-bezier(.45,.05,.15,1)}
+	.narices-paneles.narices-discovery .arb span{position:absolute;box-sizing:border-box;left:calc(var(--x)*var(--u));top:calc((var(--y) - 28)*var(--u));width:calc(var(--w)*var(--u));height:calc(56*var(--u));display:grid;place-items:center;border-radius:calc(28*var(--u));background:rgb(255 255 255/.38);color:#6a716e;font-size:calc(24*var(--u));line-height:1.15;font-weight:400;text-align:center;white-space:nowrap}
+	.narices-paneles.narices-discovery .arb .dos{top:calc((var(--y) - 44)*var(--u));height:calc(88*var(--u))}
+	.narices-paneles.narices-discovery .arb span.dos.on{font-weight:500}
+	.narices-paneles.narices-discovery .arb span.on{background:#fff;color:#15181a;font-weight:600;box-shadow:0 calc(6*var(--u)) calc(18*var(--u)) rgb(21 24 26/.1)}
+	.narices-paneles.narices-discovery .lam .fin{background:#15181a;color:#fff;font-weight:600}
+	.narices-paneles.narices-discovery .lam .fin.prob{background:#b94a55}
+	.narices-paneles.narices-discovery .ram{display:none}
+
+	@media (max-width: 767px) {
+		.narices-paneles.narices-discovery .lam.api .pz,.narices-paneles.narices-discovery .lam.api .pz.ab,.narices-paneles.narices-discovery .lam.api .pz:not(.ab):hover{flex-basis:calc(104*var(--u))}
+		.narices-paneles.narices-discovery .fo,.narices-paneles.narices-discovery .pz:not(.ab) .fo,.narices-paneles.narices-discovery .in{width:100%}
+		.narices-paneles.narices-discovery .lam.api{aspect-ratio:720/1564}
+		.narices-paneles.narices-discovery .api .in,.narices-paneles.narices-discovery .api .pz .fo,.narices-paneles.narices-discovery .api .pz:not(.ab) .fo{height:calc(1216*var(--u))}
+		.narices-paneles.narices-discovery .api .bz{font-size:calc(32*var(--u))}
+		.narices-paneles.narices-discovery .vi>.rio{display:block}
+		.narices-paneles.narices-discovery .api .vi>.foto{flex:1 1 0;min-height:0;height:0}
+		.narices-paneles.narices-discovery .api .vi>.foto:not(.rio){flex-grow:1.35}
+		.narices-paneles.narices-discovery .api .vi:has(.foto){gap:calc(16*var(--u))}
+		.narices-paneles.narices-discovery li>b{font-size:calc(38*var(--u))}
+		.narices-paneles.narices-discovery li span{font-size:calc(28*var(--u))}
+		.narices-paneles.narices-discovery .preg{gap:calc(28*var(--u))}
+		.narices-paneles.narices-discovery .preg li{display:block}
+		.narices-paneles.narices-discovery .preg li>b{font-size:calc(31*var(--u));white-space:nowrap}
+		.narices-paneles.narices-discovery .preg li>div{margin-top:calc(16*var(--u))}
+		.narices-paneles.narices-discovery .preg li span{width:calc(216*var(--u));height:calc(184*var(--u));margin-right:0;font-size:calc(27*var(--u))}
+		.narices-paneles.narices-discovery .preg li span:nth-child(4){display:none}
+		.narices-paneles.narices-discovery li>div{margin-top:calc(20*var(--u))}
+		.narices-paneles.narices-discovery .arb{display:none}
+		.narices-paneles.narices-discovery .ram{display:flex;gap:calc(40*var(--u))}
+		.narices-paneles.narices-discovery .ram>li>b{font-size:calc(32*var(--u))}
+		.narices-paneles.narices-discovery .ram span:not(.fin){background:rgb(255 255 255/.38);color:#6a716e}
+		.narices-paneles.narices-discovery .ram span.on:not(.fin){background:#fff;color:#15181a;font-weight:600}
+	}
+</style>

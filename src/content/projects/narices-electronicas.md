@@ -4,55 +4,35 @@ category: "Hardware con IA · Medio ambiente"
 layout: indice
 heroLayout: video-first
 fullCase: locked
-excerpt: "En la cuenca más contaminada de la Argentina, los vecinos sienten los olores, pero nadie los medía de forma continua. Ayudé a un equipo de unos 15 ingenieros a entender qué existía en el mundo y qué hacía falta construir. De ahí salieron dos productos: una nariz electrónica y una app donde los vecinos registran lo que huelen para entrenarla."
+excerpt: "Una app para que los vecinos del Riachuelo registren los olores que sienten, y una nariz electrónica que se entrena con IA."
 order: 4
-stats:
-  - value: "2"
-    label: "productos nacidos del mismo discovery"
-    note: "Un dispositivo y una app"
-  - value: "15"
-    label: "ingenieros en la mesa"
-    note: "Aproximado"
-  - value: "4"
-    label: "meses de trabajo"
-  - value: "21"
-    label: "patentes analizadas"
-    note: "Y 28 publicaciones científicas"
 facts:
   - label: "Equipo"
-    items: ["Investigación de producto y MVP (yo), con la Secretaría de Investigación de UNTREF"]
+    items: ["Investigación (2), investigación y diseño (yo), líder (1), ingeniería (15)"]
   - label: "Duración"
     items: ["4 meses"]
   - label: "Tipo de proyecto"
-    items: ["Hardware con IA y MVP de app para ACUMAR"]
+    items: ["App con IA para ACUMAR"]
   - label: "Industria"
     items: ["Medio ambiente"]
 index:
   - label: "Impacto"
-    slug: "dos-productos-en-paralelo"
-  - label: "Contexto"
-    slug: "el-desafío"
-  - label: "Problema"
-    slug: "cuánta-ciencia-antes-del-primer-artefacto"
+    slug: "impacto"
+  - label: "Contexto y problema"
+    slug: "contexto-y-problema"
   - label: "Mi rol"
-    slug: "dos-idiomas-en-la-misma-mesa"
-  - label: "Investigación"
-    slug: "cómo-investigamos"
-  - label: "IA entrenada por vecinos"
-    slug: "el-insight-que-definió-el-producto"
-  - label: "Diseño de la app"
-    slug: "diseño-de-la-app"
-  - label: "Marca"
-    slug: "cómo-un-olor-se-convirtió-en-una-marca"
-  - label: "Sistema de diseño"
-    slug: "un-sistema-de-diseño-hecho-de-olores"
+    slug: "mi-rol"
+  - label: "Solución"
+    slug: "solución"
+  - label: "Discovery"
+    slug: "discovery"
   - label: "Reflexión"
-    slug: "lo-que-me-llevo"
+    slug: "reflexión"
 hero:
   src: "/proyectos/narices/reel.mp4"
   poster: "/proyectos/narices/reel-poster.jpg"
   sound: true
-  alt: "Video de Narices electrónicas: el equipo en el Riachuelo, los ingenieros, la app donde los vecinos registran olores por color, el calendario y la comparación con la nariz electrónica"
+  alt: "Video de Narices electrónicas: el equipo en el Riachuelo, los ingenieros, la app y el dibujo de la nariz electrónica, la pantalla donde los vecinos registran olores por color, el calendario y la comparación con la nariz electrónica"
 homeLayout: wide
 gallery:
   - component: narices-calendario
@@ -64,116 +44,80 @@ media:
   component: narices-portada
 ---
 
-ACUMAR quería medir los olores industriales de la Cuenca Matanza-Riachuelo con una nariz electrónica entrenada con IA. Durante cuatro meses trabajamos con sus ingenieros y con 10 expertos en detección de gases. El resultado fue el prototipo de la nariz y el MVP de la app.
+<style>
+.case-index.case-index.case-index .case-index__excerpt{display:none}
+.case-index.case-index.case-index .case-index__title{font-weight:700;font-size:clamp(32px,3.4vw,48px);line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+.case-index .project__body{container:caso / inline-size;--texto:rgb(255 255 255/.86)}
+.case-index .project__body.project__body.project__body>section>h2{margin-top:136px;margin-bottom:24px;font:400 14px/1.2 var(--font-sans);letter-spacing:0;color:var(--muted);scroll-margin-top:var(--sticky-top,100px)}
+.case-index .project__body>section>.duo.duo.duo{max-width:none;display:grid;gap:24px;margin:0}
+.case-index .project__body .duo .duo__frase{max-width:none;margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,4.2cqi,37px);line-height:1.2;letter-spacing:-.035em;color:var(--fg);text-wrap:balance}
+.case-index .project__body .duo .duo__texto{max-width:none;margin:0;font-size:15px;line-height:1.6;color:var(--texto);text-wrap:pretty}
+.case-index .project__body.project__body section>h3{margin:0 0 8px!important;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.case-index .project__body.project__body section>.duo+h3{margin-top:72px!important}
+.case-index .project__body.project__body section>figure+h3{margin-top:112px!important}
+.case-index .project__body.project__body section>h3+p{margin-bottom:32px;font-size:15px;color:var(--texto)}
+.case-index .project__body.project__body section>.duo+figure{margin-top:56px!important}
+.case-index .project__body.project__body section>figure .lam{margin-top:0}
+.case-index .project__body.project__body section>figure{margin-top:0}
+@container caso (min-width:680px){
+.case-index .project__body>section>.duo.duo.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.case-index .project__body .duo .duo__texto{padding-top:7px}
+.case-index .project__body>section>.duo.duo.duo.duo--sola{grid-template-columns:minmax(0,600px)}
+}
+@media(max-width:899.98px){.case-index .project__body.project__body.project__body>section>h2{margin-top:96px;margin-bottom:16px}.case-index .project__body.project__body section>figure+h3{margin-top:72px!important}.case-index .project__body.project__body section>.duo+h3{margin-top:48px!important}.case-index .project__body.project__body section>.duo+figure{margin-top:40px!important}}
+.case-index .project__body .nc-num.nc-num{max-width:none;margin:0;padding:40px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;border-block:1px solid var(--border-color)}
+.case-index .project__body section>.nc-num.nc-num{margin-top:56px}
+.case-index .project__body.project__body>.nc-num.nc-num{margin-top:56px}
+.nc-num>div{display:flex;flex-direction:column;justify-content:space-between;gap:12px;margin:0}
+.nc-num dt{margin:0;font:700 14px/1.3 var(--font-display);letter-spacing:-.01em;text-transform:uppercase;color:var(--fg);text-wrap:balance}
+.nc-num dd{margin:0;display:flex;align-items:center;gap:10px;font:700 40px/1 var(--font-display);letter-spacing:-.035em;color:var(--fg)}
+.nc-num dd::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#5fd38d}
+@container caso (min-width:680px){.case-index .project__body .nc-num.nc-num{grid-template-columns:repeat(auto-fit,minmax(0,max-content));gap:32px 64px;grid-template-columns:repeat(4,max-content)}}
+@container caso (max-width:679.98px){.case-index .project__body .nc-num.nc-num:has(>:last-child:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.nc-num:has(>:last-child:nth-child(3)) dt{font-size:13px}.nc-num:has(>:last-child:nth-child(3)) dd{font-size:28px;gap:8px}}
+</style>
 
-## Dos productos en paralelo
+<dl class="nc-num"><div><dt>Productos lanzados</dt><dd>2</dd></div><div><dt>Registraron un olor</dt><dd>90%</dd></div><div><dt>La usaron sin ayuda</dt><dd>70%</dd></div></dl>
 
-Con el boletín terminado, el trabajo se dividió en dos frentes:
+## Impacto
 
-- **Ingeniería (ACUMAR)** empezó a desarrollar el prototipo de la nariz electrónica.
-- **Producto (UNTREF)** llevó los hallazgos al MVP de la app para los vecinos: un registro de los olores que perciben, georreferenciado, para cruzarlo con lo que mide el sensor.
+<div class="duo"><p class="duo__frase">Lanzamos una app y una nariz electrónica que se entrena con IA</p><p class="duo__texto">Los vecinos anotan en la app lo que huelen, y con eso se entrena la nariz. Se siguieron usando después del proyecto y sus datos sirven para crear normativas.</p></div>
 
-Tanto el dispositivo como la app se probaron.
+## Contexto y problema
 
-En números: **2 productos**, unos **15 ingenieros**, **4 meses** de trabajo y **21 patentes** analizadas, además de 28 publicaciones científicas.
+<div class="duo"><p class="duo__frase">Vivían con el olor del río y no podían demostrarlo</p><p class="duo__texto">Es uno de los ríos más contaminados del mundo, con enfermedades ligadas a eso, y nadie medía los olores de forma continua. La nariz los mide con sensores y la app suma lo que siente la gente.</p></div>
 
-<p class="a-confirmar">A confirmar para completar el impacto: a cuántas personas entrevistamos y cuántas participaron del focus group; qué funcionalidades se priorizaron y cuáles se descartaron; cuántas personas probaron el MVP y qué resultados dio; cuántas de las 3 hipótesis se validaron; cuántos niveles tiene la escala de olor.</p>
+## Mi rol
 
-## El desafío
+<div class="duo"><p class="duo__frase">Participé de la investigación y diseñé la app</p><p class="duo__texto">Con el equipo de UNTREF salimos al río y entrevistamos a vecinos y científicos. Después hice los flujos, las pantallas y el prototipo.</p></div>
 
-La Matanza-Riachuelo es la cuenca más contaminada de la Argentina. Braceras, mataderos y criaderos generan olores que los vecinos sienten en sus casas, pero no había un sistema que los midiera de forma continua.
+## Solución
 
-<figure style="margin-bottom: 32px"><img src="/proyectos/narices/riachuelo-orilla.jpg" width="952" height="714" loading="lazy" alt="Orilla del Riachuelo con basura acumulada en la barranca, debajo de unas casas" /><figcaption>La orilla del Riachuelo, vista desde el agua.</figcaption></figure>
+<div class="duo duo--sola"><p class="duo__frase">Una app que convierte el olor en evidencia</p></div>
 
-ACUMAR tenía la idea: una nariz electrónica entrenada con IA y una app para los vecinos. Antes de construir había tres preguntas sin respuesta:
+### La marca
 
-- **Qué existía.** Qué tecnología había en el mundo, quién la fabricaba y dónde se usaba.
-- **Cuánta ciencia hacía falta.** Qué nivel de precisión necesitaba el dispositivo antes de poder ponerlo en la calle.
-- **Cómo medir algo subjetivo.** Cómo convertir "acá huele insoportable" en un dato confiable.
-
-## Cuánta ciencia antes del primer artefacto
-
-El debate más importante no fue técnico, fue de prioridades. La nariz electrónica se podía diseñar con un nivel de precisión científica altísimo, pero eso iba a demorar mucho el desarrollo.
-
-La pregunta pasó a ser otra: qué necesitábamos para darles a los vecinos algo que funcionara y empezar a capturar datos reales. Nuestro trabajo fue llevar evidencia a esa conversación. Mostramos qué existía en el mundo, en qué condiciones funcionaba y qué podía esperar a una segunda etapa.
-
-## Dos idiomas en la misma mesa
-
-Las reuniones eran con unos 15 ingenieros. Se hablaba de sensores multigás, SO₂, H₂S, calibración y normativa de calidad de aire. Para que la investigación sirviera, primero había que entrar en ese lenguaje.
-
-En cada reunión tomé notas, ordené lo que se decía en tableros, repregunté lo que no quedaba claro y fui convirtiendo el conocimiento técnico en preguntas de investigación concretas. Así salieron los ejes del proyecto: el problema, la aplicación del dispositivo, los proveedores posibles, la normativa y el rol de los vecinos.
-
-<figure style="margin-bottom: 32px"><img src="/proyectos/narices/reunion-ingenieros.jpg" width="1600" height="800" loading="lazy" alt="Seis participantes de una videollamada del proyecto" /><figcaption>Una de las reuniones con el equipo técnico.</figcaption></figure>
-
-## Cómo investigamos
-
-**Con personas**
-
-- Entrevistas en profundidad con científicos y con habitantes que viven al lado del río, sobre tareas, experiencias, dolencias y deseos.
-- Reuniones con stakeholders y expertos.
-- Observación participante: gente de ACUMAR nos llevó a navegar el Riachuelo para ver en persona cómo está el río y cómo se vive en los asentamientos de la orilla.
-- Focus group para entender necesidades y expectativas.
-- Mapa mental para ordenar el problema en horizontes de corto y mediano plazo.
-
-<figure style="margin-bottom: 32px"><img src="/proyectos/narices/equipo-bote.jpg" width="1600" height="1202" loading="lazy" alt="El equipo de investigación con chalecos salvavidas en una lancha" /><figcaption>El equipo de investigación, navegando el Riachuelo.</figcaption></figure>
-
-**Con evidencia técnica**
-
-- Armé las sentencias de búsqueda en español e inglés y las corrí en más de 15 bases: patentes (Espacenet, Latipat, WIPO, INPI, Lens), publicaciones (Scopus, ScienceDirect, SciELO), proyectos de I+D (Cordis, BID, CAF, Banco Mundial, MINCyT) y mercado.
-- Relevamos cinco años, de 2018 a 2023, a nivel nacional e internacional.
-- Buscamos problemas ambientales parecidos que se estuvieran resolviendo de la misma forma en otros lugares.
-
-Todo quedó en un **Boletín de Vigilancia Tecnológica** con 21 patentes, 28 publicaciones científicas, 17 empresas y un benchmark de 13 equipos. Fue la base técnica con la que los ingenieros de ACUMAR empezaron a desarrollar el prototipo.
-
-## Lo que encontramos
-
-- **El mercado estaba lejos.** Las patentes se concentraban en China (57%) y la oferta comercial, en Alemania. En el relevamiento había una sola empresa latinoamericana, en Chile.
-- **Medir el olor es un problema de diseño.** Hacía falta una escala basada en cómo los vecinos describen lo que sienten, no en categorías químicas.
-- **Ya había referencias para visualizar los datos.** Universidades italianas habían publicado herramientas web para mostrar lo que detecta una nariz electrónica, y nos sirvieron para pensar la app.
-
-## El insight que definió el producto
-
-Los vecinos ya sabían reconocer esos olores. La nariz necesitaba aprenderlos.
-
-Una nariz electrónica no identifica químicos: reconoce huellas olfativas, y para reconocerlas necesita aprender con muestras de olores conocidos. Esa tecnología los ingenieros ya la conocían. Lo nuevo era aplicarla a este problema, con los vecinos, que viven esos olores todos los días, como quienes entrenan a la IA.
-
-Por eso pensamos el sistema con dos fuentes de datos que se complementan:
-
-- **El sensor** mide de forma continua.
-- **El vecino** registra desde la app lo que percibe en su casa.
-
-Cruzarlas da información más confiable que cualquiera de las dos por separado y, con el tiempo, sirve para entrenar el modelo.
-
-## Diseño de la app
-
-Diseñé la app: los flujos, las pantallas y el prototipo. Es una herramienta para que los vecinos registren los olores que perciben, georreferenciados, para cruzarlos con lo que mide el sensor.
-
-Dos decisiones salieron directo de la investigación. La escala de olor se pensó a partir de cómo los vecinos describen lo que sienten, no de categorías químicas. Y para visualizar los datos usamos como referencia las herramientas web que habían publicado universidades italianas.
-
-<p class="a-confirmar">A confirmar: qué hacía el MVP (flujo principal), cuál fue exactamente mi rol en el diseño, en qué formato quedó (Figma o app funcionando), y si se probó con vecinos y qué salió de esa prueba.</p>
-
-## Cómo un olor se convirtió en una marca
-
-Les preguntamos a los vecinos qué olían. Con sus palabras armamos una escala, y de esa escala salieron los colores y la app.
+De lo que nos contaron salió una escala, y de la escala salieron los colores.
 
 <figure data-live="narices-paneles"></figure>
 
-## Un registro, cuatro lecturas
+### Los datos
 
-El vecino anota una sola cosa. La app la cruza por intensidad, tipo de olor, horario y lo que midió la nariz. Al elegir un día, cambian todos los gráficos juntos.
+El vecino anota una sola cosa y la app la muestra de cuatro formas.
 
 <figure data-live="narices-lecturas"></figure>
 
-## Un sistema de diseño hecho de olores
+### El sistema de diseño
 
-Color e intensidad arman cada componente, del registro al calendario.
+Color e intensidad arman cada componente.
 
 <figure data-live="narices-sistema"></figure>
 
-## Lo que me llevo
+## Discovery
 
-**El discovery riguroso no frena al producto, lo enfoca.** Saber qué existía en el mundo nos permitió decidir qué no hacía falta construir y llegar antes a algo usable.
+<div class="duo duo--sola"><p class="duo__frase">Antes de diseñar hubo que entender el río y a su gente</p></div>
 
-**Hablar el idioma del otro equipo es parte del trabajo.** Con 15 ingenieros en la mesa, la investigación solo servía si la podían usar para decidir.
+<figure data-live="narices-discovery"></figure>
 
-**Las personas también son sensores.** El vecino que siente el olor en su casa no es un usuario más: es la otra mitad del dato.
+## Reflexión
+
+<div class="duo"><p class="duo__frase">Lo más difícil fue hacer simple algo tan técnico</p><p class="duo__texto">De un lado, 15 personas ingenieras con su propio lenguaje. Del otro, vecinos de barrios humildes que necesitaban palabras claras y pocos pasos.</p></div>

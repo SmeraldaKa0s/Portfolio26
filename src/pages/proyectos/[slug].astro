@@ -6,6 +6,7 @@ import CaseIndex from "../../components/CaseIndex.astro";
 import CTA from "../../components/CTA.astro";
 import Media from "../../components/Media.astro";
 import CuadraSistema from "../../components/shots/CuadraSistema.astro";
+import NaricesDiscovery from "../../components/shots/NaricesDiscovery.astro";
 import NaricesLecturas from "../../components/shots/NaricesLecturas.astro";
 import NaricesPaneles from "../../components/shots/NaricesPaneles.astro";
 import NaricesSistema from "../../components/shots/NaricesSistema.astro";
@@ -26,7 +27,7 @@ const indice = project.data.layout === "indice";
 // notes this case study links to with [words](#nota-<id>): each opens in the side drawer
 const linked = new Set([...(project.body ?? "").matchAll(/\(#nota-([\w-]+)\)/g)].map((m) => m[1]));
 // live figures: an empty <figure data-live="<id>"></figure> in the Markdown is filled with the component of that id
-const liveFigures = { "cuadra-sistema": CuadraSistema, "narices-lecturas": NaricesLecturas, "narices-paneles": NaricesPaneles, "narices-sistema": NaricesSistema };
+const liveFigures = { "cuadra-sistema": CuadraSistema, "narices-discovery": NaricesDiscovery, "narices-lecturas": NaricesLecturas, "narices-paneles": NaricesPaneles, "narices-sistema": NaricesSistema };
 const lives = Object.entries(liveFigures).filter(([id]) => (project.body ?? "").includes(`data-live="${id}"`));
 
 const notes = await Promise.all(
