@@ -4,7 +4,7 @@ category: "Hardware con IA · Medio ambiente"
 layout: indice
 heroLayout: video-first
 fullCase: locked
-excerpt: "En la cuenca más contaminada de la Argentina, los vecinos sienten los olores, pero nadie los medía de forma continua. Investigué con unos 15 ingenieros qué existía en el mundo y qué hacía falta construir. De ahí salieron dos productos: una nariz electrónica y una app donde los vecinos registran lo que huelen para entrenarla."
+excerpt: "En la cuenca más contaminada de la Argentina, los vecinos sienten los olores, pero nadie los medía de forma continua. Ayudé a un equipo de unos 15 ingenieros a entender qué existía en el mundo y qué hacía falta construir. De ahí salieron dos productos: una nariz electrónica y una app donde los vecinos registran lo que huelen para entrenarla."
 order: 4
 stats:
   - value: "2"
