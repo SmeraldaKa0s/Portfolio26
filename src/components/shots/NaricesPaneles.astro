@@ -1,0 +1,313 @@
+---
+// Narices: from people's words to the app in four panels. One is open and the others wait beside it as strips of
+// grain; they take turns on their own and open when touched. On phones they stack from top to bottom.
+---
+
+<div class="narices-paneles">
+<div class="lam api" data-narices-paneles role="group" aria-label="De la palabra a la app">
+<div class="pz ab">
+<div class="fo"><canvas data-g="verdura" data-n="2" data-vivo></canvas></div>
+<button type="button" class="bz" aria-expanded="true" aria-controls="pz0"><span>Palabra</span><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+<div class="in" id="pz0" ><p>Nadie sabe qué componente químico está respirando.</p><h3>Preguntar con las palabras de la gente</h3>
+<div class="vi" aria-hidden="true">
+<div class="lst">
+<div class="fq"><b>H<sub>2</sub>S</b><i></i><span><span class="sw"><canvas data-g="huevo" data-n="2" ></canvas></span>Huevo podrido</span></div>
+<div class="fq"><b>NH<sub>3</sub></b><i></i><span><span class="sw"><canvas data-g="amoniaco" data-n="2" ></canvas></span>Pis</span></div>
+<div class="fq"><b>COV</b><i></i><span><span class="sw"><canvas data-g="nafta" data-n="2" ></canvas></span>Nafta</span></div>
+<div class="fq"><b>SO<sub>2</sub></b><i></i><span><span class="sw"><canvas data-g="fosforo" data-n="2" ></canvas></span>Fósforo prendido</span></div>
+<div class="fq"><b>CO</b><i></i><span><span class="sw"><canvas data-g="humo" data-n="2" ></canvas></span>Humo</span></div></div><div data-p class="tel"   style="--w:350">
+<div class="pan"><canvas data-g="verdura" data-n="1" data-vivo></canvas><div class="top"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg><i class="on"></i><i></i></div><h4>¿A qué huele?</h4><p>Lo que te parezca está bien.</p>
+<div class="fam"><b class="on">A podrido</b><b>A químico</b><b>A quemado</b></div>
+<div class="mos"><div><span class="sw"><canvas data-g="huevo" data-n="2" ></canvas></span><span>Huevo</span></div><div><span class="sw"><canvas data-g="cloaca" data-n="2" ></canvas></span><span>Cloaca</span></div><div><span class="sw"><canvas data-g="carne" data-n="2" ></canvas></span><span>Carne</span></div><div><span class="sw"><canvas data-g="grasa" data-n="2" ></canvas></span><span>Grasa</span></div><div class="on"><span class="sw"><canvas data-g="verdura" data-n="2" ></canvas></span><span>Verdura</span></div><div><span class="sw"><canvas data-g="cuero" data-n="2" ></canvas></span><span>Cuero</span></div></div><div class="nose"><span class="sw"><canvas data-g="nose" data-n="2" ></canvas></span>No sé qué es</div><div class="btn">Seguir</div></div></div></div></div></div>
+<div class="pz">
+<div class="fo"><canvas data-g="carne" data-n="2" data-vivo></canvas></div>
+<button type="button" class="bz" aria-expanded="false" aria-controls="pz1"><span>Escala</span><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+<div class="in" id="pz1" inert><p>“Fuerte” no quiere decir lo mismo para todos.</p><h3>Cuatro niveles, cada uno con su frase</h3>
+<div class="vi" aria-hidden="true">
+<div class="lst">
+<div class="fq nv"><em><i class="v"></i></em><b>Sin olor</b><span>No siento nada raro</span></div>
+<div class="fq nv"><em><i></i></em><b>Tenue</b><span>Se siente si presto atención</span></div>
+<div class="fq nv"><em><i></i><i></i></em><b>Fuerte</b><span>Se siente enseguida</span></div>
+<div class="fq nv"><em><i></i><i></i><i></i></em><b>Muy fuerte</b><span>No se aguanta</span></div></div><div data-p class="tel"   style="--w:350">
+<div class="pan"><canvas data-g="carne" data-n="2" data-sube></canvas><div class="top"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg><i></i><i class="on"></i></div><h4>¿Cuánto olor sentís?</h4><p>Ahora, 19:20 <u>Cambiar</u></p><strong>Fuerte</strong><em>Se siente enseguida</em><div class="guia"><span>Menos</span><i></i><i></i><i class="on"></i><i></i><span>Más</span></div><div class="btn">Guardar</div></div></div></div></div></div>
+<div class="pz">
+<div class="fo"><canvas data-g="huevo" data-n="2" data-vivo></canvas></div>
+<button type="button" class="bz" aria-expanded="false" aria-controls="pz2"><span>Color</span><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+<div class="in" id="pz2" inert><p>Se tiene que entender de un vistazo, sin leer.</p><h3>Un color por olor, que sube con la intensidad</h3>
+<div class="vi" aria-hidden="true">
+<div class="paleta">
+<div class="pc"><div data-p class="gru"   style="flex:6 1 calc(80*100cqw/1600)"><small>A podrido</small>
+<div class="bs">
+<div class="ban"><div><canvas data-g="huevo" data-n="2" data-vivo></canvas></div><span>Huevo</span></div>
+<div class="ban"><div><canvas data-g="cloaca" data-n="2" data-vivo></canvas></div><span>Cloaca</span></div>
+<div class="ban"><div><canvas data-g="carne" data-n="2" data-vivo></canvas></div><span>Carne</span></div>
+<div class="ban"><div><canvas data-g="grasa" data-n="2" data-vivo></canvas></div><span>Grasa</span></div>
+<div class="ban"><div><canvas data-g="verdura" data-n="2" data-vivo></canvas></div><span>Verdura</span></div>
+<div class="ban"><div><canvas data-g="cuero" data-n="2" data-vivo></canvas></div><span>Cuero</span></div></div></div><div data-p class="gru"   style="flex:3 1 calc(32*100cqw/1600)"><small>A químico</small>
+<div class="bs">
+<div class="ban"><div><canvas data-g="amoniaco" data-n="2" data-vivo></canvas></div><span>Amoníaco</span></div>
+<div class="ban"><div><canvas data-g="nafta" data-n="2" data-vivo></canvas></div><span>Nafta</span></div>
+<div class="ban"><div><canvas data-g="remedio" data-n="2" data-vivo></canvas></div><span>Remedio</span></div></div></div><div data-p class="gru"   style="flex:2 1 calc(16*100cqw/1600)"><small>A quemado</small>
+<div class="bs">
+<div class="ban"><div><canvas data-g="fosforo" data-n="2" data-vivo></canvas></div><span>Fósforo</span></div>
+<div class="ban"><div><canvas data-g="humo" data-n="2" data-vivo></canvas></div><span>Humo</span></div></div></div></div>
+<div class="pn"><div><span class="sw"><canvas data-g="huevo" data-n="0" ></canvas></span>Sin olor</div><div><span class="sw"><canvas data-g="huevo" data-n="1" ></canvas></span>Tenue</div><div><span class="sw"><canvas data-g="huevo" data-n="2" ></canvas></span>Fuerte</div><div><span class="sw"><canvas data-g="huevo" data-n="3" ></canvas></span>Muy fuerte</div></div></div></div></div></div>
+<div class="pz">
+<div class="fo"><canvas data-g="remedio" data-n="2" data-vivo></canvas></div>
+<button type="button" class="bz" aria-expanded="false" aria-controls="pz3"><span>Lectura</span><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+<div class="in" id="pz3" inert><p>Un registro suelto dice poco.</p><h3>El mismo dato, leído de varias formas</h3>
+<div class="vi" aria-hidden="true">
+<div class="lee"><div data-p class="nc"  >
+<div class="nch"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg><span>Noviembre</span><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></div>
+<div class="ncw"><span>lu</span><span>ma</span><span>mi</span><span>ju</span><span>vi</span><span>sá</span><span>do</span></div>
+<div class="ncd"><div class="lit"><canvas data-g="amoniaco" data-n="2" ></canvas><span>1</span><em><i></i><i></i></em></div><div class="lit"><canvas data-g="carne" data-n="2" ></canvas><span>2</span><em><i></i><i></i></em></div><div class="lit os"><canvas data-g="nafta" data-n="3" ></canvas><span>3</span><em><i></i><i></i><i></i></em></div><div class="lit"><canvas data-g="cuero" data-n="1" ></canvas><span>4</span><em><i></i></em></div><div class="lit"><canvas data-g="huevo" data-n="1" ></canvas><span>5</span><em><i></i></em></div><div class="lit os"><canvas data-g="verdura" data-n="3" ></canvas><span>6</span><em><i></i><i></i><i></i></em></div><div class="lit"><canvas data-g="remedio" data-n="2" ></canvas><span>7</span><em><i></i><i></i></em></div><div class="lit"><canvas data-g="fosforo" data-n="2" ></canvas><span>8</span><em><i></i><i></i></em></div><div class="lit"><canvas data-g="amoniaco" data-n="2" ></canvas><span>9</span><em><i></i><i></i></em></div><div class="lit"><canvas data-g="cuero" data-n="2" ></canvas><span>10</span><em><i></i><i></i></em></div><div class="lit os"><canvas data-g="cuero" data-n="3" ></canvas><span>11</span><em><i></i><i></i><i></i></em></div><div class="lit"><canvas data-g="remedio" data-n="2" ></canvas><span>12</span><em><i></i><i></i></em></div><div class="lit os"><canvas data-g="carne" data-n="3" ></canvas><span>13</span><em><i></i><i></i><i></i></em></div><div class="lit"><canvas data-g="verdura" data-n="2" ></canvas><span>14</span><em><i></i><i></i></em></div><div class="lit"><canvas data-g="humo" data-n="1" ></canvas><span>15</span><em><i></i></em></div><div class="lit"><canvas data-g="remedio" data-n="2" ></canvas><span>16</span><em><i></i><i></i></em></div><div class="lit"><canvas data-g="cuero" data-n="2" ></canvas><span>17</span><em><i></i><i></i></em></div><div class="lit"><canvas data-g="grasa" data-n="2" ></canvas><span>18</span><em><i></i><i></i></em></div><div class="lit os"><canvas data-g="cloaca" data-n="3" ></canvas><span>19</span><em><i></i><i></i><i></i></em></div><div class="lit"><canvas data-g="humo" data-n="2" ></canvas><span>20</span><em><i></i><i></i></em></div><div class="lit os"><canvas data-g="remedio" data-n="3" ></canvas><span>21</span><em><i></i><i></i><i></i></em></div><div><span>22</span></div><div class="lit os"><canvas data-g="huevo" data-n="3" ></canvas><span>23</span><em><i></i><i></i><i></i></em></div><div><span>24</span></div><div><span>25</span></div><div class="lit"><canvas data-g="verdura" data-n="1" ></canvas><span>26</span><em><i></i></em></div><div class="lit os"><canvas data-g="cuero" data-n="3" ></canvas><span>27</span><em><i></i><i></i><i></i></em></div><div><span>28</span></div><div class="lit os"><canvas data-g="carne" data-n="3" ></canvas><span>29</span><em><i></i><i></i><i></i></em></div><div class="lit"><canvas data-g="cloaca" data-n="2" ></canvas><span>30</span><em><i></i><i></i></em></div></div></div><div><div data-p class="reg bl unr"  ><div class="th"><canvas data-g="carne" data-n="2" ></canvas></div><div><b>Fuerte</b><span>Carne podrida</span><small>Hoy, 19:20</small></div></div><div data-p class="comp bl" style="--gap:16;--pad:32;"><b class="ct">Vos y la nariz</b>
+<div class="cb"><small>Vos</small><div class="a"><div style="height:36%"><canvas data-g="huevo" data-n="1" ></canvas></div></div><div class="a"><div style="height:64%"><canvas data-g="cuero" data-n="2" ></canvas></div></div><div class="a"><div style="height:64%"><canvas data-g="cloaca" data-n="2" ></canvas></div></div><div class="a"><div style="height:96%"><canvas data-g="carne" data-n="3" ></canvas></div></div><div class="a"><div style="height:64%"><canvas data-g="verdura" data-n="2" ></canvas></div></div><div class="a"><div style="height:96%"><canvas data-g="remedio" data-n="3" ></canvas></div></div><div class="a"><div style="height:36%"><canvas data-g="grasa" data-n="1" ></canvas></div></div><small>Nariz</small><div class="b"><div style="height:36%"></div></div><div class="b"><div style="height:64%"></div></div><div class="b"><div style="height:36%"></div></div><div class="b"><div style="height:96%"></div></div><div class="b"><div style="height:64%"></div></div><div class="b"><div style="height:36%"></div></div><div class="b"><div style="height:36%"></div></div></div></div></div></div></div></div></div></div>
+</div>
+
+<script>
+	import { smellPieces } from "../../scripts/smellPieces";
+
+	const HOLD = 6; // seconds on each panel
+	const OPENING = 1100; // ms, same as the transition
+
+	document.querySelectorAll<HTMLElement>("[data-narices-paneles]").forEach((root) => {
+		const { rest } = smellPieces(root);
+		const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const panels = [...root.querySelectorAll<HTMLElement>(".pz")];
+		let current = 0;
+		let waited = 0;
+		let last = 0;
+
+		const open = (index: number) => {
+			current = index % panels.length;
+			waited = 0;
+			rest(OPENING);
+			panels.forEach((panel, i) => {
+				panel.classList.toggle("ab", i === current);
+				panel.querySelector(".bz")!.setAttribute("aria-expanded", String(i === current));
+				panel.querySelector<HTMLElement>(".in")!.inert = i !== current;
+			});
+		};
+		panels.forEach((panel, i) => panel.querySelector(".bz")!.addEventListener("click", () => i !== current && open(i)));
+
+		if (calm) return;
+		setInterval(() => {
+			const now = performance.now();
+			const dt = Math.min(0.5, (now - last) / 1000);
+			last = now;
+			const { top, bottom } = root.getBoundingClientRect();
+			// it waits while off screen or while someone moves through it with the keyboard
+			if (document.hidden || bottom < 120 || top > innerHeight - 120 || root.querySelector(":focus-visible")) return;
+			waited += dt;
+			if (waited >= HOLD) open(current + 1);
+		}, 200);
+	});
+</script>
+
+<style is:global>
+	@font-face {
+		font-family: "Onest Narices";
+		src: url("/proyectos/narices/onest-latin.woff2") format("woff2");
+		font-weight: 100 900;
+		font-display: swap;
+	}
+
+	/* sizes are in units of a 1600 board (--u), so everything scales with its box */
+	.narices-paneles .lam{margin-top:30px}
+	.narices-paneles .lam{position:relative;width:100%;container-type:inline-size;border-radius:10px;overflow:hidden;color:#15181a;font-family:"Onest Narices",sans-serif;font-weight:500;line-height:1.2}
+	.narices-paneles .lam [data-p]{--u:calc(100cqw/1600*var(--s,1));}
+	.narices-paneles .lam canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+	.narices-paneles .lam svg{width:calc(26*var(--u));height:calc(26*var(--u));flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+	.narices-paneles .lam h4,.narices-paneles .lam h5,.narices-paneles .lam p{margin:0;max-width:none;color:inherit}
+	.narices-paneles .lam b,.narices-paneles .lam strong,.narices-paneles .lam h4,.narices-paneles .lam h5{font-weight:600}
+	.narices-paneles .lam em{font-style:normal}
+	.narices-paneles .os{color:#fff}
+	.narices-paneles .sw{position:relative;display:block;flex:none;width:calc(44*var(--u));height:calc(44*var(--u));border-radius:50%;overflow:hidden}
+	.narices-paneles .tel{--q:calc(var(--u)*var(--w)/390);flex:none;width:calc(424*var(--q));height:calc(878*var(--q));padding:calc(17*var(--q));border-radius:calc(66*var(--q));background:#15181a}
+	.narices-paneles .pan{position:relative;width:calc(390*var(--q));height:calc(844*var(--q));border-radius:calc(50*var(--q));overflow:hidden;background:#eef1f0;font-size:calc(16*var(--q))}
+	.narices-paneles .pan>*:not(canvas):not(.glo){position:absolute;left:calc(24*var(--q));right:calc(24*var(--q))}
+	.narices-paneles .pan svg{width:calc(26*var(--q));height:calc(26*var(--q))}
+	.narices-paneles .pan .sw{width:calc(46*var(--q));height:calc(46*var(--q))}
+	.narices-paneles .top{top:calc(32*var(--q));display:flex;justify-content:center;align-items:center;gap:calc(10*var(--q));height:calc(28*var(--q))}
+	.narices-paneles .top svg{position:absolute;left:0}
+	.narices-paneles .top i{width:calc(28*var(--q));height:calc(4*var(--q));border-radius:calc(2*var(--q));background:currentColor;opacity:.3}
+	.narices-paneles .top .on{opacity:1}
+	.narices-paneles .pan h4{top:calc(88*var(--q));font-size:calc(28*var(--q));letter-spacing:-.015em}
+	.narices-paneles .pan h4+p{top:calc(128*var(--q));font-size:calc(16*var(--q));font-weight:400}
+	.narices-paneles .btn{bottom:calc(32*var(--q));height:calc(56*var(--q));border-radius:calc(28*var(--q));display:grid;place-items:center;background:#15181a;color:#fff;font-size:calc(18*var(--q));font-weight:600}
+	.narices-paneles .pan strong{top:calc(584*var(--q));font-size:calc(58*var(--q));line-height:1;letter-spacing:-.035em}
+	.narices-paneles .pan>em{top:calc(656*var(--q))}
+	.narices-paneles .pan .guia{top:calc(708*var(--q))}
+	.narices-paneles .guia{display:flex;justify-content:space-between;align-items:center}
+	.narices-paneles .guia i{width:calc(34*var(--q));height:calc(5*var(--q));border-radius:calc(3*var(--q));background:currentColor;opacity:.28}
+	.narices-paneles .guia .on{opacity:1}
+	.narices-paneles .fam{top:calc(176*var(--q));display:grid;grid-template-columns:repeat(3,1fr);gap:calc(4*var(--q));padding:calc(4*var(--q));border-radius:calc(24*var(--q));background:rgb(255 255 255/.5)}
+	.narices-paneles .fam b{height:calc(40*var(--q));display:grid;place-items:center;border-radius:calc(20*var(--q));font-size:calc(15*var(--q));font-weight:500}
+	.narices-paneles .fam .on{background:#fff}
+	.narices-paneles .mos{top:calc(248*var(--q));display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:calc(112*var(--q));gap:calc(12*var(--q))}
+	.narices-paneles .mos div,.narices-paneles .nose{border-radius:calc(24*var(--q));background:rgb(255 255 255/.55);transition:background-color .25s,box-shadow .25s}
+	.narices-paneles .mos div{display:grid;justify-items:center;align-content:center;gap:calc(12*var(--q));text-align:center;font-size:calc(15*var(--q));line-height:1.2}
+	.narices-paneles .mos div:hover,.narices-paneles .nose:hover{background:rgb(255 255 255/.8)}
+	.narices-paneles .mos .on,.narices-paneles .mos .on:hover{background:#fff;box-shadow:0 0 0 calc(1.5*var(--q)) rgb(185 74 85/.38),0 calc(8*var(--q)) calc(20*var(--q)) rgb(185 74 85/.12)}
+	.narices-paneles .nose{top:calc(496*var(--q));display:flex;align-items:center;gap:calc(16*var(--q));height:calc(64*var(--q));padding:0 calc(16*var(--q))}
+	.narices-paneles .pan .nose .sw{width:calc(32*var(--q));height:calc(32*var(--q))}
+	.narices-paneles .gru{height:100%;display:flex;flex-direction:column;gap:calc(24*var(--u));min-width:0}
+	.narices-paneles .gru small{font-size:calc(26*var(--u));font-weight:600}
+	.narices-paneles .bs{flex:1;display:flex;gap:calc(16*var(--u))}
+	.narices-paneles .ban{flex:1;display:flex;flex-direction:column;gap:calc(16*var(--u));min-width:0}
+	.narices-paneles .ban>div{position:relative;flex:1;border-radius:calc(52*var(--u));overflow:hidden}
+	.narices-paneles .ban>span{height:calc(28*var(--u));font-size:calc(22*var(--u));line-height:1.25;text-align:center}
+	.narices-paneles .bl{background:#fff}
+	.narices-paneles .reg{display:flex;align-items:center;gap:calc(24*var(--u));padding:calc(24*var(--u));border-radius:calc(32*var(--u))}
+	.narices-paneles .th{position:relative;width:calc(118*var(--u));height:calc(136*var(--u));border-radius:calc(24*var(--u));overflow:hidden;flex:none}
+	.narices-paneles .reg b{display:block;font-size:calc(36*var(--u));letter-spacing:-.02em}
+	.narices-paneles .reg span{font-size:calc(25*var(--u));display:block;margin-top:calc(4*var(--u))}
+	.narices-paneles .reg small{display:block;font-size:calc(21*var(--u));color:#6a716e;margin-top:calc(12*var(--u))}
+	.narices-paneles .comp{border-radius:calc(32*var(--u));padding:calc(var(--pad)*var(--u))}
+	.narices-paneles .ct{display:block;font-size:calc(29*var(--u));margin-bottom:calc(24*var(--u));letter-spacing:-.01em}
+	.narices-paneles .cb{display:grid;grid-template-columns:calc(58*var(--u)) repeat(7,1fr);grid-template-rows:calc(170*var(--u)) calc(170*var(--u));column-gap:calc(var(--gap)*var(--u));row-gap:calc(8*var(--u))}
+	.narices-paneles .cb small{font-size:calc(20*var(--u));color:#5d6462;align-self:center}
+	.narices-paneles .a{display:flex;align-items:flex-end}
+	.narices-paneles .a div{position:relative;width:100%;border-radius:calc(14*var(--u)) calc(14*var(--u)) calc(4*var(--u)) calc(4*var(--u));overflow:hidden}
+	.narices-paneles .b div{background:#15181a;border-radius:calc(4*var(--u)) calc(4*var(--u)) calc(14*var(--u)) calc(14*var(--u))}
+	.narices-paneles .lam h4,.narices-paneles .lam h5,.narices-paneles .lam b,.narices-paneles .lam strong,.narices-paneles .lam span,.narices-paneles .lam p{text-wrap:balance}
+	.narices-paneles .lam sub{font-size:.5em;line-height:0;vertical-align:-.12em}
+	.narices-paneles .unr{width:calc(440*var(--u));flex:none}
+	.narices-paneles .unr{width:calc(420*var(--u))}
+	.narices-paneles .lam.api{aspect-ratio:1600/1140;border-radius:0;overflow:visible;display:flex}
+	.narices-paneles .api>*{--u:calc(100cqw/1600)}
+	.narices-paneles .api .pz{position:relative;flex:none;width:calc(132*var(--u));margin-right:calc(16*var(--u));height:100%;border-radius:10px;overflow:hidden;background:#eef1f0;transition:width .7s cubic-bezier(.65,0,.2,1)}
+	.narices-paneles .api .pz:nth-child(4){margin-right:0}
+	.narices-paneles .api .pz.ab{flex:1 1 0;width:auto}
+	.narices-paneles .fo{position:absolute;inset:0 auto 0 0;width:calc(1156*var(--u))}
+	.narices-paneles .pz:not(.ab) .fo{width:calc(360*var(--u))}
+	.narices-paneles .in{position:absolute;left:0;top:0;width:calc(1156*var(--u));height:100%;padding:calc(112*var(--u)) calc(48*var(--u)) calc(48*var(--u));display:flex;flex-direction:column;opacity:0;transition:opacity .2s}
+	.narices-paneles .ab .in{opacity:1;transition:opacity .45s .3s}
+	.narices-paneles .lam .in>p{font-size:calc(29*var(--u));line-height:1.35;font-weight:400}
+	.narices-paneles .lam .in>h3{margin-top:calc(8*var(--u));font:600 calc(48*var(--u))/1.12 "Onest Narices";letter-spacing:-.03em;text-wrap:balance}
+	.narices-paneles .vi{flex:1;min-height:0;margin-top:calc(40*var(--u));display:flex;gap:calc(48*var(--u))}
+	.narices-paneles .bz{position:absolute;z-index:3;inset:0;width:100%;padding:0;border:0;background:none;color:#15181a;font:600 calc(28*var(--u))/1 "Onest Narices";cursor:pointer;text-align:center}
+	.narices-paneles .bz span{position:absolute;top:calc(44*var(--u));left:0;right:0}
+	.narices-paneles .bz svg{position:absolute;bottom:calc(40*var(--u));left:50%;translate:-50% 0;transition:translate .3s}
+	.narices-paneles .pz:not(.ab):hover{width:calc(164*var(--u))}
+	.narices-paneles .pz:not(.ab):hover .bz svg{translate:-10% 0}
+	.narices-paneles .ab .bz{inset:0 auto auto 0;width:auto;height:calc(96*var(--u));cursor:default}
+	.narices-paneles .ab .bz span{position:static;display:block;padding:calc(44*var(--u)) calc(48*var(--u)) 0}
+	.narices-paneles .ab .bz svg{display:none}
+	.narices-paneles .bz:focus-visible{outline:3px solid #15181a;outline-offset:-6px;border-radius:10px}
+	.narices-paneles .vi{justify-content:center;align-items:center}
+	.narices-paneles .vi>.lst{display:flex;flex-direction:column;gap:calc(24*var(--u))}
+	.narices-paneles .fq{display:flex;align-items:center;gap:calc(20*var(--u))}
+	.narices-paneles .fq>b{width:calc(84*var(--u));font-size:calc(28*var(--u));letter-spacing:-.01em}
+	.narices-paneles .fq>i{width:calc(80*var(--u));height:calc(6*var(--u));background:radial-gradient(circle,#15181a 30%,transparent 34%) 0 0/calc(16*var(--u)) calc(6*var(--u));opacity:.4}
+	.narices-paneles .fq>span,.narices-paneles .nv,.narices-paneles .pn div{display:flex;align-items:center;gap:calc(12*var(--u));height:calc(56*var(--u));width:fit-content;padding:0 calc(24*var(--u)) 0 calc(12*var(--u));border-radius:calc(28*var(--u));background:rgb(255 255 255/.8);font-size:calc(24*var(--u));font-weight:500;white-space:nowrap}
+	.narices-paneles .fq .sw,.narices-paneles .pn .sw{width:calc(32*var(--u));height:calc(32*var(--u))}
+	.narices-paneles .nv{gap:calc(16*var(--u));padding:0 calc(24*var(--u))}
+	.narices-paneles .nv em{display:flex;gap:calc(5*var(--u));width:calc(40*var(--u));flex:none}
+	.narices-paneles .nv em i{width:calc(9*var(--u));height:calc(9*var(--u));border-radius:50%;background:#15181a}
+	.narices-paneles .nv .v{background:none;box-shadow:inset 0 0 0 calc(1.5*var(--u)) #15181a}
+	.narices-paneles .nv>b{width:auto;font-size:calc(24*var(--u))}
+	.narices-paneles .nv>span{height:auto;padding:0;background:none;font-size:calc(22*var(--u));font-weight:400;color:#4c5351}
+	.narices-paneles .vi .tel{--q:calc(var(--u)*.86);align-self:flex-end}
+	.narices-paneles .vi .mos .on{box-shadow:0 0 0 calc(1.5*var(--q)) rgb(111 143 69/.4),0 calc(8*var(--q)) calc(20*var(--q)) rgb(111 143 69/.14)}
+	.narices-paneles .paleta{flex:1;display:flex;flex-direction:column;gap:calc(32*var(--u))}
+	.narices-paneles .pc{flex:1.5;min-height:0;display:flex;gap:calc(40*var(--u));padding:calc(40*var(--u));border-radius:calc(32*var(--u));background:rgb(255 255 255/.86)}
+	.narices-paneles .pc .bs{gap:calc(12*var(--u))}
+	.narices-paneles .pc .ban>span{font-size:calc(19*var(--u))}
+	.narices-paneles .pc .gru{gap:calc(20*var(--u))}
+	.narices-paneles .pc .gru small{white-space:nowrap}
+	.narices-paneles .pn{display:flex;justify-content:center;gap:calc(12*var(--u))}
+	.narices-paneles .lam .nc[data-p]{--u:calc(100cqw/1600*var(--k,.62)*var(--s,1))}
+	.narices-paneles .nc{flex:none;width:calc(1080*var(--u));height:calc(900*var(--u));padding:calc(34*var(--u)) calc(46*var(--u)) 0;border-radius:calc(56*var(--u));background:#f4f6f5}
+	.narices-paneles .nch{display:flex;align-items:center;justify-content:space-between;padding:0 calc(14*var(--u));font-size:calc(42*var(--u));font-weight:600;letter-spacing:-.02em}
+	.narices-paneles .lam .nch svg{width:calc(34*var(--u));height:calc(34*var(--u));stroke-width:2}
+	.narices-paneles .ncw,.narices-paneles .ncd{display:grid;grid-template-columns:repeat(7,1fr);column-gap:calc(9*var(--u));text-align:center}
+	.narices-paneles .ncw{margin:calc(24*var(--u)) 0 calc(12*var(--u));font-size:calc(20*var(--u))}
+	.narices-paneles .ncd{row-gap:calc(9*var(--u))}
+	.narices-paneles .ncd>div{position:relative;display:grid;place-items:center;align-content:center;gap:calc(8*var(--u));height:calc(104*var(--u));overflow:hidden;border-radius:calc(26*var(--u));font-size:calc(30*var(--u));font-weight:600}
+	.narices-paneles .ncd>div:first-child{grid-column:7}
+	.narices-paneles .ncd span,.narices-paneles .ncd em{position:relative}
+	.narices-paneles .ncd>div:not(.lit) span{top:calc(-8*var(--u))}
+	.narices-paneles .ncd em{display:flex;gap:calc(6*var(--u))}
+	.narices-paneles .ncd em i{width:calc(8*var(--u));height:calc(8*var(--u));border-radius:50%;background:currentColor}
+	.narices-paneles .lee{display:flex;flex-direction:column;align-items:center;gap:calc(20*var(--u))}
+	.narices-paneles .lee>div:last-child{display:flex;gap:calc(20*var(--u));width:calc(670*var(--u))}
+	.narices-paneles .lee .reg,.narices-paneles .lee .comp{flex:1;width:auto;min-width:0;height:calc(168*var(--u));padding:calc(20*var(--u));border-radius:calc(28*var(--u));background:#f4f6f5}
+	.narices-paneles .lee .reg{gap:calc(16*var(--u))}
+	.narices-paneles .lee .th{width:calc(76*var(--u));height:calc(100*var(--u));border-radius:calc(18*var(--u))}
+	.narices-paneles .lee .reg b{font-size:calc(26*var(--u))}
+	.narices-paneles .lee .reg span{font-size:calc(20*var(--u))}
+	.narices-paneles .lee .reg small{font-size:calc(17*var(--u));margin-top:calc(8*var(--u))}
+	.narices-paneles .lee .comp{display:flex;flex-direction:column;gap:calc(8*var(--u))}
+	.narices-paneles .lee .ct{margin:0;font-size:calc(20*var(--u))}
+	.narices-paneles .lee .cb{flex:1;grid-template-columns:calc(44*var(--u)) repeat(7,1fr);grid-template-rows:1fr 1fr;column-gap:calc(8*var(--u));row-gap:calc(3*var(--u))}
+	.narices-paneles .lee .cb small{font-size:calc(16*var(--u))}
+	.narices-paneles .lee .a div{border-radius:calc(6*var(--u)) calc(6*var(--u)) calc(2*var(--u)) calc(2*var(--u))}
+	.narices-paneles .lee .b div{border-radius:calc(2*var(--u)) calc(2*var(--u)) calc(6*var(--u)) calc(6*var(--u))}
+	@media(prefers-reduced-motion:reduce) {
+		.narices-paneles .api *{transition:none!important}
+	}
+	.narices-paneles .pz:not(.ab) .fo{width:calc(1156*var(--u))}
+	.narices-paneles .ab .bz{width:calc(200*var(--u));height:calc(120*var(--u))}
+	.narices-paneles .ab .bz span{left:calc(48*var(--u));right:auto;padding:0;position:absolute}
+	.narices-paneles .pc .bs{gap:calc(16*var(--u))}
+	.narices-paneles .pc .ban>span{font-size:calc(17*var(--u));letter-spacing:-.01em}
+	.narices-paneles .pc .ban>span{margin:0 calc(-8*var(--u))}
+	.narices-paneles .vi>.paleta{align-self:stretch}
+	.narices-paneles .vi{gap:calc(88*var(--u))}
+	.narices-paneles .bz{color:#5d6462;font-weight:400}
+	.narices-paneles .bz svg{opacity:.6}
+	.narices-paneles .lam .in>p{color:#4c5351}
+	.narices-paneles .pc .gru small{color:#6a716e;font-weight:400;font-size:calc(24*var(--u))}
+	.narices-paneles .pc .ban>span{color:#6a716e;font-weight:400}
+	.narices-paneles .lam .fq>b{font-weight:500;color:#3f4644}
+	.narices-paneles .fq>span,.narices-paneles .pn div,.narices-paneles .lam .nv>b{color:#4c5351;font-weight:400}
+	.narices-paneles .lam .nv>b{color:#3f4644;font-weight:500}
+	.narices-paneles .nv em i{background:#5d6462}
+	.narices-paneles .bz svg{color:#15181a;opacity:.6}
+	.narices-paneles .pz:hover .bz svg{opacity:.9}
+	.narices-paneles .api .pz{flex:0 0 calc(132*var(--u));width:auto;transition:flex-grow 1.1s cubic-bezier(.45,.05,.15,1),flex-basis .5s cubic-bezier(.25,.6,.3,1)}
+	.narices-paneles .api .pz.ab{flex:1 0 calc(132*var(--u))}
+	.narices-paneles .api .pz:not(.ab):hover{width:auto;flex-basis:calc(152*var(--u))}
+	.narices-paneles .in{transition:opacity .4s ease-out}
+	.narices-paneles .ab .in{transition:opacity .8s .4s ease-out}
+	.narices-paneles .bz span,.narices-paneles .ab .bz span{left:calc(66*var(--u));right:auto;translate:-50% 0;white-space:nowrap;transition:left 1.1s cubic-bezier(.45,.05,.15,1),translate 1.1s cubic-bezier(.45,.05,.15,1)}
+	.narices-paneles .ab .bz span{left:calc(48*var(--u));translate:0 0}
+	.narices-paneles .bz svg,.narices-paneles .pz:not(.ab):hover .bz svg{left:calc(66*var(--u))}
+	.narices-paneles .lam .lst .fq:not(.nv)>b{color:#15181a;font-weight:600}
+	.narices-paneles .fq>i{opacity:.65}
+	.narices-paneles .lam .in>h3{color:#15181a}
+	.narices-paneles .lam strong,.narices-paneles .lam b{color:inherit}
+	.narices-paneles .nv>b{white-space:nowrap}
+	.narices-paneles .lam .in>p,.narices-paneles .lam .in>h3{padding:0;margin-bottom:0}
+
+	@media (max-width: 767px) {
+		.narices-paneles .lam.api{flex-direction:column;aspect-ratio:720/1690}
+		.narices-paneles .api>*,.narices-paneles .lam.api [data-p]{--u:calc(100cqw/720)}
+		.narices-paneles .api .pz,.narices-paneles .api .pz:not(.ab):hover{flex-basis:calc(104*var(--u));width:100%;height:auto;margin:0 0 calc(12*var(--u))}
+		.narices-paneles .api .pz:nth-child(4){margin:0}
+		.narices-paneles .api .pz .fo,.narices-paneles .api .pz:not(.ab) .fo{width:100%;height:calc(1342*var(--u));inset:0 auto auto 0}
+		.narices-paneles .api .in{width:100%;height:calc(1342*var(--u));padding:calc(100*var(--u)) calc(36*var(--u)) calc(36*var(--u))}
+		.narices-paneles .api .in>h3{font-size:calc(50*var(--u))}
+		.narices-paneles .api .in>p{font-size:calc(32*var(--u))}
+		.narices-paneles .api .bz{font-size:calc(32*var(--u))}
+		.narices-paneles .api .bz span,.narices-paneles .api .ab .bz span{left:calc(36*var(--u));top:calc(36*var(--u));translate:0 0}
+		.narices-paneles .api .bz svg,.narices-paneles .api .pz:not(.ab):hover .bz svg{left:auto;right:calc(36*var(--u));bottom:auto;top:calc(36*var(--u));width:calc(32*var(--u));height:calc(32*var(--u));translate:0 0;rotate:90deg}
+		.narices-paneles .api .ab .bz{width:100%;height:calc(100*var(--u))}
+		.narices-paneles .api .vi{flex-direction:column;gap:calc(36*var(--u));margin-top:calc(28*var(--u))}
+		.narices-paneles .api .vi>.lst{gap:calc(14*var(--u))}
+		.narices-paneles .api .fq>span,.narices-paneles .api .nv,.narices-paneles .api .pn div{font-size:calc(28*var(--u))}
+		.narices-paneles .api .nv>span{font-size:calc(25*var(--u))}
+		.narices-paneles .api .fq>b{font-size:calc(32*var(--u));width:calc(96*var(--u))}
+		.narices-paneles .api .fq.nv>b{width:auto;font-size:calc(28*var(--u))}
+		.narices-paneles .api .vi .tel{--q:calc(var(--u)*.68);align-self:center}
+		.narices-paneles .api .pc{gap:calc(28*var(--u));padding:calc(28*var(--u))}
+		.narices-paneles .api .pc .bs{gap:calc(8*var(--u))}
+		.narices-paneles .api .pc .ban>span{align-self:center;height:calc(130*var(--u));margin:0;font-size:calc(26*var(--u));writing-mode:vertical-rl;text-align:left}
+		.narices-paneles .api .pn{gap:calc(8*var(--u))}
+		.narices-paneles .api .pn div{gap:calc(8*var(--u));padding:0 calc(16*var(--u)) 0 calc(10*var(--u));font-size:calc(25*var(--u))}
+		.narices-paneles .api .pc .gru small{font-size:calc(22*var(--u))}
+		.narices-paneles .lam.api .nc[data-p]{--u:calc(100cqw/720*.6)}
+		.narices-paneles .api .lee>div:last-child{width:calc(648*var(--u))}
+	}
+</style>

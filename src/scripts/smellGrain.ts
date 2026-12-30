@@ -18,7 +18,7 @@ export type Ramp = number[][];
 export const readRamp = (colours: string): Ramp =>
 	colours.split(",").map((hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255));
 
-type Paint = (target: CanvasRenderingContext2D, smell: Ramp, level: number, time: number, seed?: number) => void;
+type Paint = (target: CanvasRenderingContext2D, smell: Ramp, level: number, time: number, seed?: number, grain?: number) => void;
 
 let shared: Paint | null | undefined;
 
@@ -52,7 +52,7 @@ function create(): Paint | null {
 	const at = (name: string) => gl.getUniformLocation(program, name);
 	const uniform = { R: at("R"), T: at("T"), L: at("L"), S: at("S"), K: at("K"), smell: ["A", "B", "C", "D"].map(at) };
 
-	return (target, smell, level, time, seed = 3.7) => {
+	return (target, smell, level, time, seed = 3.7, grain) => {
 		const { width, height } = target.canvas;
 		if (board.width < width) board.width = width;
 		if (board.height < height) board.height = height;
@@ -61,7 +61,7 @@ function create(): Paint | null {
 		gl.uniform1f(uniform.T, time);
 		gl.uniform1f(uniform.L, level);
 		gl.uniform1f(uniform.S, seed);
-		gl.uniform1f(uniform.K, Math.max(1, width / 390));
+		gl.uniform1f(uniform.K, grain ?? Math.max(1, width / 390));
 		smell.forEach((rgb, i) => gl.uniform3fv(uniform.smell[i], rgb));
 		gl.drawArrays(gl.TRIANGLES, 0, 3);
 		target.drawImage(board, 0, board.height - height, width, height, 0, 0, width, height);

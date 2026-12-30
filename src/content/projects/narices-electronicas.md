@@ -42,6 +42,10 @@ index:
     slug: "el-insight-que-definió-el-producto"
   - label: "Diseño de la app"
     slug: "diseño-de-la-app"
+  - label: "Marca"
+    slug: "cómo-un-olor-se-convirtió-en-una-marca"
+  - label: "Sistema de diseño"
+    slug: "un-sistema-de-diseño-hecho-de-olores"
   - label: "Reflexión"
     slug: "lo-que-me-llevo"
 hero:
@@ -147,6 +151,24 @@ Diseñé la app: los flujos, las pantallas y el prototipo. Es una herramienta pa
 Dos decisiones salieron directo de la investigación. La escala de olor se pensó a partir de cómo los vecinos describen lo que sienten, no de categorías químicas. Y para visualizar los datos usamos como referencia las herramientas web que habían publicado universidades italianas.
 
 <p class="a-confirmar">A confirmar: qué hacía el MVP (flujo principal), cuál fue exactamente mi rol en el diseño, en qué formato quedó (Figma o app funcionando), y si se probó con vecinos y qué salió de esa prueba.</p>
+
+## Cómo un olor se convirtió en una marca
+
+Les preguntamos a los vecinos qué olían. Con sus palabras armamos una escala, y de esa escala salieron los colores y la app.
+
+<figure data-live="narices-paneles"></figure>
+
+## Un registro, cuatro lecturas
+
+El vecino anota una sola cosa. La app la cruza por intensidad, tipo de olor, horario y lo que midió la nariz. Al elegir un día, cambian todos los gráficos juntos.
+
+<figure data-live="narices-lecturas"></figure>
+
+## Un sistema de diseño hecho de olores
+
+Color e intensidad arman cada componente, del registro al calendario.
+
+<figure data-live="narices-sistema"></figure>
 
 ## Lo que me llevo
 
