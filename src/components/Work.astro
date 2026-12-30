@@ -6,14 +6,14 @@ import CuadraTienda from "./shots/CuadraTienda.astro";
 import CuadraPortada from "./shots/CuadraPortada.astro";
 import NaricesPortada from "./shots/NaricesPortada.astro";
 import NaricesCalendario from "./shots/NaricesCalendario.astro";
-import NaricesBote from "./shots/NaricesBote.astro";
+import NaricesLecturas from "./shots/NaricesLecturas.astro";
 
 // live components a project can put in a home image slot (content.config.ts: media.component, gallery[].component)
 const shotComponents = {
 	"cuadra-portada": CuadraPortada,
 	"narices-portada": NaricesPortada,
 	"narices-calendario": NaricesCalendario,
-	"narices-bote": NaricesBote,
+	"narices-lecturas": NaricesLecturas,
 	"cuadra-forma-de-pago": CuadraFormaDePago,
 	"cuadra-tienda": CuadraTienda,
 };
@@ -81,7 +81,7 @@ const projects = (await getCollection("projects"))
 							return (
 								<div class:list={["journey__shot", { "journey__shot--full": ratio === "8 / 5" }]} data-journey-shot>
 									{Shot ? (
-										<div class="journey__live" style={`aspect-ratio: ${ratio}`}><Shot /></div>
+										<div class="journey__live" style={`aspect-ratio: ${ratio}`}><Shot home /></div>
 									) : (
 										<Media kind="image" ratio={ratio} src={shot?.src} alt={shot?.alt} />
 									)}

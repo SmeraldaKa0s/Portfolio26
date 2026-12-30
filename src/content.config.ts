@@ -36,7 +36,7 @@ const projects = defineCollection({
 				z.object({
 					src: z.string().optional(),
 					alt: z.string().optional(),
-					component: z.enum(["cuadra-forma-de-pago", "cuadra-tienda", "narices-calendario", "narices-bote"]).optional(),
+					component: z.enum(["cuadra-forma-de-pago", "cuadra-tienda", "narices-calendario", "narices-lecturas"]).optional(),
 				}),
 			)
 			.max(3)

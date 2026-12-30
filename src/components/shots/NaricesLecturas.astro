@@ -1,4 +1,6 @@
 ---
+// home: the 8:5 version for the home gallery, smaller phones and no dragging
+const { home = false } = Astro.props;
 // One smell record read in four ways: a screen that slides on its own and can be dragged (up and down to scroll, sideways to change the day)
 const colours: Record<string, string> = {
 	huevo: "#B9B83A", cloaca: "#7C7A45", carne: "#B94A55", grasa: "#B98A3C", verdura: "#6F8F45",
@@ -58,7 +60,7 @@ const cards = [
 ];
 ---
 
-<div class="lecturas" data-narices-lecturas role="img" aria-label="Un registro de olor y la pantalla de la app que lo muestra en cuatro gráficos: cuánto olor, a qué olió, cuándo se sintió y si coincide con la nariz electrónica.">
+<div class:list={["lecturas", { "en-home": home }]} data-narices-lecturas role="img" aria-label="Un registro de olor y la pantalla de la app que lo muestra en cuatro gráficos: cuánto olor, a qué olió, cuándo se sintió y si coincide con la nariz electrónica.">
 	<div class="plano" aria-hidden="true">
 		<div class="registro">
 			<div class="muestra"><canvas data-ramp="#F5E9E6,#EBA79B,#B94A55,#551B2C"></canvas></div>
@@ -247,6 +249,10 @@ const cards = [
 	.elegido .puntos i{opacity:.28}
 	.elegido .puntos .este{opacity:1;scale:1.35}
 
+	.en-home{aspect-ratio:auto;height:100%}
+	.en-home .plano{--u:calc(100cqw/1600*.9)}
+	.en-home .pan{pointer-events:none}
+
 	/* on phones: only the screen that moves, large enough to read */
 	@media (max-width: 767px) {
 		.lecturas {
@@ -258,6 +264,24 @@ const cards = [
 		}
 		.tel {
 			--q: calc(var(--u) * 2.4);
+		}
+	}
+	@media (max-width: 767px) {
+		/* the home keeps the 8:5 frame: two large phones, cut at the bottom */
+		.en-home {
+			aspect-ratio: auto;
+		}
+		.en-home .plano {
+			--u: calc(100cqw / 1600 * 1.4);
+			align-items: flex-start;
+			gap: calc(48 * var(--u));
+			padding-top: calc(56 * var(--u));
+		}
+		.en-home .tel {
+			--q: calc(var(--u) * 430 / 390);
+		}
+		.en-home .final {
+			display: block;
 		}
 	}
 </style>

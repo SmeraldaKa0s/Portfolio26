@@ -36,7 +36,7 @@ hero:
 homeLayout: wide
 gallery:
   - component: narices-calendario
-  - component: narices-bote
+  - component: narices-lecturas
 media:
   kind: image
   ratio: "8 / 5"
