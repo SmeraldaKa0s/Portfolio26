@@ -1,0 +1,105 @@
+---
+// The boat on the Riachuelo, last image of Narices on the home. The photo stays as it is: a small WebGL shader only
+// ripples the water, with its reflections, and lets the clouds drift. Boat, people and shore never move.
+// Without WebGL or with reduced motion it is just the photo.
+---
+
+<div class="nb" data-narices-bote>
+	<img src="/proyectos/narices/riachuelo-bote.jpg" width="1712" height="1070" alt="Dos personas cruzan el Riachuelo en un bote a remo, frente a las viejas barracas de la orilla" loading="lazy" decoding="async" />
+	<canvas aria-hidden="true"></canvas>
+</div>
+
+<script>
+	import { whileVisible } from "../../scripts/smellGrain";
+
+	// q: position in the photo, in its own pixels from the top. orilla(x): where the water starts (under the hull
+	// around the boat); techo(x): where the roofs start.
+	const FRAGMENT = `precision highp float;uniform vec2 R;uniform float T;uniform sampler2D I;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float orilla(float x){float o=mix(572.,512.,smoothstep(300.,1250.,x));return mix(o,612.,smoothstep(470.,530.,x)*(1.-smoothstep(1050.,1110.,x)));}
+float techo(float x){return mix(215.,335.,smoothstep(480.,720.,x));}
+vec3 foto(vec2 q){return texture2D(I,clamp(q/vec2(1712.,1070.),.001,.999)).rgb;}
+void main(){vec2 u=gl_FragCoord.xy/R;u.y=1.-u.y;vec2 q=u*vec2(1712.,1070.);
+float a=smoothstep(0.,120.,q.y-orilla(q.x));vec3 c;
+if(a>0.){float d=clamp((q.y-490.)/580.,.02,1.);vec2 p=vec2((q.x-856.)/(140.+d*420.),5.*log(d));
+float w1=n(p*vec2(1.6,2.6)+vec2(T*.10,-T*.34))-.5,w2=n(p*vec2(3.7,6.1)+vec2(-T*.16,-T*.5)+9.)-.5,w3=n(p*vec2(2.3,3.1)+vec2(T*.2,T*.12)+31.)-.5;
+c=foto(q+a*vec2((w3+w2*.6)*(10.+34.*d),(w1+w2*.45)*(7.+30.*d)));}
+else{float s=smoothstep(0.,150.,techo(q.x)-q.y);c=foto(q);
+if(s>0.){float f=T*.045,f1=fract(f),f2=fract(f+.5);vec2 v=vec2(-95.,5.)*s;c=mix(foto(q+v*(f1-.5)),foto(q+v*(f2-.5)),abs(f1-.5)*2.);}}
+gl_FragColor=vec4(c,1);}`;
+
+	document.querySelectorAll<HTMLElement>("[data-narices-bote]").forEach((root) => {
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		const photo = root.querySelector("img")!;
+		const canvas = root.querySelector("canvas")!;
+
+		const start = () => {
+			const gl = canvas.getContext("webgl", { antialias: false });
+			if (!gl) return;
+			const program = gl.createProgram()!;
+			const add = (type: number, source: string) => {
+				const shader = gl.createShader(type)!;
+				gl.shaderSource(shader, source);
+				gl.compileShader(shader);
+				gl.attachShader(program, shader);
+			};
+			add(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}");
+			add(gl.FRAGMENT_SHADER, FRAGMENT);
+			gl.bindAttribLocation(program, 0, "a");
+			gl.linkProgram(program);
+			if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+			gl.useProgram(program);
+			gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+			gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+			gl.enableVertexAttribArray(0);
+			gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+			gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+			gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, photo);
+			gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+			gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+			gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+			const size = gl.getUniformLocation(program, "R");
+			const time = gl.getUniformLocation(program, "T");
+
+			whileVisible(root, (t) => {
+				const width = Math.min(1712, Math.round(root.offsetWidth * Math.min(2, window.devicePixelRatio || 1)));
+				if (canvas.width !== width) {
+					canvas.width = width;
+					canvas.height = Math.round(width / 1.6);
+					gl.viewport(0, 0, canvas.width, canvas.height);
+					gl.uniform2f(size, canvas.width, canvas.height);
+				}
+				gl.uniform1f(time, t);
+				gl.drawArrays(gl.TRIANGLES, 0, 3);
+				canvas.style.opacity = "1";
+			});
+		};
+
+		if (photo.complete && photo.naturalWidth) start();
+		else photo.addEventListener("load", start, { once: true });
+	});
+</script>
+
+<style>
+	.nb {
+		position: relative;
+		width: 100%;
+		height: 100%;
+	}
+
+	.nb > * {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 10px; /* as the slot: its own clipping misses the canvas */
+	}
+
+	.nb canvas {
+		opacity: 0;
+		transition: opacity 0.6s;
+	}
+</style>

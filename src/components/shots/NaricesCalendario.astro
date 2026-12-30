@@ -1,0 +1,322 @@
+---
+// Narices' calendar on the home: a month where every day has the colour of its smell and one to three dots for how
+// strong it was. A small filter beside it picks one smell after another and only its days stay lit. Example data.
+// Sizes are in units of a 1600 × 1000 board (--u), so it scales with its box (8:5).
+const smells: Record<string, string[]> = {
+	huevo: ["#F1EFE2", "#E9DE7A", "#B9B83A", "#4C571B"],
+	cloaca: ["#ECEAE1", "#B9B58A", "#7C7A45", "#33321D"],
+	carne: ["#F5E9E6", "#EBA79B", "#B94A55", "#551B2C"],
+	grasa: ["#F3EEE0", "#E8C978", "#B98A3C", "#4A3214"],
+	verdura: ["#EDF1E6", "#B7CF86", "#6F8F45", "#26391D"],
+	cuero: ["#F1EAE3", "#D9B08C", "#9A6440", "#3A2118"],
+	amoniaco: ["#EEF2E6", "#D5E86B", "#7DBD9A", "#174A46"],
+	nafta: ["#E8EEF0", "#7FC4C9", "#E79A5B", "#1F4A5C"],
+	remedio: ["#EEF0F4", "#B9CBE8", "#6F8FC0", "#1D2F52"],
+	fosforo: ["#F3ECE8", "#F0A08A", "#C9503A", "#4A1A16"],
+	humo: ["#F0ECE7", "#E6A878", "#8E807B", "#2F2C30"],
+};
+// day: [smell, how strong]
+const month: Record<number, [string, number]> = {
+	1: ["amoniaco", 2], 2: ["carne", 2], 3: ["nafta", 3], 4: ["cuero", 1], 5: ["huevo", 1], 6: ["verdura", 3], 7: ["remedio", 2],
+	8: ["fosforo", 2], 9: ["amoniaco", 2], 10: ["cuero", 2], 11: ["cuero", 3], 12: ["remedio", 2], 13: ["carne", 3], 14: ["verdura", 2],
+	15: ["humo", 1], 16: ["remedio", 2], 17: ["cuero", 2], 18: ["grasa", 2], 19: ["cloaca", 3], 20: ["humo", 2], 21: ["remedio", 3],
+	23: ["huevo", 3], 26: ["verdura", 1], 27: ["cuero", 3], 29: ["carne", 3], 30: ["cloaca", 2],
+};
+const filters = [
+	{ id: "", name: "Todos" },
+	{ id: "cuero", name: "Cuero" },
+	{ id: "remedio", name: "Remedio" },
+	{ id: "carne", name: "Carne podrida" },
+];
+const plain = (level: number, [a, b, c, d]: string[]) =>
+	[`${a} 45%, ${b} 130%`, `${a}, ${b} 45%, ${c}`, `${c} -60%, ${d} 60%`][level - 1];
+const days = Array.from({ length: 30 }, (_, i) => i + 1);
+---
+
+<div class="nc" role="img" aria-label="Calendario de noviembre en la app de Narices electrónicas: cada día tiene el color del olor que se sintió, y se puede filtrar por tipo de olor" data-narices-calendario>
+	<div class="nc__inner" aria-hidden="true">
+		<div class="nc__filters">
+			{
+				filters.map(({ id, name }, i) => (
+					<span class:list={{ "is-on": i === 0 }} data-filter={id}>
+						<i style={`background:${id ? `linear-gradient(${smells[id][1]}, ${smells[id][2]})` : "conic-gradient(#d5e86b 25%, #eba79b 0 50%, #b9cbe8 0 75%, #e8c978 0)"}`} />
+						{name}
+					</span>
+				))
+			}
+		</div>
+		<div class="nc__sheet">
+			<div class="nc__head">
+				<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+				<span>Noviembre</span>
+				<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+			</div>
+			<div class="nc__week">{["lu", "ma", "mi", "ju", "vi", "sá", "do"].map((day) => <span>{day}</span>)}</div>
+			<div class="nc__days">
+				{
+					days.map((day) => {
+						const [smell, level] = month[day] ?? [];
+						return (
+							<div class:list={["nc__day", { "is-lit": smell, "is-dark": level === 3 }]} data-smell={smell}>
+								{smell && level && (
+									<div class="nc__fill" style={`background:linear-gradient(${plain(level, smells[smell])})`}>
+										<canvas data-level={level} data-ramp={smells[smell].join(",")} />
+									</div>
+								)}
+								<span>{day}</span>
+								{level && <div class="nc__dots">{Array.from({ length: level }, () => <i />)}</div>}
+							</div>
+						);
+					})
+				}
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	import { readRamp, smellGrain, whileVisible } from "../../scripts/smellGrain";
+
+	const FULL = [0, 0.36, 0.68, 0.97];
+	const HOLD = 2.6; // seconds on each filter
+
+	document.querySelectorAll<HTMLElement>("[data-narices-calendario]").forEach((root) => {
+		const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const paint = smellGrain();
+		const filters = [...root.querySelectorAll<HTMLElement>("[data-filter]")];
+		const days = [...root.querySelectorAll<HTMLElement>(".nc__day")];
+		const fills = [...root.querySelectorAll<HTMLCanvasElement>("canvas")].map((canvas, i) => ({
+			canvas,
+			context: canvas.getContext("2d")!,
+			level: FULL[Number(canvas.dataset.level)],
+			ramp: readRamp(canvas.dataset.ramp!),
+			seed: 1 + (i % 11) * 1.7,
+		}));
+
+		let now = 0;
+		let current = 0;
+		const draw = (t: number) => {
+			now = t;
+			const next = Math.floor(t / HOLD) % filters.length;
+			if (next !== current) {
+				current = next;
+				const smell = filters[next].dataset.filter;
+				filters.forEach((filter, i) => filter.classList.toggle("is-on", i === next));
+				days.forEach((day) => day.classList.toggle("is-off", !!smell && day.dataset.smell !== smell));
+			}
+			if (paint) fills.forEach(({ context, level, ramp, seed }) => paint(context, ramp, level, 4 + t * 1.6, seed));
+		};
+
+		new ResizeObserver(() => {
+			const { offsetWidth, offsetHeight } = fills[0].canvas;
+			const scale = Math.min(2, window.devicePixelRatio || 1);
+			fills.forEach(({ canvas }) => {
+				canvas.width = Math.max(24, Math.round(offsetWidth * scale));
+				canvas.height = Math.max(18, Math.round(offsetHeight * scale));
+			});
+			draw(now);
+		}).observe(fills[0].canvas);
+		if (!calm) whileVisible(root, draw);
+	});
+</script>
+
+<style>
+	@font-face {
+		font-family: "Onest Narices";
+		src: url("/proyectos/narices/onest-latin.woff2") format("woff2");
+		font-weight: 100 900;
+		font-display: swap;
+	}
+
+	.nc {
+		width: 100%;
+		height: 100%;
+		container-type: inline-size;
+		overflow: hidden;
+	}
+
+	.nc__inner {
+		--u: calc(100cqw / 1600);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: calc(44 * var(--u));
+		height: 100%;
+		color: #15181a;
+		background: #f8dcd6;
+		font-family: "Onest Narices", sans-serif;
+		line-height: 1.2;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+
+	/* filter and calendar at 78%, so they have air around them */
+	.nc__filters,
+	.nc__sheet {
+		--u: calc(100cqw / 1600 * 0.78);
+	}
+
+	.nc__sheet {
+		width: calc(1080 * var(--u));
+		height: calc(900 * var(--u));
+		padding: calc(34 * var(--u)) calc(46 * var(--u)) 0;
+		border-radius: calc(56 * var(--u));
+		background: #f4f6f5;
+	}
+
+	.nc__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 calc(14 * var(--u));
+		font-size: calc(42 * var(--u));
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+
+	.nc__head svg {
+		width: calc(34 * var(--u));
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.nc__filters {
+		display: grid;
+		gap: calc(12 * var(--u));
+		width: calc(250 * var(--u));
+		font-size: calc(25 * var(--u));
+		font-weight: 500;
+	}
+
+	.nc__filters span {
+		display: flex;
+		align-items: center;
+		gap: calc(14 * var(--u));
+		height: calc(66 * var(--u));
+		padding: 0 calc(22 * var(--u));
+		border-radius: calc(33 * var(--u));
+		background: rgb(255 255 255 / 0.45);
+		white-space: nowrap;
+		transition: background-color 0.35s;
+	}
+
+	.nc__filters span.is-on {
+		background: #f4f6f5;
+	}
+
+	.nc__filters i {
+		width: calc(24 * var(--u));
+		height: calc(24 * var(--u));
+		border-radius: 50%;
+	}
+
+	.nc__week,
+	.nc__days {
+		display: grid;
+		grid-template-columns: repeat(7, 1fr);
+		column-gap: calc(9 * var(--u));
+		text-align: center;
+	}
+
+	.nc__week {
+		margin: calc(24 * var(--u)) 0 calc(12 * var(--u));
+		font-size: calc(20 * var(--u));
+	}
+
+	.nc__days {
+		row-gap: calc(9 * var(--u));
+	}
+
+	.nc__day {
+		position: relative;
+		display: grid;
+		place-items: center;
+		align-content: center;
+		gap: calc(8 * var(--u));
+		height: calc(104 * var(--u));
+		overflow: hidden;
+		border-radius: calc(26 * var(--u));
+		font-size: calc(30 * var(--u));
+		font-weight: 600;
+		transition: color 0.45s;
+	}
+
+	/* November starts on a Sunday */
+	.nc__day:first-child {
+		grid-column: 7;
+	}
+
+	.nc__day.is-dark {
+		color: #fff;
+	}
+
+	.nc__day.is-off {
+		color: #a9aeac;
+	}
+
+	.nc__day > * {
+		position: relative;
+	}
+
+	/* days without dots keep their number in line with the others */
+	.nc__day:not(.is-lit) > span {
+		top: calc(-8 * var(--u));
+	}
+
+	.nc__day > .nc__fill {
+		position: absolute;
+		inset: 0;
+		transition: opacity 0.45s;
+	}
+
+	.nc__fill canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.nc__dots {
+		display: flex;
+		gap: calc(6 * var(--u));
+		transition: opacity 0.45s;
+	}
+
+	.nc__dots i {
+		width: calc(8 * var(--u));
+		height: calc(8 * var(--u));
+		border-radius: 50%;
+		background: currentColor;
+	}
+
+	.is-off .nc__fill,
+	.is-off .nc__dots {
+		opacity: 0;
+	}
+
+	/* on a phone the image ends up about 350px wide (the home scales it down, so the box itself does not tell):
+	   the filter grows until its names can be read */
+	@media (max-width: 767px) {
+		.nc__inner {
+			gap: 2.8cqw;
+		}
+
+		.nc__filters {
+			--u: calc(100cqw / 1600 * 1.84);
+			gap: calc(10 * var(--u));
+			width: calc(244 * var(--u));
+		}
+
+		.nc__filters span {
+			gap: calc(11 * var(--u));
+			height: calc(62 * var(--u));
+			padding: 0 calc(16 * var(--u));
+		}
+
+		.nc__sheet {
+			--u: calc(100cqw / 1600 * 0.86);
+		}
+	}
+</style>

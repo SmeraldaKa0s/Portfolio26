@@ -1,0 +1,174 @@
+---
+// The people of the project, as in the reel: faces and smell colours share a small grid whose columns and rows
+// slide one place at a time, so the colours keep taking the place of different faces. Everyone is always there.
+const tiles = ["p1", "carne", "p9", "p3", "p6", "nafta", "p11", "remedio", "p7", "p14", "p4", "amoniaco", "p8", "p10", "p13", "p2", "huevo", "p12", "carne", "p5", "verdura"];
+const focus: Record<string, string> = { p1: "46%", p2: "45%", p3: "44%", p4: "52%", p5: "94%", p6: "45%", p7: "40%", p8: "52%", p11: "52%", p12: "46%", p13: "48%", p14: "62%" };
+const ramps: Record<string, string> = {
+	carne: "#F5E9E6,#EBA79B,#B94A55,#551B2C",
+	nafta: "#E8EEF0,#7FC4C9,#E79A5B,#1F4A5C",
+	remedio: "#EEF0F4,#B9CBE8,#6F8FC0,#1D2F52",
+	amoniaco: "#EEF2E6,#D5E86B,#7DBD9A,#174A46",
+	huevo: "#F1EFE2,#E9DE7A,#B9B83A,#4C571B",
+	verdura: "#EDF1E6,#B7CF86,#6F8F45,#26391D",
+};
+---
+
+<div class="caras" role="img" aria-label="Catorce personas que participaron del proyecto, en una grilla que se va moviendo">
+	<div class="caras__grid">
+		{
+			tiles.map((id, i) => (
+				<div class="caras__tile" style={`--q:${i % 7};--f:${Math.floor(i / 7)};--d:${(i % 7) * 35 + Math.floor(i / 7) * 45}ms`}>
+					<div class="caras__face">
+						{ramps[id] ? (
+							<canvas data-ramp={ramps[id]} style={`background:linear-gradient(${ramps[id]})`} />
+						) : (
+							<img src={`/proyectos/narices/caras/persona-${id.slice(1)}.jpg`} alt="" loading="lazy" style={`object-position:${focus[id] ?? "50%"} 50%`} />
+						)}
+					</div>
+				</div>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	import { readRamp, smellGrain, whileVisible } from "../../scripts/smellGrain";
+
+	const BEAT = 1.7; // seconds between moves
+
+	document.querySelectorAll<HTMLElement>(".caras").forEach((root) => {
+		const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		// on phones, 5 × 4 larger tiles (the last colour stays out)
+		const narrow = window.matchMedia("(max-width: 767px)").matches;
+		const [COLS, ROWS] = narrow ? [5, 4] : [7, 3];
+		const tiles = [...root.querySelectorAll<HTMLElement>(".caras__tile")].slice(0, COLS * ROWS);
+		root.classList.toggle("is-narrow", narrow);
+		const paint = smellGrain();
+		const colours = [...root.querySelectorAll("canvas")].map((canvas, i) => ({ canvas, context: canvas.getContext("2d")!, ramp: readRamp(canvas.dataset.ramp!), seed: 1 + i * 1.7 }));
+		let places = tiles.map((_, i) => i); // places[place] = tile
+		let moves = 0;
+
+		const place = (tile: HTMLElement, col: number, row: number) => {
+			tile.style.setProperty("--q", String(col));
+			tile.style.setProperty("--f", String(row));
+		};
+		tiles.forEach((tile, i) => place(tile, i % COLS, Math.floor(i / COLS)));
+		// every column (or row) slides one place, alternating direction; the tile that leaves comes back on the other side
+		const move = () => {
+			const rows = moves % 2 === 1;
+			const turn = Math.floor(moves / 2) % 2;
+			const next: number[] = [];
+			places.forEach((id, at) => {
+				let row = Math.floor(at / COLS);
+				let col = at % COLS;
+				const step = ((rows ? row : col) + turn) % 2 ? -1 : 1;
+				if (rows) col += step;
+				else row += step;
+				const leaves = col < 0 || col >= COLS || row < 0 || row >= ROWS;
+				col = (col + COLS) % COLS;
+				row = (row + ROWS) % ROWS;
+				next[row * COLS + col] = id;
+				const tile = tiles[id];
+				if (!leaves) return place(tile, col, row);
+				tile.classList.add("is-out");
+				setTimeout(() => {
+					tile.style.transition = "none";
+					place(tile, col, row);
+					void tile.offsetWidth;
+					tile.style.transition = "";
+					tile.classList.remove("is-out");
+				}, 320);
+			});
+			places = next;
+			moves++;
+		};
+
+		whileVisible(root, (time) => {
+			root.classList.add("is-in");
+			if (time > 1.2) root.classList.add("is-ready"); // the entrance is over: faces answer without delay
+			colours.forEach(({ canvas, context, ramp, seed }) => {
+				const density = Math.min(2, window.devicePixelRatio || 1);
+				const width = Math.round(canvas.clientWidth * density);
+				const height = Math.round(canvas.clientHeight * density);
+				if (canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
+				if (width && height) paint?.(context, ramp, 0.72, calm ? 4 : 4 + time * 1.4, seed, density * 0.75);
+			});
+			if (!calm && time > (moves + 1) * BEAT) move();
+		});
+	});
+</script>
+
+<style>
+	.caras {
+		container-type: inline-size;
+		box-sizing: border-box;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		padding: 3%;
+		overflow: hidden;
+		border-radius: 8px;
+		background: #e8df55;
+	}
+	.caras__grid {
+		--gap: 1.5cqw;
+		--w: calc((100cqw - 6 * var(--gap)) / 7);
+		--h: calc((66cqw - 2 * var(--gap)) / 3);
+		position: relative;
+		width: 100%;
+		height: 100%;
+	}
+	.caras.is-narrow {
+		aspect-ratio: 1;
+	}
+	.caras.is-narrow .caras__grid {
+		--gap: 2cqw;
+		--w: calc((100cqw - 4 * var(--gap)) / 5);
+		--h: calc((100cqw - 3 * var(--gap)) / 4);
+	}
+	.caras.is-narrow .caras__tile:nth-child(21) {
+		display: none;
+	}
+	.caras__tile {
+		position: absolute;
+		width: var(--w);
+		height: var(--h);
+		transform: translate(calc(var(--q) * (var(--w) + var(--gap))), calc(var(--f) * (var(--h) + var(--gap))));
+		transition: transform 0.7s cubic-bezier(0.65, 0, 0.2, 1);
+	}
+	.caras__face {
+		position: relative; /* face */
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		border-radius: 2.4cqw;
+		opacity: 0;
+		transform: translateY(40%);
+		transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d), opacity 0.4s ease var(--d);
+	}
+	.caras.is-in .caras__face {
+		opacity: 1;
+		transform: none;
+		transition: transform 0.32s cubic-bezier(0.3, 0, 0.2, 1);
+	}
+	.caras.is-in:not(.is-ready) .caras__face {
+		transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d), opacity 0.4s ease var(--d);
+	}
+	.caras.is-in .is-out .caras__face {
+		transform: scale(0);
+	}
+	.caras img,
+	.caras canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		border-radius: 0;
+		object-fit: cover;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.caras__tile,
+		.caras .caras__face {
+			transition: none !important;
+		}
+	}
+</style>

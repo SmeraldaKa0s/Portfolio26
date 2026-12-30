@@ -26,6 +26,8 @@ const projects = defineCollection({
 		stats: z.array(z.object({ value: z.string(), label: z.string(), note: z.string().optional() })).optional(),
 		// fact sheet under the cover: role, client, what I did… (optional; one or more lines per entry)
 		facts: z.array(z.object({ label: z.string(), items: z.array(z.string()) })).optional(),
+		// wide: every image of the project on the home is large, one under the other
+		homeLayout: z.enum(["wide"]).optional(),
 		// the other three images of the project on the home, in order (two side by side, then one wide);
 		// an entry without src stays a placeholder
 		// component: a live piece built in HTML instead of an image (see Work.astro for the names)
@@ -34,7 +36,7 @@ const projects = defineCollection({
 				z.object({
 					src: z.string().optional(),
 					alt: z.string().optional(),
-					component: z.enum(["cuadra-forma-de-pago", "cuadra-tienda"]).optional(),
+					component: z.enum(["cuadra-forma-de-pago", "cuadra-tienda", "narices-calendario", "narices-bote"]).optional(),
 				}),
 			)
 			.max(3)
@@ -51,7 +53,7 @@ const projects = defineCollection({
 			// colour behind the video: the whole frame stays visible inside the box
 			background: z.string().optional(),
 			// or a live component drawn in HTML instead of an image (Work.astro: shotComponents)
-			component: z.enum(["cuadra-portada"]).optional(),
+			component: z.enum(["cuadra-portada", "narices-portada"]).optional(),
 		}),
 	}),
 });
