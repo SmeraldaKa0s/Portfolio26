@@ -137,7 +137,7 @@ Cruzarlas da información más confiable que cualquiera de las dos por separado 
 
 ## Diseño de la app
 
-Diseñé la app: los flujos, las pantallas y el prototipo. Es una herramienta para que los vecinos registren los olores que perciben, georreferenciados, para cruzarlos con lo que mide el sensor. Las pantallas que se ven en el video son una versión actual, rehecha a partir de aquel MVP.
+Diseñé la app: los flujos, las pantallas y el prototipo. Es una herramienta para que los vecinos registren los olores que perciben, georreferenciados, para cruzarlos con lo que mide el sensor.
 
 Dos decisiones salieron directo de la investigación. La escala de olor se pensó a partir de cómo los vecinos describen lo que sienten, no de categorías químicas. Y para visualizar los datos usamos como referencia las herramientas web que habían publicado universidades italianas.
 
