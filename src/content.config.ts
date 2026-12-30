@@ -41,7 +41,7 @@ const projects = defineCollection({
 			.optional(),
 		// optional video at the top of the case study page (the home keeps using media)
 		hero: z
-			.object({ src: z.string(), poster: z.string().optional(), alt: z.string().optional(), ratio: z.string().optional() })
+			.object({ src: z.string(), poster: z.string().optional(), alt: z.string().optional(), ratio: z.string().optional(), sound: z.boolean().optional() })
 			.optional(),
 		media: z.object({
 			kind: z.enum(["image", "video"]).default("image"),

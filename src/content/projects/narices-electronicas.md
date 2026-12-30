@@ -1,28 +1,28 @@
 ---
-title: "Narices electrónicas: de la investigación científica al MVP de una app"
+title: "Narices electrónicas: una IA que aprende a oler con los vecinos"
 category: "Hardware con IA · Medio ambiente"
 layout: indice
 heroLayout: video-first
 fullCase: locked
-excerpt: "Discovery con ingenieros de ACUMAR para medir los olores de la cuenca más contaminada de la Argentina, convertido en dos productos: una nariz electrónica y una app para los vecinos."
+excerpt: "En la cuenca más contaminada de la Argentina, los vecinos sienten los olores, pero nadie los medía de forma continua. Investigué con unos 15 ingenieros qué existía en el mundo y qué hacía falta construir. De ahí salieron dos productos: una nariz electrónica y una app donde los vecinos registran lo que huelen para entrenarla."
 order: 4
 stats:
-  - value: "21"
-    label: "patentes analizadas"
-    note: "2018–2023"
-  - value: "28"
-    label: "publicaciones científicas"
-  - value: "17"
-    label: "empresas en el mapa de mercado"
-    note: "En 9 países"
   - value: "2"
     label: "productos nacidos del mismo discovery"
     note: "Un dispositivo y una app"
+  - value: "15"
+    label: "ingenieros en la mesa"
+    note: "Aproximado"
+  - value: "4"
+    label: "meses de trabajo"
+  - value: "21"
+    label: "patentes analizadas"
+    note: "Y 28 publicaciones científicas"
 facts:
   - label: "Equipo"
     items: ["Investigación de producto y MVP (yo), con la Secretaría de Investigación de UNTREF"]
   - label: "Duración"
-    items: ["7 meses (oct 2022 – abr 2023)"]
+    items: ["4 meses"]
   - label: "Tipo de proyecto"
     items: ["Hardware con IA y MVP de app para ACUMAR"]
   - label: "Industria"
@@ -44,12 +44,18 @@ index:
     slug: "diseño-de-la-app"
   - label: "Reflexión"
     slug: "lo-que-me-llevo"
+hero:
+  src: "/proyectos/narices/reel.mp4"
+  poster: "/proyectos/narices/reel-poster.jpg"
+  sound: true
+  alt: "Video de Narices electrónicas: el equipo en el Riachuelo, los ingenieros, la app donde los vecinos registran olores por color, el calendario y la comparación con la nariz electrónica"
 media:
   kind: image
   ratio: "8 / 5"
+  src: "/proyectos/narices/riachuelo-bote.jpg"
 ---
 
-En la Cuenca Matanza-Riachuelo los vecinos conviven todos los días con olores industriales. ACUMAR quería medirlos con una nariz electrónica entrenada con IA. Durante seis meses trabajamos con unos 15 ingenieros y 10 expertos en detección de gases para entender qué existía en el mundo y qué hacía falta construir. Ese discovery terminó en dos productos: el prototipo de la nariz y el MVP de una app para que los vecinos registren lo que perciben.
+ACUMAR quería medir los olores industriales de la Cuenca Matanza-Riachuelo con una nariz electrónica entrenada con IA. Durante cuatro meses trabajamos con sus ingenieros y con 10 expertos en detección de gases. El resultado fue el prototipo de la nariz y el MVP de la app.
 
 ## Dos productos en paralelo
 
@@ -58,13 +64,17 @@ Con el boletín terminado, el trabajo se dividió en dos frentes:
 - **Ingeniería (ACUMAR)** empezó a desarrollar el prototipo de la nariz electrónica.
 - **Producto (UNTREF)** llevó los hallazgos al MVP de la app para los vecinos: un registro de los olores que perciben, georreferenciado, para cruzarlo con lo que mide el sensor.
 
-En números, el discovery dejó 21 patentes analizadas, 28 publicaciones científicas, 17 empresas en el mapa de mercado y un benchmark de 13 equipos, además de los 2 productos que salieron del mismo trabajo.
+Tanto el dispositivo como la app se probaron.
+
+En números: **2 productos**, unos **15 ingenieros**, **4 meses** de trabajo y **21 patentes** analizadas, además de 28 publicaciones científicas.
 
 <p class="a-confirmar">A confirmar para completar el impacto: a cuántas personas entrevistamos y cuántas participaron del focus group; qué funcionalidades se priorizaron y cuáles se descartaron; cuántas personas probaron el MVP y qué resultados dio; cuántas de las 3 hipótesis se validaron; cuántos niveles tiene la escala de olor.</p>
 
 ## El desafío
 
 La Matanza-Riachuelo es la cuenca más contaminada de la Argentina. Braceras, mataderos y criaderos generan olores que los vecinos sienten en sus casas, pero no había un sistema que los midiera de forma continua.
+
+<figure style="margin-bottom: 32px"><img src="/proyectos/narices/riachuelo-orilla.jpg" width="952" height="714" loading="lazy" alt="Orilla del Riachuelo con basura acumulada en la barranca, debajo de unas casas" /><figcaption>La orilla del Riachuelo, vista desde el agua.</figcaption></figure>
 
 ACUMAR tenía la idea: una nariz electrónica entrenada con IA y una app para los vecinos. Antes de construir había tres preguntas sin respuesta:
 
@@ -84,14 +94,19 @@ Las reuniones eran con unos 15 ingenieros. Se hablaba de sensores multigás, SO�
 
 En cada reunión tomé notas, ordené lo que se decía en tableros, repregunté lo que no quedaba claro y fui convirtiendo el conocimiento técnico en preguntas de investigación concretas. Así salieron los ejes del proyecto: el problema, la aplicación del dispositivo, los proveedores posibles, la normativa y el rol de los vecinos.
 
+<figure style="margin-bottom: 32px"><img src="/proyectos/narices/reunion-ingenieros.jpg" width="1600" height="800" loading="lazy" alt="Seis participantes de una videollamada del proyecto" /><figcaption>Una de las reuniones con el equipo técnico.</figcaption></figure>
+
 ## Cómo investigamos
 
 **Con personas**
 
-- Reuniones con stakeholders y expertos, con entrevistas en profundidad sobre tareas, experiencias, dolencias y deseos.
-- Observación participante en el río.
+- Entrevistas en profundidad con científicos y con habitantes que viven al lado del río, sobre tareas, experiencias, dolencias y deseos.
+- Reuniones con stakeholders y expertos.
+- Observación participante: gente de ACUMAR nos llevó a navegar el Riachuelo para ver en persona cómo está el río y cómo se vive en los asentamientos de la orilla.
 - Focus group para entender necesidades y expectativas.
 - Mapa mental para ordenar el problema en horizontes de corto y mediano plazo.
+
+<figure style="margin-bottom: 32px"><img src="/proyectos/narices/equipo-bote.jpg" width="1600" height="1202" loading="lazy" alt="El equipo de investigación con chalecos salvavidas en una lancha" /><figcaption>El equipo de investigación, navegando el Riachuelo.</figcaption></figure>
 
 **Con evidencia técnica**
 
@@ -122,7 +137,7 @@ Cruzarlas da información más confiable que cualquiera de las dos por separado 
 
 ## Diseño de la app
 
-El MVP de la app fue una parte de diseño del proyecto: una herramienta para que los vecinos registren los olores que perciben, georreferenciados, para cruzarlos con lo que mide el sensor.
+Diseñé la app: los flujos, las pantallas y el prototipo. Es una herramienta para que los vecinos registren los olores que perciben, georreferenciados, para cruzarlos con lo que mide el sensor. Las pantallas que se ven en el video son una versión actual, rehecha a partir de aquel MVP.
 
 Dos decisiones salieron directo de la investigación. La escala de olor se pensó a partir de cómo los vecinos describen lo que sienten, no de categorías químicas. Y para visualizar los datos usamos como referencia las herramientas web que habían publicado universidades italianas.
 
