@@ -49,10 +49,15 @@ hero:
   poster: "/proyectos/narices/reel-poster.jpg"
   sound: true
   alt: "Video de Narices electrónicas: el equipo en el Riachuelo, los ingenieros, la app donde los vecinos registran olores por color, el calendario y la comparación con la nariz electrónica"
+homeLayout: wide
+gallery:
+  - component: narices-calendario
+  - component: narices-bote
 media:
   kind: image
   ratio: "8 / 5"
   src: "/proyectos/narices/riachuelo-bote.jpg"
+  component: narices-portada
 ---
 
 ACUMAR quería medir los olores industriales de la Cuenca Matanza-Riachuelo con una nariz electrónica entrenada con IA. Durante cuatro meses trabajamos con sus ingenieros y con 10 expertos en detección de gases. El resultado fue el prototipo de la nariz y el MVP de la app.

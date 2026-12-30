@@ -1,0 +1,250 @@
+---
+// Narices' cover on the home: three phones of the app on flat colours, one smell and one intensity each
+// (Tenue, Fuerte, Muy fuerte). Only the smell moves: the grain inside every screen fills up to its level and
+// keeps breathing. Drawn with scripts/smellGrain.ts; without WebGL each screen shows a plain gradient.
+// Sizes are in units of a 1600 × 1000 board (--u), so it scales with its box (8:5).
+const phones = [
+	{ panel: "#a9dce4", level: 1, name: "Tenue", help: "Se siente si presto atención", smell: ["#E8EEF0", "#7FC4C9", "#E79A5B", "#1F4A5C"] },
+	{ panel: "#d9ee7c", level: 2, name: "Fuerte", help: "Se siente enseguida", smell: ["#EEF2E6", "#D5E86B", "#7DBD9A", "#174A46"] },
+	{ panel: "#f0a79c", level: 3, name: "Muy fuerte", help: "No se aguanta", smell: ["#F5E9E6", "#EBA79B", "#B94A55", "#551B2C"] },
+];
+const plain = (level: number, [a, b, c, d]: string[]) =>
+	[`${a} 45%, ${b} 130%`, `${a}, ${b} 45%, ${c}`, `${c} -60%, ${d} 60%`][level - 1];
+---
+
+<div class="np" role="img" aria-label="Tres pantallas de la app de Narices electrónicas que preguntan cuánto olor sentís: tenue, fuerte y muy fuerte" data-narices-portada>
+	<div class="np__inner" aria-hidden="true">
+		{
+			phones.map(({ panel, level, name, help, smell }) => (
+				<div class="np__panel" style={`background:${panel}`}>
+					<div class="np__phone">
+						<div class:list={["np__screen", { "np__screen--dark": level === 3 }]} style={`background:linear-gradient(${plain(level, smell)})`}>
+							<canvas data-level={level} data-smell={smell.join(",")} />
+							<div class="np__top">
+								<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg>
+								<i class="is-on" />
+								<i />
+							</div>
+							<p class="np__ask">¿Cuánto olor sentís?</p>
+							<p class="np__when">Ahora, 19:20 <u>Cambiar</u></p>
+							<p class="np__level">{name}</p>
+							<p class="np__help">{help}</p>
+							<div class="np__steps">
+								<span>Menos</span>
+								{[0, 1, 2, 3].map((i) => <i class:list={{ "is-on": i === level }} />)}
+								<span>Más</span>
+							</div>
+							<span class="np__next">Seguir</span>
+						</div>
+					</div>
+				</div>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	import { readRamp, smellGrain, whileVisible } from "../../scripts/smellGrain";
+
+	// how full each level is, and how much it breathes
+	const FULL = [0, 0.36, 0.68, 0.97];
+	const BREATH = [0, 0.09, 0.1, 0.03];
+
+	document.querySelectorAll<HTMLElement>("[data-narices-portada]").forEach((root) => {
+		const paint = smellGrain();
+		if (!paint) return;
+		const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const screens = [...root.querySelectorAll<HTMLCanvasElement>("canvas")].map((canvas) => ({
+			canvas,
+			context: canvas.getContext("2d")!,
+			level: Number(canvas.dataset.level),
+			smell: readRamp(canvas.dataset.smell!),
+		}));
+
+		const resize = () => {
+			const width = Math.min(585, Math.max(120, Math.round(screens[0].canvas.offsetWidth * Math.min(2, window.devicePixelRatio || 1))));
+			screens.forEach(({ canvas }) => {
+				canvas.width = width;
+				canvas.height = Math.round((width * 844) / 390);
+			});
+		};
+
+		let now = 0;
+		const draw = (t: number) => {
+			now = t;
+			screens.forEach(({ context, level, smell }, i) => {
+				// the smell rises to its level, then keeps breathing around it
+				const rise = calm ? 1 : 1 - Math.pow(1 - Math.min(1, Math.max(0, t - i * 0.25) / 2), 3);
+				const from = level === 3 ? 0.86 : 0.12;
+				const breath = calm ? 0 : Math.sin(t * 0.9 - i * 1.1) * BREATH[level];
+				paint(context, smell, from + (FULL[level] - from + breath) * rise, 6 + i * 3 + t * 1.5);
+			});
+		};
+
+		new ResizeObserver(() => {
+			resize();
+			draw(now);
+		}).observe(screens[0].canvas);
+		if (!calm) whileVisible(root, draw);
+	});
+</script>
+
+<style>
+	@font-face {
+		font-family: "Onest Narices";
+		src: url("/proyectos/narices/onest-latin.woff2") format("woff2");
+		font-weight: 100 900;
+		font-display: swap;
+	}
+
+	.np {
+		width: 100%;
+		height: 100%;
+		container-type: inline-size;
+		overflow: hidden;
+	}
+
+	.np__inner {
+		--u: calc(100cqw / 1600);
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		height: 100%;
+		color: #15181a;
+		font-family: "Onest Narices", sans-serif;
+		letter-spacing: 0;
+		text-align: left;
+		text-transform: none;
+	}
+
+	.np__panel {
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+	}
+
+	/* the phone and all inside it at 74%, so each has air around it */
+	.np__phone {
+		--u: calc(100cqw / 1600 * 0.74);
+		width: calc(446 * var(--u));
+		height: calc(922 * var(--u));
+		padding: calc(18 * var(--u));
+		border-radius: calc(69 * var(--u));
+		background: #15181a;
+	}
+
+	.np__screen {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+		border-radius: calc(52 * var(--u));
+	}
+
+	.np__screen--dark {
+		color: #fff;
+	}
+
+	.np__screen > * {
+		position: absolute;
+		left: calc(25 * var(--u));
+		right: calc(25 * var(--u));
+		margin: 0;
+	}
+
+	.np__screen > canvas {
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.np__top {
+		top: calc(29 * var(--u));
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: calc(10 * var(--u));
+		height: calc(29 * var(--u));
+	}
+
+	.np__top svg {
+		position: absolute;
+		left: 0;
+		width: calc(29 * var(--u));
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
+	}
+
+	.np i {
+		width: calc(30 * var(--u));
+		height: calc(5 * var(--u));
+		border-radius: calc(3 * var(--u));
+		background: currentColor;
+		opacity: 0.28;
+	}
+
+	.np i.is-on {
+		opacity: 1;
+	}
+
+	.np__ask {
+		top: calc(96 * var(--u));
+		font-size: calc(28.5 * var(--u));
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+	}
+
+	.np__when {
+		top: calc(140 * var(--u));
+		font-size: calc(16 * var(--u));
+		line-height: 1.4;
+	}
+
+	.np__level {
+		top: calc(584 * var(--u));
+		font-size: calc(61 * var(--u));
+		font-weight: 600;
+		line-height: 1.15;
+		letter-spacing: -0.035em;
+		white-space: nowrap;
+	}
+
+	.np__help {
+		top: calc(659 * var(--u));
+		font-size: calc(17 * var(--u));
+		line-height: 1.4;
+	}
+
+	.np__steps {
+		top: calc(708 * var(--u));
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-size: calc(16 * var(--u));
+		line-height: 1.4;
+	}
+
+	.np__steps i {
+		width: calc(36 * var(--u));
+	}
+
+	.np__next {
+		top: calc(769 * var(--u));
+		height: calc(63 * var(--u));
+		border-radius: calc(32 * var(--u));
+		color: #fff;
+		background: #15181a;
+		font-size: calc(20 * var(--u));
+		font-weight: 600;
+		line-height: calc(63 * var(--u));
+		text-align: center;
+	}
+
+	.np__screen--dark .np__next {
+		color: #15181a;
+		background: #fff;
+	}
+</style>
